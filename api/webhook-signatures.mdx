@@ -4,8 +4,6 @@ description: "Cómo comprobar que un aviso salió realmente de qrTicket"
 icon: "shield-check"
 ---
 
-# Verificar la firma
-
 Tu endpoint es una URL pública: cualquiera que la descubra puede mandarle un JSON que diga "esta compra se aprobó". La firma es lo que te deja distinguir un aviso nuestro de uno inventado.
 
 <Warning>
@@ -21,7 +19,7 @@ X-QRT-Signature: t=1755031234,v1=5a3f9c...
 - `t` — el momento del envío, en segundos Unix.
 - `v1` — HMAC-SHA256 en hexadecimal de `{t}.{cuerpo}`, usando el secreto de tu endpoint.
 
-Durante una rotación puede venir más de un `v1`, separados por espacio. Aceptá el mensaje si **alguno** coincide.
+Hoy viene un solo `v1`. Los ejemplos de abajo aceptan más de uno, por si en el futuro sumamos otra firma.
 
 ## Los tres pasos
 
@@ -84,7 +82,7 @@ app.post("/qrticket", express.raw({ type: "application/json" }), (req, res) => {
 ## Python / Flask
 
 ```python
-import hmac, hashlib, re, time
+import hashlib, hmac, os, re, time
 from flask import Flask, request, abort
 
 app = Flask(__name__)
@@ -141,7 +139,7 @@ http_response_code(200);
 
 ## Rotar el secreto
 
-Desde **API y Webhooks**, botón *Rotar*. Los envíos nuevos se firman con el secreto nuevo, así que actualizá tu servidor **en el momento** de rotar. Rotá si el secreto se filtró o si cambió el equipo que lo tenía.
+En **API y Webhooks**, tocá **Rotar** en el endpoint. El cambio es inmediato: todo lo que sale después, reintentos incluidos, se firma con el secreto nuevo. Actualizá tu servidor **en el momento**. Lo que falle mientras tanto se reintenta solo. Rotá si el secreto se filtró o si cambió el equipo que lo tenía.
 
 ## Errores frecuentes
 

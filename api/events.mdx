@@ -4,8 +4,6 @@ description: "Listar y consultar los eventos de tu productora"
 icon: "calendar"
 ---
 
-# Eventos
-
 Requiere el permiso `EVENTS_READ`.
 
 ## Listar eventos
@@ -30,7 +28,11 @@ curl "https://qrticket.app/api/v1/events?status=public&limit=50" \
 | `starts_before`  | fecha  | Eventos que arrancan hasta esta fecha. |
 | `updated_after`  | fecha  | Eventos modificados después de esta fecha. |
 
-Los eventos eliminados no aparecen nunca.
+La lista va del creado más recientemente al más viejo, no por fecha del evento. Los eventos eliminados no aparecen nunca.
+
+<Tip>
+  `starts_at` es el día del evento a las 12:00 UTC. Para pedir los eventos **de un día** en adelante, mandá la fecha sin hora: `starts_after=2026-08-15`.
+</Tip>
 
 ## Consultar un evento
 
@@ -101,15 +103,15 @@ GET /api/v1/events/{event_id}
 <ResponseField name="status" type="string">
   Uno de `public`, `featured`, `pending_approval`, `rejected`, `private`.
 
-  - `public` — publicado y a la venta.
+  - `public` — publicado en la cartelera de qrTicket.
   - `featured` — publicado y además destacado por nosotros en la home de qrTicket. A los fines de tu integración es equivalente a `public`.
-  - `pending_approval` — esperando que lo revisemos.
-  - `rejected` — lo rechazamos; el organizador tiene el motivo en el dashboard.
-  - `private` — no está listado; se vende solo por link directo.
+  - `pending_approval` — esperando que lo revisemos para la cartelera. Mientras tanto se vende por su link.
+  - `rejected` — no se aprobó para la cartelera; el motivo está en el dashboard. También se vende por su link.
+  - `private` — no está listado en qrTicket, pero se vende igual por su link si tiene un medio de cobro activo.
 </ResponseField>
 
 <ResponseField name="is_published" type="boolean">
-  Atajo: `true` cuando el estado es `public` o `featured`. Si solo te importa "¿está a la venta?", usá esto y olvidate de la diferencia entre los dos.
+  Atajo: `true` cuando el estado es `public` o `featured`, o sea, cuando está en la cartelera. **No dice si está a la venta**: un evento sin publicar vende igual por su link. Para eso mirá `sales_channels` y `on_sale` en [tipos de entrada](/api/ticket-types).
 </ResponseField>
 
 <ResponseField name="url" type="string">
@@ -117,7 +119,7 @@ GET /api/v1/events/{event_id}
 </ResponseField>
 
 <ResponseField name="sales_channels" type="object">
-  Qué medios de pago están habilitados **en este evento**. Las entradas gratis no son un canal: son un precio de `0` en un tipo de entrada, y las ves en [tipos de entrada](/api/ticket-types).
+  Qué [medios de cobro](/events/sales) están activos **en este evento**. Las entradas gratis no son un canal: son un precio de `0` en un tipo de entrada, y las ves en [tipos de entrada](/api/ticket-types).
 
   `dlocal` es el checkout de dLocal Go (tarjeta, débito y transferencias locales). `automatic_transfer` es la transferencia automática (Argentina): cada compra recibe su propio alias y se aprueba sola cuando la plata se acredita. `bank_transfer` es la transferencia con comprobante, que aprueba el organizador.
 </ResponseField>
@@ -127,5 +129,5 @@ GET /api/v1/events/{event_id}
 </ResponseField>
 
 <ResponseField name="updated_at" type="string">
-  Se mueve con cualquier edición del evento. Es el campo para `updated_after`.
+  Se mueve con cualquier edición del evento. No se mueve al editar sus tipos de entrada. Es el campo para `updated_after`.
 </ResponseField>

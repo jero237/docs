@@ -4,31 +4,33 @@ description: "Recibí un aviso automático en el momento en que algo cambia"
 icon: "bell"
 ---
 
-# Webhooks
-
 En vez de consultar la API cada tanto para ver si pasó algo, decinos a qué URL avisarte y te mandamos un `POST` en el momento.
 
 ## Configurar un endpoint
 
 <Steps>
   <Step title="Abrí API y Webhooks">
-    Dashboard → Tu productora → **API y Webhooks** → *Agregar endpoint*.
+    Dashboard → Tu productora → **API y Webhooks** → **Agregar endpoint**.
   </Step>
   <Step title="Pegá tu URL">
-    Tiene que ser `https://` y pública. No aceptamos direcciones internas ni IPs privadas.
+    Tiene que ser `https://`, pública y sin usuario ni contraseña adentro. No aceptamos direcciones internas ni IPs privadas.
   </Step>
   <Step title="Elegí qué querés recibir">
-    Marcá solo los eventos que vas a procesar. Ver la [lista completa](/api/webhook-events).
+    Vienen todos los avisos tildados: dejá solo los que vas a procesar. Ver la [lista completa](/api/webhook-events). En **Limitar a eventos** podés elegir de qué eventos de tu productora recibirlos.
   </Step>
   <Step title="Guardá el secreto de firma">
-    Te lo mostramos una vez. Lo necesitás para [verificar la firma](/api/webhook-signatures) de cada envío.
+    Lo necesitás para [verificar la firma](/api/webhook-signatures) de cada envío. Podés volver a verlo cuando quieras con **Ver secreto**.
   </Step>
   <Step title="Probá">
-    El botón **Enviar prueba** manda un `ping` real, con la misma firma y las mismas cabeceras que los avisos de verdad. Si eso pasa, los eventos reales también van a pasar.
+    **Enviar prueba** manda un envío con `"type": "ping"`, con la misma firma que los avisos de verdad, y te dice en el momento qué respondió tu servidor. En la prueba, guiate por el `type` del cuerpo: la cabecera `X-QRT-Event-Type` trae uno de los tipos a los que estás suscripto.
   </Step>
 </Steps>
 
-Podés tener hasta **10 endpoints** por productora, y limitar cada uno a eventos puntuales.
+<Frame>
+  <img src="/images/capturas/api-webhooks-endpoint.png" alt="Tarjeta Webhooks con un endpoint activo, los avisos a los que está suscripto y los botones Enviar prueba, Ver secreto, Rotar y Eliminar" />
+</Frame>
+
+Podés tener hasta **10 endpoints** por productora.
 
 ## Cómo llega
 
@@ -53,7 +55,7 @@ X-QRT-Attempt: 1
 }
 ```
 
-El contenido de `data` es **el mismo objeto que devuelve la API REST**. Un `order.completed` trae exactamente lo que te daría `GET /api/v1/orders/{id}`, así que escribís un solo parser para las dos cosas.
+El contenido de `data` es **el mismo objeto que devuelve la API REST**. Un `order.completed`, por ejemplo, trae la venta como en la lista de [`GET /api/v1/orders`](/api/orders), así que escribís un solo parser para las dos cosas.
 
 ### Cabeceras
 
@@ -62,8 +64,8 @@ El contenido de `data` es **el mismo objeto que devuelve la API REST**. Un `orde
 | `X-QRT-Signature`  | Firma HMAC del cuerpo. Ver [verificación](/api/webhook-signatures). |
 | `X-QRT-Event-Type` | El tipo, también presente en el cuerpo. |
 | `X-QRT-Event-Id`   | Identificador del hecho. **Es la clave de deduplicación.** |
-| `X-QRT-Delivery-Id`| Identificador de este intento de envío puntual. |
-| `X-QRT-Attempt`    | Número de intento, arrancando en 1. |
+| `X-QRT-Delivery-Id`| Identificador del envío a este endpoint. Los reintentos repiten el mismo. |
+| `X-QRT-Attempt`    | Número de intento, arrancando en 1. Si reenviás a mano, vuelve a empezar. |
 
 ## Qué tenés que responder
 
@@ -75,7 +77,7 @@ Cualquier otra cosa (3xx, 4xx, 5xx, timeout, error de conexión) cuenta como fal
 
 ## Reintentos
 
-Reintentamos hasta **7 veces** con espera creciente:
+Hacemos hasta **7 intentos**, con espera creciente después de cada fallo:
 
 | Intento | Cuándo |
 | ------- | ------ |
@@ -87,7 +89,7 @@ Reintentamos hasta **7 veces** con espera creciente:
 | 6 | +6 horas |
 | 7 | +12 horas |
 
-En total cubre unas **21 horas**. Después de eso el envío queda como *Falló* y podés reenviarlo a mano desde **Últimos envíos**.
+Los reintentos salen en tandas cada 15 minutos, así que cada espera puede estirarse hasta ese margen. En total son unas **21 horas**. Después el envío queda como **Falló** y podés reenviarlo a mano con **Reenviar**, en **Últimos envíos** (los 50 más recientes).
 
 <Warning>
   **Escribí tu receptor de forma idempotente.** Un reintento repite el mismo `X-QRT-Event-Id`. Guardá los ids que ya procesaste y descartá los repetidos, o vas a duplicar filas cada vez que tu servidor tarde en contestar y nosotros reintentemos igual.
@@ -95,7 +97,7 @@ En total cubre unas **21 horas**. Después de eso el envío queda como *Falló* 
 
 ### Desactivación automática
 
-Si un endpoint falla **50 envíos seguidos**, lo apagamos y te lo mostramos en el dashboard con el último error. Arreglá tu servidor y volvé a activarlo con el switch: eso reinicia el contador.
+Si un endpoint acumula **50 intentos fallidos seguidos**, lo apagamos y te lo mostramos en **API y Webhooks** con el último error. Mientras está apagado **no guardamos avisos** para mandarte después. Arreglá tu servidor, volvé a activarlo con **Activo** (reinicia el contador) y recuperá lo que falte con una [sincronización](/api/pagination).
 
 ## Entrega al menos una vez
 

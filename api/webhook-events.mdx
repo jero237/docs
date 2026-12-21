@@ -4,8 +4,6 @@ description: "Los nueve avisos que podés recibir y qué trae cada uno"
 icon: "list"
 ---
 
-# Eventos de webhook
-
 Todos comparten el mismo sobre; lo que cambia es `type` y el contenido de `data`.
 
 ```json
@@ -28,22 +26,22 @@ Se acreditó el pago (o el equipo aprobó una transferencia / un pedido de Whats
 { "data": { "order": { "id": "OwcEMGo0jm", "status": "completed", "...": "..." } } }
 ```
 
-`order` es idéntico a lo que devuelve `GET /api/v1/orders/{id}`. Ver [Ventas](/api/orders).
+`order` tiene la misma forma que en la lista de [Ventas](/api/orders), **sin `attendees[]`**. Los importes (`amount`, `unit_price`…) pueden llegar como texto (`"28000"`): pasalos a número. Las credenciales llegan en `ticket.issued`; si necesitás los asistentes, pedí `GET /api/v1/orders/{id}`.
 
 <Note>
-  Junto con este aviso sale un `ticket.issued` con las credenciales de esa misma orden. Si suscribís los dos, vas a recibir ambos.
+  Junto con este aviso sale un `ticket.issued` con las credenciales de esa misma orden. En cambio, las entradas que emite tu equipo a mano o por importación **solo** avisan con `ticket.issued`, sin `order.completed` (salvo las otras fechas de un combo de varias fechas, que mandan los dos).
 </Note>
 
 ### `order.rejected`
 
-Se rechazó un comprobante de transferencia, se rechazó un pedido por WhatsApp, o se anuló la orden desde el dashboard. La orden queda en `cancelled`.
+Se rechazó un comprobante de transferencia o un pedido por WhatsApp, o tu equipo eliminó las entradas desde el dashboard. La orden queda en `cancelled`. No se envía cuando vence el alias de una transferencia automática sin pagar.
 
 ### `order.refunded`
 
 Se devolvió la plata, desde el dashboard o desde el procesador (incluye contracargos). La orden queda en `refunded` y sus credenciales dejan de servir.
 
 <Note>
-  En qrTicket **la unidad de reembolso es la orden completa**. Un reembolso parcial en MercadoPago se interpreta como reversión total, porque el flujo habitual es "total menos la comisión".
+  En qrTicket **se reembolsa la orden completa**. Un reembolso parcial hecho desde MercadoPago o Stripe también la da por reembolsada entera.
 </Note>
 
 ## Entradas
@@ -70,9 +68,10 @@ Se generaron credenciales nuevas.
 | `reason` | Cuándo |
 | -------- | ------ |
 | `purchase` | Venta online pagada. |
-| `manual`   | Carga manual desde el dashboard (cortesías, RRPP). |
+| `manual`   | Emitida por tu equipo (cortesías, ventas en mano). |
 | `import`   | Importación de una planilla. |
-| `transfer` | Recibida por transferencia de otra persona. |
+
+Una entrada recibida por transferencia no llega acá: llega en `ticket.transferred`.
 
 ### `ticket.transferred`
 
@@ -101,16 +100,16 @@ Una credencial dejó de valer.
     "event_id": "m94K1zLU8S",
     "order_id": "OwcEMGo0jm",
     "reason": "refunded",
-    "tickets": [ { "id": "2vLwQ8GE135z", "status": "cancelled", "...": "..." } ]
+    "tickets": [ { "id": "2vLwQ8GE135z", "status": "refunded", "...": "..." } ]
   }
 }
 ```
 
-`reason` es `deleted` (la borraron desde el dashboard) o `refunded` (se reembolsó la orden).
+`reason` es `deleted` (la eliminaron desde el dashboard; el `status` es `cancelled`) o `refunded` (se reembolsó la orden; el `status` es `refunded`).
 
 ### `ticket.scanned`
 
-Ingreso en la puerta. Siempre una sola credencial.
+Se usó una credencial: alguien entró por la puerta, se canjeó un adicional (en el escáner o en la barra) o tu equipo la marcó como usada desde el dashboard. Siempre viene una sola. Para contar ingresos, quedate con las de `ticket_type.category` `ticket`.
 
 ```json
 {
@@ -124,13 +123,13 @@ Ingreso en la puerta. Siempre una sola credencial.
 }
 ```
 
-Solo se emite cuando la persona **efectivamente entró**. Un QR rechazado en la puerta (repetido, anulado, del tipo equivocado) no genera aviso: nadie pasó.
+Un QR rechazado (repetido, anulado, del tipo equivocado) no genera aviso. Las consumiciones incluidas en una entrada y los pedidos de la barra tampoco.
 
 ## Catálogo
 
 ### `event.updated`
 
-Cambió algo del evento: nombre, fecha, lugar, estado, canales de venta, campos personalizados.
+Se guardó **Editar evento** (nombre, fecha, lugar, descripción, flyer), se prendió o apagó un medio de cobro, se publicó o se ocultó, o se eliminó.
 
 ```json
 { "data": { "event": { "id": "m94K1zLU8S", "...": "..." }, "deleted": false } }
@@ -138,9 +137,13 @@ Cambió algo del evento: nombre, fecha, lugar, estado, canales de venta, campos 
 
 `event` es idéntico a `GET /api/v1/events/{id}`. Cuando `deleted` es `true`, el evento se eliminó y la API deja de devolverlo.
 
+<Note>
+  Crear un evento y la decisión de nuestro equipo al revisarlo (aprobado o no) no generan este aviso. Para eso, consultá `GET /events` cada tanto y mirá `status`.
+</Note>
+
 ### `ticket_type.updated`
 
-Se creó, editó, agotó o eliminó un tipo de entrada, un combo o un adicional.
+Tu equipo creó, editó, reordenó, cambió de estado o eliminó un tipo de entrada, un combo o un adicional.
 
 ```json
 {
@@ -156,11 +159,11 @@ Se creó, editó, agotó o eliminó un tipo de entrada, un combo o un adicional.
 `action` es `created`, `updated` o `deleted`.
 
 <Note>
-  Este aviso es una **referencia**, no una foto: no trae precio ni vendidos. Es a propósito — el `sold` se mueve con cada venta, así que cualquier número que mandáramos acá ya estaría viejo cuando lo leas. Pedí [`/events/{id}/ticket-types`](/api/ticket-types) cuando lo recibas.
+  Este aviso es una **referencia**, no trae precio ni vendidos. Pedí [`/events/{id}/ticket-types`](/api/ticket-types) cuando lo recibas.
 </Note>
 
 <Note>
-  La **ventana de venta** (tandas) no dispara este aviso por sí sola: una tanda que abre o cierra por fecha, o que se abre porque la anterior se agotó, no escribe nada en el tipo de entrada — se resuelve al leer. (La tanda que se **agota** sí te avisa, como cualquier agotado.) Si te importa "¿se puede comprar ahora?", consultá `on_sale` en [Tipos de entrada](/api/ticket-types).
+  Lo que cambia **solo** no dispara este aviso: un tipo de entrada que se agota por las ventas, o una [tanda](/events/tandas) que abre o cierra por fecha. Si te importa "¿se puede comprar ahora?", consultá `on_sale` en [Tipos de entrada](/api/ticket-types).
 </Note>
 
 ## Tabla resumen
@@ -173,6 +176,6 @@ Se creó, editó, agotó o eliminó un tipo de entrada, un combo o un adicional.
 | `ticket.issued`       | Credenciales nuevas | `tickets[]`, `reason` |
 | `ticket.transferred`  | Entrada pasada a otra persona | `from_ticket`, `to_ticket`, `tickets[]` |
 | `ticket.cancelled`    | Credencial anulada | `tickets[]`, `reason` |
-| `ticket.scanned`      | Ingreso en la puerta | `tickets[]`, `checked_in_at`, `checked_in_by` |
+| `ticket.scanned`      | Ingreso en la puerta o canje de un adicional | `tickets[]`, `checked_in_at`, `checked_in_by` |
 | `event.updated`       | Cambió el evento | `event`, `deleted` |
 | `ticket_type.updated` | Cambió un tipo de entrada | `ticket_type_id`, `kind`, `action` |

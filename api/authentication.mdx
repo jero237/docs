@@ -4,8 +4,6 @@ description: "Cómo crear, usar y revocar las claves de API de tu productora"
 icon: "key"
 ---
 
-# Autenticación
-
 Cada llamada tiene que mandar una clave de API en la cabecera `Authorization`:
 
 ```bash
@@ -22,15 +20,19 @@ La clave identifica **una productora**. No hace falta pasar el id de la producto
     Dashboard → Tu productora → **API y Webhooks**
   </Step>
   <Step title="Crear clave">
-    Ponele un nombre que te diga para qué es (`CRM interno`, `Panel de Josué`).
+    Tocá **Crear clave** y ponele un nombre que te diga para qué es (`CRM interno`, `Planilla de ventas`).
   </Step>
   <Step title="Elegí los permisos">
-    Marcá solo lo que la integración necesite. Ver [permisos](#permisos) abajo.
+    Los tres permisos de lectura vienen tildados: dejá solo lo que la integración necesite. Ver [permisos](#permisos) abajo.
   </Step>
   <Step title="Copiala en ese momento">
-    Guardamos solo un hash de la clave, así que **es la única vez que podemos mostrártela**. Si la perdés, revocala y creá otra.
+    En **«Copiá la clave ahora»** la ves completa por **única vez**: guardamos solo un hash. Si la perdés, revocala y creá otra.
   </Step>
 </Steps>
+
+<Frame>
+  <img src="/images/capturas/api-authentication-nueva-clave.png" alt="Diálogo «Nueva clave de API» con el nombre, los permisos de lectura y el permiso «Aprobar y rechazar pedidos» bajo Escritura" />
+</Frame>
 
 <Note>
   Para crear o revocar claves necesitás un rol con permiso para administrar la productora (por defecto, el **Administrador**). Mirá [Roles y permisos](/organizations/roles).
@@ -40,14 +42,14 @@ La clave identifica **una productora**. No hace falta pasar el id de la producto
 
 Una clave lee **toda** la productora: los permisos no se restringen por evento ni por vendedor. Por eso conviene crear una clave por integración y darle lo mínimo.
 
-| Permiso | Qué habilita | ¿Datos personales? |
-| ------- | ------------ | ------------------ |
-| `EVENTS_READ`  | `GET /events`, `GET /events/{id}`, `GET /events/{id}/ticket-types`, `GET /me` | No |
-| `ORDERS_READ`  | `GET /orders`, `GET /orders/{id}` | **Sí** — nombre, email, teléfono y documento del comprador |
-| `TICKETS_READ` | `GET /tickets`, `GET /tickets/{id}`, `GET /events/{id}/tickets-by-email` | **Sí** — nombre y datos del asistente |
-| `ORDERS_WRITE` | `POST /orders/{id}/approve`, `POST /orders/{id}/reject` | **Sí** — incluye `ORDERS_READ` |
+| Permiso | Cómo se llama en el panel | Qué habilita | ¿Datos personales? |
+| ------- | ------------------------- | ------------ | ------------------ |
+| `EVENTS_READ`  | Eventos y entradas | `GET /events`, `GET /events/{id}`, `GET /events/{id}/ticket-types`, `GET /me` | No |
+| `ORDERS_READ`  | Ventas | `GET /orders`, `GET /orders/{id}` | **Sí** — nombre, email, teléfono y documento del comprador |
+| `TICKETS_READ` | Entradas emitidas e ingresos | `GET /tickets`, `GET /tickets/{id}`, `GET /events/{id}/tickets-by-email` | **Sí** — nombre y datos del asistente |
+| `ORDERS_WRITE` | Aprobar y rechazar pedidos | `POST /orders/{id}/approve`, `POST /orders/{id}/reject` | **Sí** — incluye `ORDERS_READ` |
 
-`ORDERS_WRITE` es el único permiso que **cambia** algo: aprueba o rechaza ventas. En «Crear clave» aparece aparte, bajo **Escritura** («Aprobar y rechazar pedidos»), y viene destildado.
+`ORDERS_WRITE` es el único permiso que **cambia** algo: aprueba o rechaza ventas. Aparece aparte, bajo **Escritura**, y viene destildado.
 
 Si una clave llega a un endpoint para el que no tiene permiso, la respuesta es `403 insufficient_scope`.
 
@@ -72,7 +74,7 @@ Revocá cuando:
     Una clave pegada en un repositorio es una clave publicada, aunque el repo sea privado hoy.
   </Accordion>
   <Accordion title="Una clave por integración">
-    Si una se filtra, revocás esa sola y el resto sigue andando. Además, la columna **Usada** te muestra cuál está viva y cuál quedó abandonada.
+    Si una se filtra, revocás esa sola y el resto sigue andando. Además, **Usada** te muestra cuál está viva y cuál quedó abandonada.
   </Accordion>
   <Accordion title="Nunca la pongas en el navegador">
     Cualquiera puede abrir las herramientas de desarrollo y copiarla. La clave va en tu servidor; el navegador le habla a tu servidor, no a nosotros.
@@ -84,4 +86,4 @@ Revocá cuando:
 
 ## "Usada"
 
-Al lado de cada clave mostramos cuándo se usó por última vez. Se actualiza como máximo una vez por minuto, así que sirve para saber si una integración sigue viva — no como registro de auditoría llamada por llamada.
+Al lado de cada clave mostramos el día en que se usó por última vez, o **Sin uso**. Se actualiza como máximo una vez por minuto, así que sirve para saber si una integración sigue viva — no como registro de auditoría llamada por llamada.

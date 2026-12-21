@@ -4,8 +4,6 @@ description: "Cómo recorrer listas largas y cómo traer solo lo que cambió des
 icon: "arrow-right-arrow-left"
 ---
 
-# Paginación y sincronización
-
 ## Paginación por cursor
 
 Las listas devuelven hasta `limit` resultados **del más nuevo al más viejo**, más un cursor para seguir:
@@ -14,14 +12,14 @@ Las listas devuelven hasta `limit` resultados **del más nuevo al más viejo**, 
 {
   "data": [ ... ],
   "has_more": true,
-  "next_cursor": "eyJ0IjoiMjAyNi0wNS0zMVQwNzowNzozNC40NTJaIn0"
+  "next_cursor": "eyJ0IjoiMjAyNi0wNS0zMVQwNzowNzozNC40NTJaIiwiaSI6Ik93Y0VNR28wam0ifQ"
 }
 ```
 
-Para la página siguiente, pasá ese valor **tal cual** en `cursor`:
+Para la página siguiente, pasá ese valor **tal cual** en `cursor`, con los mismos filtros:
 
 ```bash
-curl "https://qrticket.app/api/v1/orders?limit=100&cursor=eyJ0IjoiMjAyNi0wNS0zMVQwNzowNzozNC40NTJaIn0" \
+curl "https://qrticket.app/api/v1/orders?limit=100&cursor=eyJ0IjoiMjAyNi0wNS0zMVQwNzowNzozNC40NTJaIiwiaSI6Ik93Y0VNR28wam0ifQ" \
   -H "Authorization: Bearer qrt_live_..."
 ```
 
@@ -31,8 +29,10 @@ Cuando `has_more` es `false`, terminaste.
 | --------- | ------- | ------ |
 | `limit`   | 50      | 200    |
 
+Un `limit` fuera de ese rango, una fecha mal escrita o un estado que no existe responden `400 invalid_request`: no ignoramos filtros en silencio.
+
 <Note>
-  **Por qué cursor y no `page=2`.** Si alguien compra mientras vos estás paginando, un `offset` te haría saltear o repetir filas: la ventana se corre bajo tus pies. El cursor apunta a una fila concreta, así que sigue exactamente donde quedaste pase lo que pase.
+  **Por qué cursor y no `page=2`.** Si alguien compra mientras vos estás paginando, con números de página te saltearías o repetirías filas. El cursor apunta a una fila concreta, así que seguís exactamente donde quedaste.
 </Note>
 
 ### Recorrer todo
@@ -67,7 +67,7 @@ Después de la primera carga completa no hace falta volver a traer todo.
 
 ### Ventas
 
-Filtrá por `updated_after` con el `updated_at` más alto que tengas guardado:
+Filtrá por `updated_after` con el `updated_at` más alto que tengas guardado (el filtro es estricto: trae lo modificado **después** de esa fecha):
 
 ```bash
 curl "https://qrticket.app/api/v1/orders?updated_after=2026-08-11T19:00:00Z&limit=200" \

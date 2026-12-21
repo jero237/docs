@@ -4,8 +4,6 @@ description: "Las compras de tu productora: comprador, ítems, importe, canal, v
 icon: "cart-shopping"
 ---
 
-# Ventas
-
 Una **orden** es una compra: quién compró, qué se llevó, cuánto pagó, por qué canal y en qué estado quedó.
 
 Requiere el permiso `ORDERS_READ`.
@@ -38,7 +36,7 @@ curl "https://qrticket.app/api/v1/orders?event_id=m94K1zLU8S&status=completed&li
 | `updated_after`   | fecha  | Modificadas después de esta fecha. **Es el parámetro para sincronizar.** |
 
 <Note>
-  Las compras de **créditos** (lo que la productora nos paga a nosotros) no aparecen acá. Este feed son tus ventas de entradas, nada más.
+  Acá están tus ventas de entradas y adicionales. No aparecen las compras de **créditos** ni lo que se vende en la [barra](/events/barra) (incluidos los pedidos desde el celular).
 </Note>
 
 ## Consultar una venta
@@ -47,7 +45,7 @@ curl "https://qrticket.app/api/v1/orders?event_id=m94K1zLU8S&status=completed&li
 GET /api/v1/orders/{order_id}
 ```
 
-Devuelve lo mismo que la lista **más `attendees[]`**, con las credenciales de cada asistente.
+Devuelve la venta en `data`, igual que en la lista **más `attendees[]`**, con las credenciales de cada asistente.
 
 ## Aprobar una venta
 
@@ -60,7 +58,7 @@ curl -X POST "https://qrticket.app/api/v1/orders/OwcEMGo0jm/approve" \
   -H "Authorization: Bearer qrt_live_..."
 ```
 
-Aprueba una venta por **transferencia bancaria** (`bank_transfer`) o un **pedido por WhatsApp** (`whatsapp`) que está esperando tu revisión, igual que el botón «Aprobar» del dashboard: se emiten las entradas, se descuentan tus créditos y le llegan por mail al comprador.
+Aprueba una venta por **transferencia bancaria** (`bank_transfer`) o un **pedido por WhatsApp** (`whatsapp`) que está esperando tu revisión, igual que al aprobarla desde el dashboard: se emiten las entradas, se descuentan tus créditos y le llegan por mail al comprador.
 
 Requiere el permiso `ORDERS_WRITE`. Responde con la venta ya aprobada, con la misma forma que [consultar una venta](#consultar-una-venta).
 
@@ -93,10 +91,10 @@ Requiere el permiso `ORDERS_WRITE` y responde con la venta. **Si ya estaba recha
 
 | Código HTTP | `code`                 | Qué pasó |
 | ----------- | ---------------------- | -------- |
-| 400         | `invalid_request`      | Falta `reason` al rechazar, o el cuerpo no es JSON. |
+| 400         | `invalid_request`      | Falta `reason` al rechazar, supera los 500 caracteres, o el cuerpo no es JSON. |
 | 403         | `insufficient_scope`   | La clave no tiene `ORDERS_WRITE`. |
 | 404         | `not_found`            | La venta no existe o no es de tu productora. |
-| 409         | `order_not_manual`     | No es una venta por transferencia bancaria ni por WhatsApp: esas se aprueban solas al pagarse. |
+| 409         | `order_not_manual`     | No es una venta por transferencia bancaria ni por WhatsApp, que son las únicas que se deciden a mano. |
 | 409         | `order_not_pending`    | Ya se decidió de otra forma (por ejemplo, rechazar una venta aprobada). |
 | 409         | `insufficient_credits` | No hay créditos para emitir las entradas. |
 
@@ -126,8 +124,8 @@ Requiere el permiso `ORDERS_WRITE` y responde con la venta. **Si ya estaba recha
   },
   "seller": {
     "id": "cm11286mg...",
-    "name": "Josué",
-    "email": "josue@example.com",
+    "name": "Martín Paz",
+    "email": "martin@example.com",
     "referral_id": "aB3dE5fG7h"
   },
   "items": [
@@ -162,7 +160,7 @@ Requiere el permiso `ORDERS_WRITE` y responde con la venta. **Si ya estaba recha
   - `completed` — pagada y con las entradas emitidas.
   - `failed` — el pago fue rechazado.
   - `refunded` — se devolvió la plata; las credenciales quedaron anuladas.
-  - `cancelled` — se rechazó o se anuló antes de emitir (también una transferencia automática cuyo alias venció sin recibir el pago).
+  - `cancelled` — se rechazó, o el equipo eliminó sus entradas desde el dashboard. También una transferencia automática cuyo alias venció sin recibir el pago.
 </ResponseField>
 
 <ResponseField name="channel" type="string">
@@ -172,7 +170,7 @@ Requiere el permiso `ORDERS_WRITE` y responde con la venta. **Si ya estaba recha
 </ResponseField>
 
 <ResponseField name="amount" type="number">
-  Lo que efectivamente pagó el comprador, ya con el descuento aplicado y, si el evento traslada la comisión del procesador, con ese recargo incluido.
+  Lo que efectivamente pagó el comprador, ya con el descuento aplicado y, si el evento le traslada el costo del medio de cobro al comprador, con ese recargo incluido.
 </ResponseField>
 
 <ResponseField name="seller" type="object | null">
@@ -184,7 +182,7 @@ Requiere el permiso `ORDERS_WRITE` y responde con la venta. **Si ya estaba recha
 </ResponseField>
 
 <ResponseField name="attendee_count" type="number">
-  Cuántas **personas** trae la orden, que no es lo mismo que cuántos QRs: un combo emite varias credenciales para el mismo asistente. Para contar credenciales, mirá [entradas](/api/tickets).
+  Cuántos **asistentes** trae la orden, que no es lo mismo que cuántos QRs: un combo emite varias credenciales para el mismo asistente. Para contar credenciales, mirá [entradas](/api/tickets).
 </ResponseField>
 
 <ResponseField name="payment.external_id" type="string | null">
@@ -218,7 +216,7 @@ Requiere el permiso `ORDERS_WRITE` y responde con la venta. **Si ya estaba recha
 }
 ```
 
-Cada elemento de `tickets` tiene la misma forma que en [entradas](/api/tickets). `gender` es `male`, `female` o `null`, igual que [en la entrada](/api/tickets#campos).
+Cada elemento de `tickets` tiene la misma forma que en [entradas](/api/tickets), con una diferencia: acá `transferred_to_ticket_id` viene siempre en `null`. Para seguir una transferencia, pedí [`GET /tickets/{id}`](/api/tickets#consultar-una-entrada). `gender` es `male`, `female` o `null`, igual que [en la entrada](/api/tickets#campos).
 
 <Note>
   Si el evento pide **datos por entrada** (configuración "Datos de los asistentes"), la orden trae un elemento de `attendees[]` **por persona**, cada uno con su propio nombre, documento y email. En eventos que solo piden los datos del comprador, la orden trae un único asistente con todas las credenciales — el comportamiento histórico.

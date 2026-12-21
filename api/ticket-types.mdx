@@ -4,8 +4,6 @@ description: "Entradas, combos y adicionales con precio, estado, límite y vendi
 icon: "ticket"
 ---
 
-# Tipos de entrada
-
 Todo lo que se puede comprar en un evento, en una sola lista: entradas, **combos** y **adicionales**.
 
 Requiere el permiso `EVENTS_READ`.
@@ -63,20 +61,26 @@ Esta lista **no se pagina**: un evento tiene pocos tipos de entrada y te los dev
       "event_id": "m94K1zLU8S",
       "category": "bundle",
       "name": "COMBO PREVIA",
+      "description": null,
+      "image_url": null,
       "price": 25000,
       "currency": "ARS",
       "status": "active",
+      "deleted": false,
       "limit": 50,
       "sold": 12,
       "available": 38,
+      "max_per_order": 10,
+      "expires_at": null,
       "sales_start_at": null,
       "sales_end_at": null,
       "sales_start_after_id": null,
       "sales_end_status": "sold_out",
       "on_sale": true,
+      "sort_order": 1,
       "includes": [
-        { "ticket_type_id": "TvEPjMm1rx", "event_id": "kd8Yq2Lp0a", "name": "PREVENTA", "category": "ticket", "quantity": 1 },
-        { "ticket_type_id": "c9Lm2Qp",    "event_id": "kd8Yq2Lp0a", "name": "Fernet",   "category": "merchandise", "quantity": 2 }
+        { "ticket_type_id": "TvEPjMm1rx", "event_id": "m94K1zLU8S", "name": "PREVENTA", "category": "ticket", "quantity": 1 },
+        { "ticket_type_id": "c9Lm2Qp",    "event_id": "m94K1zLU8S", "name": "Fernet",   "category": "merchandise", "quantity": 2 }
       ]
     }
   ],
@@ -96,7 +100,7 @@ Esta lista **no se pagina**: un evento tiene pocos tipos de entrada y te los dev
 </ResponseField>
 
 <ResponseField name="price" type="number">
-  Precio en la moneda de `currency`, sin decimales implícitos: `14000` son catorce mil pesos, no ciento cuarenta. Un `0` es un ítem **gratis** (igual emite credencial).
+  Precio en la moneda de `currency`, en unidades enteras: `14000` son catorce mil pesos, no ciento cuarenta. Un `0` es un ítem **gratis** (igual emite credencial).
 
   Este es el precio de lista. Lo que efectivamente pagó cada comprador está en los ítems de la [orden](/api/orders), porque puede llevar cupón o recargo del procesador.
 </ResponseField>
@@ -105,8 +109,8 @@ Esta lista **no se pagina**: un evento tiene pocos tipos de entrada y te los dev
   `active`, `hidden`, `exclusive`, `sold_out` o `inactive`.
 
   - `active` — visible y a la venta.
-  - `hidden` — solo se compra con un link de acceso especial.
-  - `exclusive` — reservado para el equipo (RRPP, cortesías).
+  - `hidden` — oculto: no se ve en la página del evento. Lo emite el equipo o se compra con un [link privado](/events/products).
+  - `exclusive` — solo lo emiten los administradores; no se vende online.
   - `sold_out` — agotado.
   - `inactive` — apagado por el organizador.
 </ResponseField>
@@ -132,11 +136,15 @@ Esta lista **no se pagina**: un evento tiene pocos tipos de entrada y te los dev
 </ResponseField>
 
 <ResponseField name="sold" type="number">
-  Credenciales vivas emitidas bajo este ítem. Excluye las eliminadas, las ocultas y las que se regalaron en una transferencia — es exactamente el número contra el que se controla el `limit` al vender, así que coincide con lo que ve el comprador.
+  Credenciales vivas emitidas bajo este ítem. Excluye las eliminadas, las reembolsadas, las ocultas y la credencial vieja de una transferencia, y no cuenta las que salieron de un combo. En un combo es la cantidad de **combos** vendidos.
 </ResponseField>
 
 <ResponseField name="available" type="number | null">
-  `limit - sold`, o `null` cuando no hay límite (stock infinito).
+  Cuántas quedan para vender, o `null` si no hay límite. Además de lo vendido, descuenta lo reservado por **transferencias bancarias que esperan tu aprobación**, así que puede ser menor que `limit - sold`.
+</ResponseField>
+
+<ResponseField name="max_per_order" type="number">
+  Cuántas unidades puede llevar una misma compra. Si el organizador no lo definió, son 10 (4 en los ítems gratis).
 </ResponseField>
 
 <ResponseField name="includes" type="array | null">

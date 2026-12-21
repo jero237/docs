@@ -4,19 +4,17 @@ description: "Leé tus eventos, ventas, entradas e ingresos desde tus propios si
 icon: "plug"
 ---
 
-# API de qrTicket
-
 La API te deja **leer** los datos de tu productora desde cualquier herramienta: un CRM, una planilla, un panel interno, una automatización. Y los **webhooks** te avisan en el momento en que algo pasa, sin tener que estar consultando.
 
 <Note>
-  La API es de **lectura**, con una sola excepción: [aprobar y rechazar](/api/orders#aprobar-una-venta) los pedidos por transferencia o WhatsApp que esperan tu revisión, con una clave que tenga ese permiso. Todo lo demás se sigue tocando desde el dashboard.
+  La API es de **lectura**, con una sola excepción: [aprobar y rechazar](/api/orders#aprobar-una-venta) los pedidos por transferencia o WhatsApp que esperan tu revisión, con una clave que tenga ese permiso. Todo lo demás se cambia desde el panel.
 </Note>
 
 ## Qué podés leer
 
 <CardGroup cols={2}>
   <Card title="Eventos" icon="calendar" href="/api/events">
-    Nombre, fecha, lugar, estado, link público, imagen y canales de venta activos.
+    Nombre, fecha, lugar, estado, link público, imagen y medios de cobro activos.
   </Card>
   <Card title="Tipos de entrada" icon="ticket" href="/api/ticket-types">
     Entradas, combos y adicionales con precio, estado, límite y cuánto se vendió.
@@ -35,7 +33,7 @@ Los [webhooks](/api/webhooks) te mandan un POST cuando:
 
 - se **aprueba**, **rechaza** o **reembolsa** una compra;
 - se **emite**, **transfiere** o **anula** una entrada;
-- se **escanea** una entrada en la puerta;
+- se **escanea** una entrada en la puerta, o se canjea un adicional;
 - cambia algún dato del **evento** o de los **tipos de entrada**.
 
 ## URL base
@@ -43,6 +41,10 @@ Los [webhooks](/api/webhooks) te mandan un POST cuando:
 ```http
 https://qrticket.app/api/v1
 ```
+
+<Card title="Especificación OpenAPI" icon="file-code" href="https://docs.qrticket.app/api-reference/openapi.json">
+  Descargá el archivo (OpenAPI 3.1) para importarlo en Postman o Insomnia, o para generar tu cliente.
+</Card>
 
 Todas las respuestas son JSON en UTF-8. Las fechas son **ISO-8601 en UTC** (`2026-08-15T23:30:00.000Z`).
 
@@ -70,7 +72,7 @@ curl https://qrticket.app/api/v1/me \
 }
 ```
 
-`GET /me` es la llamada que conviene hacer primero: te dice si la clave es válida, a qué productora corresponde y qué permisos tiene, todo de una.
+Conviene empezar por `GET /me`: te dice si la clave es válida, a qué productora corresponde y qué permisos tiene. Usa el permiso `EVENTS_READ`; una clave sin ese permiso recibe `403` acá aunque sea válida.
 
 ## Forma de las respuestas
 
@@ -86,7 +88,7 @@ Una lista viene con el cursor para pedir la página siguiente:
 {
   "data": [{ "id": "m94K1zLU8S" }],
   "has_more": true,
-  "next_cursor": "eyJ0IjoiMjAyNi0wNS0zMVQwNzowNzozNC40NTJaIn0"
+  "next_cursor": "eyJ0IjoiMjAyNi0wNS0zMVQwNzowNzozNC40NTJaIiwiaSI6Im05NEsxekxVOFMifQ"
 }
 ```
 

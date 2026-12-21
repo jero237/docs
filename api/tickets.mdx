@@ -4,8 +4,6 @@ description: "Cada credencial con su estado y la hora en que entró por la puert
 icon: "qrcode"
 ---
 
-# Entradas e ingresos
-
 Una **entrada** acá es una credencial: el QR concreto que una persona presenta en la puerta. Es la unidad que se escanea, se transfiere y se anula.
 
 Requiere el permiso `TICKETS_READ`.
@@ -47,7 +45,7 @@ GET /api/v1/tickets/{ticket_id}
 El `ticket_id` es **el valor que está codificado en el QR**, así que este endpoint también sirve para "leí este código, decime qué es".
 
 <Warning>
-  Consultar acá **no hace entrar a nadie**: la API no marca la credencial como usada. El ingreso lo registra únicamente el [escáner](/events/scanner) de qrTicket.
+  Consultar acá **no hace entrar a nadie**: la API no marca la credencial como usada. El ingreso lo registra el [escáner](/events/scanner) de qrTicket, o tu equipo desde el dashboard.
 </Warning>
 
 ## Entradas de una persona en un evento
@@ -117,12 +115,12 @@ Las entradas que ese email **todavía puede usar** en el evento, agrupadas por t
 
 <ResponseField name="status" type="string">
   - `valid` — sin usar, lista para entrar.
-  - `scanned` — ya entró. La hora está en `checked_in_at`.
+  - `scanned` — ya se usó: entró por la puerta o, si es un adicional, se canjeó. La hora está en `checked_in_at`.
   - `transferred` — la persona se la pasó a otra. **Esta credencial ya no sirve**; la buena es la que apunta `transferred_to_ticket_id`.
   - `cancelled` — la eliminaron desde el dashboard.
   - `refunded` — se reembolsó la orden.
 
-  El orden de precedencia es el mismo que aplica la puerta: anulada y reembolsada pesan más que un escaneo, y una transferencia pesa más que las dos.
+  Si se cumple más de una, gana la primera de este orden: `cancelled`, `refunded`, `transferred`, `scanned`.
 </ResponseField>
 
 <ResponseField name="attendee.gender" type="string | null">
@@ -130,15 +128,15 @@ Las entradas que ese email **todavía puede usar** en el evento, agrupadas por t
 </ResponseField>
 
 <ResponseField name="checked_in_by" type="string | null">
-  El nombre de la estación que escaneó ("Puerta 1", "Barra"), no una persona. La mayoría del escaneo se hace con el link compartible, donde no hay cuenta detrás — por eso la etiqueta de la estación es la atribución que realmente existe.
+  El **nombre del puesto** que escaneó ("Puerta 1"), no una persona. Es `null` si el puesto no puso nombre o si el ingreso se marcó desde el dashboard.
 </ResponseField>
 
 <ResponseField name="from_bundle" type="boolean">
-  `true` cuando la credencial salió de un combo y no de una venta directa. Útil para no contar dos veces al comparar contra `sold` de un tipo de entrada.
+  `true` cuando la credencial salió de un combo. El `sold` de un tipo de entrada no cuenta estas credenciales: salteálas si vas a comparar contra ese número.
 </ResponseField>
 
 <ResponseField name="order_id" type="string | null">
-  La orden que la originó. Puede ser `null` en credenciales muy viejas cargadas a mano.
+  La orden que la originó. Es `null` en las entradas **recibidas por transferencia** (la original, con su orden, es la que la tiene en `transferred_to_ticket_id`) y en algunas muy viejas cargadas a mano.
 </ResponseField>
 
 <ResponseField name="issued_at" type="string">
