@@ -9,122 +9,154 @@
   },
   "favicon": "/favicon.ico",
   "navigation": {
-    "tabs": [
+    "languages": [
       {
-        "tab": "Guías",
-        "groups": [
+        "language": "es",
+        "default": true,
+        "tabs": [
           {
-            "group": "Guía Rápida",
-            "pages": [
-              "welcome",
-              "signup",
-              "create-organization",
-              "create-event"
-            ]
-          },
-          {
-            "group": "Tu cuenta",
-            "pages": [
-              "account-settings",
-              "invitations"
-            ]
-          },
-          {
-            "group": "Créditos",
-            "pages": [
-              "credits/what-are-credits",
-              "credits/pay-as-you-sell",
-              "credits/credits-purchase",
-              "credits/coupons"
-            ]
-          },
-          {
-            "group": "Productoras",
-            "pages": [
-              "organizations/index",
-              "organizations/catalogue",
-              "organizations/mercadopago",
-              "organizations/stripe",
-              "organizations/recurrente",
-              "organizations/dlocal",
-              "organizations/team",
-              "organizations/roles",
-              "organizations/analytics",
-              "organizations/white-label",
-              "organizations/settings"
-            ]
-          },
-          {
-            "group": "Eventos",
-            "pages": [
-              "events/index",
-              "events/create-tickets",
-              "events/guests",
-              "events/print-tickets",
-              "events/stats",
-              "events/products",
-              "events/combos-varias-fechas",
-              "events/tandas",
-              "events/adicionales",
-              "events/sales",
-              "events/coupons",
-              "events/promotion",
-              "events/team",
-              "events/referral",
-              "events/mis-ventas",
-              "events/scanner",
+            "tab": "Guías",
+            "groups": [
               {
-                "group": "Barra",
-                "icon": "martini-glass-citrus",
-                "tag": "Nuevo",
+                "group": "Empezar",
                 "pages": [
-                  "events/barra",
-                  "events/barra-pedidos",
-                  "events/barra-caja-central",
-                  "events/barra-impresora",
-                  "events/barra-point",
-                  "events/barra-stock"
+                  "welcome",
+                  "signup",
+                  "create-organization",
+                  "create-event"
                 ]
               },
-              "events/settings"
+              {
+                "group": "Tu evento",
+                "pages": [
+                  "events/index",
+                  "events/settings",
+                  "events/products",
+                  "events/tandas",
+                  "events/adicionales",
+                  "events/combos-varias-fechas",
+                  "events/coupons"
+                ]
+              },
+              {
+                "group": "Cobrar",
+                "pages": [
+                  "events/sales",
+                  "organizations/mercadopago",
+                  "organizations/automatic-transfer",
+                  "organizations/stripe",
+                  "organizations/dlocal",
+                  "organizations/recurrente"
+                ]
+              },
+              {
+                "group": "Vender y emitir",
+                "pages": [
+                  "events/referral",
+                  "events/promotion",
+                  "events/create-tickets",
+                  "events/guests",
+                  "events/print-tickets",
+                  "events/mis-ventas"
+                ]
+              },
+              {
+                "group": "La puerta",
+                "pages": [
+                  "events/scanner"
+                ]
+              },
+              {
+                "group": "La barra",
+                "pages": [
+                  "events/barra",
+                  "events/barra-point",
+                  "events/barra-pedidos",
+                  "events/barra-carta",
+                  "events/barra-ventas",
+                  "events/barra-ajustes",
+                  "events/barra-stock",
+                  "events/barra-caja-central",
+                  "events/barra-compu",
+                  "events/barra-impresora"
+                ]
+              },
+              {
+                "group": "Equipo",
+                "pages": [
+                  "organizations/team",
+                  "organizations/roles",
+                  "events/team",
+                  "invitations"
+                ]
+              },
+              {
+                "group": "Estadísticas",
+                "pages": [
+                  "events/stats",
+                  "organizations/stats"
+                ]
+              },
+              {
+                "group": "Créditos",
+                "pages": [
+                  "credits/what-are-credits",
+                  "credits/pay-as-you-sell",
+                  "credits/credits-purchase",
+                  "credits/coupons"
+                ]
+              },
+              {
+                "group": "Tu productora",
+                "pages": [
+                  "organizations/index",
+                  "organizations/settings",
+                  "organizations/catalogue",
+                  "organizations/white-label",
+                  "organizations/analytics",
+                  "assistant",
+                  "organizations/ai",
+                  "account-settings"
+                ]
+              },
+              {
+                "group": "Para tus compradores",
+                "pages": [
+                  "buyers/my-tickets",
+                  "buyers/share-transfer",
+                  "buyers/apple-wallet"
+                ]
+              }
             ]
           },
           {
-            "group": "Para tus compradores",
-            "pages": [
-              "buyers/my-tickets",
-              "buyers/apple-wallet",
-              "buyers/share-transfer"
-            ]
-          }
-        ]
-      },
-      {
-        "tab": "API",
-        "groups": [
-          {
-            "group": "Empezar",
-            "pages": [
-              "api/introduction",
-              "api/authentication",
-              "api/pagination"
-            ]
-          },
-          {
-            "group": "Referencia",
-            "pages": [
-              "api/events",
-              "api/ticket-types",
-              "api/orders",
-              "api/tickets"
-            ]
-          },
-          {
-            "group": "Webhooks",
-            "pages": [
-              "api/webhooks",
-              "api/webhook-events",
-              "api/webhook-signatures"
+            "tab": "API",
+            "groups": [
+              {
+                "group": "Empezar",
+                "pages": [
+                  "api/introduction",
+                  "api/authentication",
+                  "api/pagination"
+                ]
+              },
+              {
+                "group": "Referencia",
+                "pages": [
+                  "api/events",
+                  "api/ticket-types",
+                  "api/orders",
+                  "api/tickets"
+                ]
+              },
+              {
+                "group": "Webhooks",
+                "pages": [
+                  "api/webhooks",
+                  "api/webhook-events",
+                  "api/webhook-signatures"
+                ]
+              }
             ]
           }
         ]

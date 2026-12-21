@@ -26,12 +26,14 @@ Glosario (usar SIEMPRE estos términos):
 - **Medios de cobro**: **MercadoPago**, **Stripe**, **Recurrente** (Guatemala, El Salvador, Honduras), **dLocal** (cuenta de dLocal Go: Argentina, Brasil, Chile, Colombia, Ecuador, Guatemala, México, Perú, Uruguay), **Transferencia automática** (Argentina), **transferencia bancaria**, **WhatsApp**. Cuáles aparecen depende del país de la productora.
 - **Emitir entradas** — generar entradas a mano para personas puntuales (invitados, ventas en mano). Antes "Crear entradas".
 - **Productos** — los tipos de entrada, adicionales y combos del evento.
+- **Barra** — *puesto* (una barra o una caja), *turno* (la caja de una persona) y *pantalla* (lo que abre el link de un puesto).
+- **Tiki** — el asistente del panel, dentro de la productora.
 - **Editar evento** — datos del evento y publicación en qrTicket (antes "Configuración").
 
 ## Estructura del proyecto
 - Páginas: archivos **`.mdx`** con frontmatter YAML, en la raíz y en `credits/`, `organizations/`, `events/`.
 - Navegación y configuración: **`docs.json`** (tema, colores, tabs, grupos, navbar).
-- Imágenes: `images/`. Logos: `logo/`.
+- Capturas del producto: `images/capturas/<página>-<qué-muestra>.png`, siempre con datos de demo (productora «Club Ribera», evento «Fiesta Aurora», emails `@example.com`), nunca de un cliente. En `images/` quedan las de sitios externos. Logos: `logo/`.
 - **NO editar** `.agents/` ni `crawler/` — `.agents/skills/mintlify/` es la referencia oficial de Mintlify (vendoreada, gitignoreada). Consultala como referencia de componentes/sintaxis, pero nunca la modifiques ni la agregues a la navegación.
 
 ## Frontmatter requerido en cada página
@@ -42,7 +44,7 @@ description: "Resumen conciso para SEO y navegación"
 icon: "nombre-de-icono"   # icono Font Awesome, ej: "qrcode", "building", "coins"
 ---
 ```
-- Después del frontmatter, abrí con un `# H1` que coincida con el `title`.
+- No escribas un `# H1` en el cuerpo: Mintlify ya muestra el `title` como título de la página, y se vería dos veces. Empezá con el texto y usá `##` para las secciones.
 
 ## Estándares de escritura
 - Buscá contenido existente antes de crear algo nuevo — evitá duplicar.
@@ -54,7 +56,7 @@ icon: "nombre-de-icono"   # icono Font Awesome, ej: "qrcode", "building", "coins
 - Enlaces internos con **rutas relativas** (ej: `/events/scanner`), nunca URLs absolutas.
 
 ## docs.json
-- Toda página nueva debe agregarse a la navegación en `docs.json` (en el grupo correcto: "Guía Rápida", "Tu cuenta", "Créditos", "Productoras", "Eventos").
+- Toda página nueva debe agregarse a la navegación en `docs.json` (en el grupo correcto según lo que la persona quiere hacer: "Empezar", "Tu evento", "Cobrar", "Vender y emitir", "La puerta", "La barra", "Equipo", "Estadísticas", "Créditos", "Tu productora", "Para tus compradores").
 - Las rutas en `docs.json` son sin extensión y relativas a la raíz (ej: `events/scanner`).
 - Ante dudas de esquema, consultá https://mintlify.com/docs.json
 

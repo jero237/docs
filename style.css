@@ -1,0 +1,2 @@
+/* La guía está en un solo idioma: el selector no hace falta. */
+#localization-select-trigger { display: none !important; }
