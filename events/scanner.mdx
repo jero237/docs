@@ -4,20 +4,17 @@ description: "Cómo validar entradas con códigos QR el día del evento y cómo 
 icon: "qrcode"
 ---
 
-# Escáner y validación
-
-El **escáner** es la herramienta que usás el día del evento para **validar entradas** y controlar el acceso. Funciona desde el navegador del celular: escanea los códigos QR únicos de cada entrada, sin instalar nada.
-
-<Card title="¿Cómo funciona?" icon="info">
-  Cada entrada tiene un **código QR único**. Al escanearlo, el sistema verifica
-  si es válido y lo marca como usado para que no se pueda volver a entrar con el mismo código.
-</Card>
+Con el **escáner** validás las entradas en la puerta, desde el navegador del celular y sin instalar nada. Cada QR sirve **una sola vez**: al escanearlo queda marcado como usado, y nadie más entra con el mismo código, aunque haya varios celulares escaneando a la vez.
 
 ## Dónde está
 
 Dashboard → Tu evento → sección **Puerta y equipo** → **"Escáner"**.
 
 La página tiene dos partes:
+
+<Frame>
+  <img src="/images/capturas/scanner-pagina.png" alt="Página Escáner con el botón Abrir escáner arriba y, debajo, el link para tu equipo de puerta con Copiar y Compartir" />
+</Frame>
 
 <CardGroup cols={2}>
   <Card title="Abrir escáner" icon="camera">
@@ -75,20 +72,26 @@ Debajo del link tenés dos opciones. Las dos te piden confirmación, porque cort
 
 <Steps>
   <Step title="Abrir el escáner">
-    Desde **"Abrir escáner"** (si tenés cuenta) o desde el link de puerta.
+    Desde **"Abrir escáner"** (si tenés cuenta) o desde el link de puerta. Necesitás conexión a internet.
   </Step>
   <Step title="Ponerle nombre al puesto (opcional)">
-    En la pantalla **"Listo para escanear"** podés completar **"Nombre del puesto"** (por ejemplo, "Puerta 1" o "Barra"). Queda registrado en cada ingreso y el dispositivo lo recuerda.
+    En la pantalla **"Listo para escanear"** podés completar **"Nombre del puesto"** (por ejemplo, "Puerta 1"). Queda registrado en cada ingreso y el dispositivo lo recuerda.
   </Step>
   <Step title="Empezar a escanear">
-    Tocá **"Empezar a escanear"** y aceptá el permiso para usar la cámara. Mantené la pantalla encendida durante el ingreso.
+    Tocá **"Empezar a escanear"** y aceptá el permiso para usar la cámara. Si tu evento tiene entradas y adicionales, te pide elegir [qué valida ese puesto](#qué-valida-cada-puesto).
   </Step>
   <Step title="Apuntar al QR">
-    Apuntá la cámara al código QR de la entrada. El resultado aparece en la pantalla y la cámara sigue lista para la próxima entrada.
+    Apuntá la cámara al código QR de la entrada. El resultado aparece en grande, con el nombre de la persona, y un sonido te dice si pasa o no. La cámara sigue leyendo: apuntá al próximo QR sin tocar nada.
   </Step>
 </Steps>
 
+<Frame>
+  <img src="/images/capturas/scanner-valida.png" alt="Escáner en un celular con el resultado Válida en verde, el nombre del invitado y el tipo de entrada" style={{ maxWidth: "360px" }} />
+</Frame>
+
 ### Botones del escáner
+
+Están abajo de la cámara. En el celular se ven solo los íconos: la lupa, la pausa y el engranaje.
 
 - **Ingresos:** el porcentaje de entradas ya escaneadas. Muestra solo el porcentaje, no cantidades, porque el escáner suele estar en manos de personal externo. Tocalo para actualizarlo.
 - **Buscar:** para encontrar a alguien **por nombre, DNI o código** cuando su QR no escanea (pantalla rota, mala luz) y validarlo a mano.
@@ -99,7 +102,7 @@ Debajo del link tenés dos opciones. Las dos te piden confirmación, porque cort
 
 ## Qué valida cada puesto
 
-Cada puesto valida **una categoría a la vez**: **Entradas** (en la puerta) o **Adicionales** (estacionamiento, merchandising, guardarropa… que se canjean en el evento). Si tu evento tiene las dos, el escáner te pide que elijas.
+Cada celular valida **una categoría a la vez**: **Entradas** (en la puerta) o **Adicionales** (estacionamiento, merchandising, guardarropa… que se canjean en el evento).
 
 En **Ajustes** podés cambiar:
 
@@ -108,18 +111,16 @@ En **Ajustes** podés cambiar:
 
 Arriba del escáner siempre ves qué está validando ese puesto (por ejemplo, **"Entradas · Puerta 1"**).
 
-### Ejemplo de configuración
+Por ejemplo, en una fiesta con entradas y adicionales:
 
-**Para una fiesta con entradas y adicionales:**
-
-- 🚪 **Puesto de puerta** → **Entradas** (General, VIP).
-- 🚗 **Entrada del estacionamiento** → **Adicionales** con solo "Estacionamiento" tildado.
-- 👕 **Stand de merch** → **Adicionales** con solo "Remera" tildado.
+- **Puesto de puerta** → **Entradas** (General, VIP).
+- **Entrada del estacionamiento** → **Adicionales** con solo "Estacionamiento" tildado.
+- **Stand de merch** → **Adicionales** con solo "Remera" tildado.
 
 Más sobre la venta de adicionales en [Adicionales](/events/adicionales).
 
 <Note>
-  **En la barra no hace falta un puesto del escáner.** La pantalla de cobro de la [Barra](/events/barra#canjear) canjea con **"Canjear"** los pedidos desde el celular, los tragos de la compra de entradas, las consumiciones incluidas y los adicionales de tragos que hayas vendido.
+  **Los tragos se canjean en la barra, no acá.** La pantalla de la [Barra](/events/barra#canjear) lee los pedidos desde el celular, los tragos comprados con la entrada y las consumiciones incluidas. Escanear una entrada en la puerta no le gasta las consumiciones: después la muestran en la barra con el mismo QR.
 </Note>
 
 ---
@@ -127,33 +128,33 @@ Más sobre la venta de adicionales en [Adicionales](/events/adicionales).
 ## Qué significa cada resultado
 
 <CardGroup cols={3}>
-  <Card title="✅ Válida" icon="check-circle">
+  <Card title="Válida" icon="circle-check">
     **Verde — dejar pasar**
 
     Ingreso registrado. La entrada queda marcada como usada.
   </Card>
-  <Card title="⚠️ Otro producto" icon="exclamation-triangle">
+  <Card title="Otro producto / Pedido de barra" icon="triangle-exclamation">
     **Amarillo — revisar**
 
-    La entrada es válida, pero no para lo que valida este puesto.
+    El QR es bueno, pero no es para este puesto.
   </Card>
-  <Card title="❌ Rechazada" icon="x-circle">
+  <Card title="Rechazada" icon="circle-xmark">
     **Rojo — no dejar pasar**
 
     El escáner te dice el motivo (ver abajo).
   </Card>
 </CardGroup>
 
-Motivos de rechazo:
-
 | Resultado | Qué significa |
 | --- | --- |
-| **Ya utilizada** | Este código ya fue escaneado. |
+| **Ya utilizada** | Este código ya fue escaneado. Te muestra cuándo y en qué puesto. |
 | **No reconocida** | El código no pertenece a este evento. |
 | **Reembolsada** | La compra fue reembolsada. |
 | **Transferida** | Se transfirió a otra persona, que tiene el código nuevo. |
 | **Dada de baja** | La organización la eliminó. |
-| **Vencida** | Está fuera del período válido para ese producto. |
+| **Vencida** | Pasó la hora límite de ese producto. Te muestra hasta cuándo valía. |
+| **Otro producto** | Es válida, pero este puesto valida otra cosa. |
+| **Pedido de barra** | Es un pedido desde el celular: se canjea en la barra. |
 
 Con **Otro producto**, revisá en **Ajustes** que el puesto esté validando la categoría y los productos correctos (por ejemplo, alguien mostró el QR del estacionamiento en la puerta).
 
@@ -163,27 +164,27 @@ Con **Otro producto**, revisá en **Ajustes** que el puesto esté validando la c
 
 <CardGroup cols={2}>
   <Card title="Con cuenta en qrTicket" icon="user-check">
-    Miembros de tu [equipo](/organizations/team) cuyo rol tenga el permiso **Escanear entradas**. El rol **Escaner** es solo para eso.
+    Miembros de tu [equipo](/organizations/team) con permiso para escanear. El rol **Escaner** es solo para eso; los vendedores también pueden.
   </Card>
   <Card title="Con el link de puerta" icon="link">
     Personal de puerta, seguridad o staff temporal, sin cuenta en qrTicket.
   </Card>
 </CardGroup>
 
-### Mejores prácticas para el personal
+### Para tu personal de puerta
 
 <AccordionGroup>
-  <Accordion title="Entrenamiento básico">
+  <Accordion title="Qué explicarles">
     - Verde = dejar pasar
     - Rojo = no dejar pasar
-    - Amarillo = revisar el puesto o llamar al supervisor
+    - Amarillo = es de otro puesto: revisá **Ajustes** o mandalo a la barra
     - Si un QR no escanea, usar **Buscar**
   </Accordion>
-  <Accordion title="Equipamiento recomendado">
+  <Accordion title="Qué llevar">
     - Celular con buena cámara
     - Cargador portátil (power bank)
     - Buena iluminación en la zona de acceso
-    - Conexión a internet
+    - Conexión a internet en la puerta: sin señal no se puede validar
   </Accordion>
 </AccordionGroup>
 
@@ -198,7 +199,10 @@ Con **Otro producto**, revisá en **Ajustes** que el puesto esté validando la c
     - Limpiá la lente y probá a 15–30 cm del código.
   </Accordion>
   <Accordion title="Un QR no escanea">
-    Usá **Buscar** y encontrá a la persona por nombre, DNI o código.
+    Usá **Buscar** (la lupa) y encontrá a la persona por nombre, DNI o código. Si está bien, dice **"Validar"**: tocala y queda registrada.
+  </Accordion>
+  <Accordion title="La persona no ve su QR">
+    Si su entrada tiene prendido **"Mostrar el QR 24 h antes"** (se configura en cada [producto](/events/products)), el código recién aparece 24 horas antes del evento. El día del evento ya lo tiene: que vuelva a abrir el link de su entrada. Si no, buscala con **Buscar**.
   </Accordion>
   <Accordion title="No pudimos validar">
     Suele ser la conexión. Escaneá de nuevo: si dice **"Ya utilizada"**, el ingreso ya había quedado registrado.
@@ -207,9 +211,9 @@ Con **Otro producto**, revisá en **Ajustes** que el puesto esté validando la c
     Si el escáner dice *"Este scanner ya no tiene acceso. Pedí un link nuevo."*, el link se cambió o se desactivó. Mandale a tu equipo el link actual desde **"Escáner"**.
   </Accordion>
   <Accordion title="'Perdí mi entrada pero pagué'">
-    1. Buscala en **"Compras y transferencias"** por nombre.
-    2. Si aparece, [reimprimila](/events/print-tickets) desde su ficha.
-    3. Si no aparece, revisá el medio de pago con el que compró.
+    1. Buscala con **Buscar** en el escáner, por nombre o DNI. Si aparece, la validás ahí mismo.
+    2. Si no aparece, buscala en [Compras y transferencias](/events/guests): puede haber una transferencia sin aprobar.
+    3. Si tampoco está, pedile el comprobante del pago.
   </Accordion>
 </AccordionGroup>
 

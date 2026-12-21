@@ -1,79 +1,72 @@
 ---
 title: "Crear tu cuenta"
-description: "Registrate gratis en qrTicket con Google o con tu email y empezá a armar tu evento en minutos"
+description: "Registrate gratis en qrTicket con Google o con tu email, sin contraseña"
 icon: "user-plus"
 ---
 
-# Crear tu cuenta
-
-Registrarte en qrTicket es **gratis** y te lleva menos de un minuto. No hay contraseña: entrás con Google o con un código que te mandamos por email.
+Registrarte es **gratis** y te lleva menos de un minuto. No hay contraseña: entrás con Google o con un código que te mandamos por email.
 
 <Steps>
   <Step title="Entrá a la página de registro">
-    Ingresá a [qrticket.app/auth/signup](https://qrticket.app/auth/signup). Vas a ver la pantalla **"Creá tu cuenta"**.
-
-    <Tip>
-      Si llegaste desde el botón **"Creá tu evento gratis"** de nuestra web, la pantalla dice **"Creá tu cuenta gratis"** y, al terminar, te lleva directo a crear tu productora.
-    </Tip>
+    Abrí [qrticket.app/auth/signup](https://qrticket.app/auth/signup). Vas a ver **"Creá tu cuenta"**.
   </Step>
   <Step title="Elegí cómo registrarte">
-    <CardGroup cols={2}>
-      <Card title="Con Google" icon="google">
-        Tocá **"Continuar con Google"** y elegí tu cuenta. Es lo más rápido.
-      </Card>
-      <Card title="Con tu email" icon="envelope">
-        Escribí tu email y tocá **"Continuar con email"**. Te mandamos un código de 6 dígitos.
-      </Card>
-    </CardGroup>
+    - **Con Google:** tocá **"Continuar con Google"** y elegí tu cuenta. Es lo más rápido.
+    - **Con tu email:** escribilo y tocá **"Continuar con email"**.
 
     <Frame>
-      <img src="/images/signup.png" alt="Pantalla de registro de qrTicket con los botones Continuar con Google y Continuar con email" style={{ maxWidth: "360px" }} />
+      <img src="/images/capturas/signup-crear-cuenta.png" alt="Pantalla Creá tu cuenta con el botón Continuar con Google, el campo Email y el botón Continuar con email" style={{ maxWidth: "360px" }} />
     </Frame>
   </Step>
-  <Step title="Si elegiste email: ingresá el código">
-    En la pantalla **"Revisá tu email"** escribí el código de 6 dígitos que te llegó. Apenas cargás el sexto número se verifica solo; no hace falta tocar ningún botón.
+  <Step title="Si elegiste email, ingresá el código">
+    En **"Revisá tu email"** escribí el código de 6 dígitos que te llegó. Con el sexto número se verifica solo.
 
-    - El código también aparece en el asunto del mail, así lo podés leer desde la notificación.
-    - Si no te llegó, revisá spam y tocá **"pedí otro código"**.
-    - Si te equivocaste de dirección, tocá **"Usar otro email"**.
+    El código también está en el asunto del mail, así lo leés desde la notificación. **Vence en 5 minutos.**
   </Step>
-  <Step title="¡Listo!">
-    Ya tenés tu cuenta. Si es la primera vez que entrás y todavía no tenés productora, vas a ver la pantalla **"Te damos la bienvenida"** con dos caminos:
+  <Step title="Seguí por donde quieras">
+    La primera vez que entrás ves la bienvenida:
 
-    - **Quiero ir a un evento:** para comprar entradas y tener tu QR siempre a mano.
-    - **Organizo eventos:** tocá **"Crear productora"** para empezar a vender, con **30 créditos de regalo**.
+    - **"Creá tu evento gratis":** si organizás. Primero creás tu [productora](/create-organization), que arranca con 30 créditos de regalo, y después tu evento.
+    - **"¿Venís a comprar entradas?":** te lleva a la cartelera.
+    - **"¿Te invitaron a un equipo?":** te lleva a tus [invitaciones](/invitations). Si ya tenés una pendiente, aparece arriba de todo.
 
-    Más adelante podés sumar una **passkey** desde los [ajustes de tu cuenta](/account-settings) para entrar sin código.
+    <Frame>
+      <img src="/images/capturas/signup-bienvenida.png" alt="Bienvenida del panel con el botón Creá tu evento gratis y los accesos para comprar entradas o ver una invitación" style={{ maxWidth: "360px" }} />
+    </Frame>
   </Step>
 </Steps>
 
 <Note>
-  El email con el que te registrás es tu identificación en qrTicket. Usá uno al que tengas acceso siempre.
+  Si llegaste desde el botón **"Creá tu evento gratis"** de nuestra web, al registrarte vas directo a crear tu productora.
 </Note>
+
+## Para volver a entrar
+
+Usá [qrticket.app/auth/signin](https://qrticket.app/auth/signin) con el mismo email o la misma cuenta de Google. Si querés entrar con tu huella o tu cara, sin código, sumá una **passkey** desde los [ajustes de tu cuenta](/account-settings#passkeys) y después tocá **"Entrar con passkey"**.
 
 ## Problemas comunes
 
 <AccordionGroup>
   <Accordion title="No me llega el código">
-    1. Revisá las carpetas de spam y promociones.
-    2. Verificá que el email esté bien escrito (si no, tocá **"Usar otro email"**).
-    3. Esperá un minuto y tocá **"pedí otro código"**.
+    1. Buscalo en spam y en promociones.
+    2. Fijate que el email esté bien escrito. Si no, tocá **"Usar otro email"**.
+    3. Esperá unos segundos y tocá **"pedí otro código"**.
     4. Si sigue sin llegar, escribinos por [WhatsApp](https://wa.me/5491173649182).
   </Accordion>
   <Accordion title="Dice que el código venció o es incorrecto">
-    Pedí un código nuevo con **"pedí otro código"** y usá siempre el último que te llegó.
+    Tocá **"pedí otro código"** y usá el último que te llegó. Después de varios intentos fallidos el código deja de servir, aunque lo escribas bien: pedí uno nuevo.
   </Accordion>
   <Accordion title="Me aparece una casilla para confirmar que no soy un robot">
-    A veces, antes de mandarte el código, te pedimos tocar una casilla de verificación. Marcala y el envío sigue solo.
+    A veces la pedimos antes de mandarte el código. Marcala y tocá **"Continuar con email"** si el envío no siguió solo.
   </Accordion>
 </AccordionGroup>
 
 ## Próximo paso
 
 <Card title="Crear tu productora" icon="building" href="/create-organization">
-  Configurá tu productora y recibí 30 créditos de regalo
+  Te lleva un minuto y arranca con 30 créditos de regalo
 </Card>
 
 ---
 
-**¿Necesitás ayuda?** Escribinos por [WhatsApp](https://wa.me/5491173649182).
+¿Necesitás ayuda? Escribinos por [WhatsApp](https://wa.me/5491173649182).

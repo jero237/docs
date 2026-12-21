@@ -1,82 +1,108 @@
 ---
 title: "Estadísticas"
-description: "Visualizá métricas y gráficos de rendimiento de tu evento"
+description: "Cómo vienen las ventas de tu evento, cuánto ganaste, quién vendió, a qué hora llegó la gente y de dónde vienen tus compradores"
 icon: "chart-line"
 ---
 
-# Estadísticas
+Acá ves cómo viene tu evento: cuánto vendiste, cuánto te quedó, quién vende y cómo llega la gente.
 
-La sección de estadísticas te da una visión completa del rendimiento de tu evento con métricas en tiempo real, gráficos de progreso y datos de asistencia.
+Entrá desde **Dashboard → Tu evento → sección Ventas → "Estadísticas"**. La ven quienes tienen el permiso de ver estadísticas (Administrador, Sub-administrador y Manager).
 
-## Acceder
+<Tip>
+  Cada gráfico tiene un signo de pregunta al lado del título: tocalo y te explica cómo se calcula.
+</Tip>
 
-Dashboard → Tu evento → sección **Ventas** → **"Estadísticas"**
+## De un vistazo
 
-## Métricas disponibles
+<Frame>
+  <img src="/images/capturas/stats-resumen.png" alt="Estadísticas del evento con las cuatro tarjetas de arriba: Entradas emitidas, Ingresos netos, Ingresaron y Vieron el evento, y el gráfico Ritmo de venta" />
+</Frame>
 
-### Entradas vendidas
+- **Entradas emitidas:** todas las que siguen vigentes, cuántas son sin cargo y cuántas salieron en las últimas 24 h.
+- **Ingresos netos:** lo que ganás vos, sin el cargo del medio de pago que le trasladás al comprador.
+- **Ingresaron:** qué porcentaje ya se escaneó en la puerta.
+- **Vieron el evento:** cuántas personas distintas abrieron la página.
 
-Muestra el total de entradas vendidas divididas por género, con un gráfico visual. También incluye un indicador comparativo con el día anterior.
+## Ventas
 
-### Entradas escaneadas
+- **Ritmo de venta:** compara este evento con uno anterior a la misma altura. Elegís con cuál en el menú de la tarjeta.
+- **Emitidas por día:** cuántas salieron cada día, separadas por tipo. Si vendés adicionales, podés alternar entre **Entradas** y **Adicionales**.
+- **Cupos:** cuánto queda de cada producto con stock cargado y cuándo se agotó.
 
-Porcentaje de entradas que ya fueron validadas con el escáner. Se muestra tanto para entradas como para adicionales.
+## Ingresos
 
-### Vistas de página del evento
+### Ingresos por día
 
-Gráfico con la cantidad de visitas a la página pública de tu evento en los últimos 7 días. Te permite evaluar el impacto de tus campañas de difusión.
-
-### Progreso de ventas
-
-Gráfico que muestra la evolución de ventas a lo largo del tiempo. Podés alternar entre:
-
-- **Entradas:** Ventas de entradas de acceso
-- **Adicionales:** Ventas de adicionales
-
-### Progreso de escaneos
-
-Gráfico que muestra cuándo se escanearon las entradas, agrupados por día. También alternás entre entradas y adicionales.
-
-### Embudo de adquisición
-
-Muestra el camino *"Del origen de la visita a la entrada emitida"*: **Visitas a la página**, **Visitas a comprar**, **Órdenes iniciadas**, **Completadas** y **Entradas (web)**. Con la pestaña **Por canal** ves las órdenes separadas por medio de cobro. Las entradas manuales se suman aparte.
+**Neto** es lo que ganás vos. **Bruto cobrado** es lo que pagó el comprador. Las cortesías y las entradas gratis no cuentan.
 
 ### Recaudación por cuenta
 
-Cuánto ingresó a cada cuenta de cobro (la cuenta de MercadoPago o Stripe conectada al momento de cada venta, o la cuenta bancaria), más lo cobrado por fuera de qrTicket (WhatsApp y entradas manuales). Solo cuenta órdenes completadas, y son montos **cobrados**: incluyen el cargo del medio de pago que le trasladás al comprador. Tu recaudación neta la ves en [Productos](/events/products).
+Muestra cuánto entró a cada cuenta de cobro, más lo cobrado por fuera de qrTicket (WhatsApp y entradas emitidas a mano).
 
-### Lo que te ahorraste
+<Frame>
+  <img src="/images/capturas/stats-recaudacion-cuenta.png" alt="Tarjeta Recaudación por cuenta con una cuenta de MercadoPago y sus descuentos: comisión, impuestos retenidos y Te quedó" />
+</Frame>
 
-Compara lo que te costó vender con qrTicket con lo que se habría llevado una ticketera tradicional, que cobra **15% de cargo de servicio**:
+En cada cuenta de **MercadoPago** ves además qué pasó con esa plata:
 
-- **Ticketera (15%):** el 15% de tus ingresos netos. Cuentan todas las entradas pagas, también las que vendió tu equipo en mano; las cortesías no.
-- **qrTicket:** los créditos que gastó el evento, al precio que pagás vos por crédito: lo que gastaste en créditos en los 12 meses anteriores a tu última compra, dividido los créditos que compraste. Si solo usaste créditos de regalo, es $0.
-- **Tasa de partner de Mercado Pago** (Argentina): la diferencia entre la tarifa habitual de Mercado Pago y tu tasa de partner, sobre lo cobrado con Mercado Pago y según cómo pagó cada comprador. En las ventas en las que no sabemos cómo pagó, es una estimación y aparece como **aprox.**
+- **Comisión de Mercado Pago:** lo que cobró por los pagos, con IVA.
+- **Impuestos retenidos:** lo que MercadoPago te retuvo.
+- **Créditos de qrTicket:** solo si vendés con [«Pagá cuando vendés»](/credits/pay-as-you-sell).
+- **Te quedó:** lo que se acreditó en tu cuenta.
 
-El ahorro también aparece en el inicio del evento, debajo de los ingresos. El total desde tu primer evento está en **Mi productora** y en **Créditos**, y en las estadísticas de la productora sigue el período que elijas. Lo ve quien puede ver las estadísticas.
-
-## Exportar
-
-Con **"Exportar estadísticas"** → **"Exportar como CSV/Excel"** descargás las estadísticas del evento en una planilla, o con **"Copiar al portapapeles"** las pegás donde quieras.
-
-## Casos de uso
+Son las cifras que informa MercadoPago en cada cobro, no una estimación. Si falta el dato de algunas ventas anteriores, la tarjeta aclara sobre cuántas órdenes es la cuenta.
 
 <AccordionGroup>
-  <Accordion title="Evaluar campañas publicitarias">
-    Combiná las vistas de página con las ventas para entender la conversión de tus campañas en redes sociales o publicidad paga.
+  <Accordion title="¿Por qué no coincide con «Ingresos por día»?">
+    Porque acá ves lo **cobrado**, que incluye el cargo del medio de pago si se lo trasladás al comprador. En Ingresos por día ves lo **neto**.
+
+    Con un [combo de varias fechas](/events/combos-varias-fechas) también difieren: la plata entra entera en el evento que lo vendió, pero se reparte entre las fechas. Una nota en cada tarjeta te dice cuánto.
   </Accordion>
-  <Accordion title="Planificar logística del evento">
-    Usá las estadísticas de escaneo para entender los horarios de mayor llegada y planificar la cantidad de personal necesario.
-  </Accordion>
-  <Accordion title="Comparar tipos de entrada">
-    Analizá qué tipos de entrada se venden más para ajustar tu estrategia de precios en futuros eventos.
+  <Accordion title="¿Qué compras cuentan?">
+    Solo las completadas. No entran las pendientes ni las reembolsadas.
   </Accordion>
 </AccordionGroup>
 
-<Note>
-  Si tenés alguna métrica o estadística que te gustaría ver, podés sugerir mejoras por [WhatsApp](https://wa.me/5491173649182).
-</Note>
+### Lo que te ahorraste
+
+Compara lo que te costó vender con qrTicket con lo que se habría llevado una ticketera tradicional, que cobra **15% de cargo de servicio**. También aparece en el inicio del evento, debajo de los ingresos.
+
+<Accordion title="Cómo se calcula">
+  - **Ticketera (15%):** el 15% de tus ingresos netos. Cuentan todas las entradas pagas, también las que vendió tu equipo en mano.
+  - **qrTicket:** los créditos que gastó el evento, al precio promedio que pagaste por crédito en los 12 meses anteriores a tu última compra. Si solo usaste créditos de regalo, es $0.
+  - **Tasa de partner de Mercado Pago** (Argentina): la diferencia entre la tarifa habitual de Mercado Pago y la que pagás por vender con qrTicket. Donde no sabemos cómo pagó el comprador, es una estimación.
+</Accordion>
+
+## Vendedores
+
+Si alguien de tu equipo vendió o emitió entradas, ves cuántas hizo cada uno, cuántas entraron **"Por su link"** y qué porcentaje de esa gente fue al evento. Para límites y permisos, andá a [Equipo del evento](/events/team).
+
+## Puerta
+
+**Ingreso en la puerta** muestra a qué hora llegó la gente, cada 15 minutos. Sirve para decidir cuántas personas poner en la puerta la próxima vez.
+
+## Público
+
+- **Por género:** hombres, mujeres y sin dato. En las entradas emitidas a mano es una estimación según el nombre.
+- **Compradores:** cuántos ya te habían comprado antes y cuántas entradas lleva cada compra.
+- **Desde dónde:** ciudad y dispositivo de quienes vieron el evento. La ciudad es aproximada.
+- **Cuándo compran:** los días y horarios con más ventas online. Buen dato para elegir cuándo publicar.
+
+## Adquisición
+
+- **Embudo de adquisición:** de las personas que vieron el evento, cuántas llegaron a la compra, iniciaron una orden y la completaron. En **"Por medio de cobro"** ves cuántas se completan con cada medio.
+- **De dónde vienen:** qué redes o links traen visitas y compras.
+
+<Tip>
+  Para saber qué publicación vendió, compartí el link con una etiqueta al final, por ejemplo `?utm_source=tiktok`. Lo que llega sin etiqueta puede venir de cualquier lado.
+</Tip>
+
+## Exportar
+
+Al final de la página, tocá **"Exportar estadísticas"**: **"Exportar como CSV/Excel"** baja todo en una planilla y **"Copiar al portapapeles"** lo copia como texto.
+
+¿Tenés varios eventos? En las [Estadísticas de la productora](/organizations/stats) los ves todos juntos, por período.
 
 ---
 
-¿Necesitás ayuda interpretando tus estadísticas? Contactanos por [WhatsApp](https://wa.me/5491173649182)
+¿Necesitás ayuda con tus estadísticas, o te falta alguna? Contactanos por [WhatsApp](https://wa.me/5491173649182)

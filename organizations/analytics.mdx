@@ -1,122 +1,98 @@
 ---
 title: "Analytics y Pixel"
-description: "Configurá Google Analytics y Meta Pixel para rastrear visitas en tus eventos"
+description: "Conectá tu Google Analytics y tu Meta Pixel para medir visitas y ventas de todos tus eventos"
 icon: "chart-line"
 ---
 
-# Analytics y Pixel
+Si hacés publicidad en Instagram, Facebook o Google, conectá tus herramientas para saber **cuántas ventas trajo cada campaña**. Se configura una vez y vale para **todos los eventos** de tu productora.
 
-Conectá tus herramientas de análisis para rastrear las visitas a las páginas públicas de tus eventos. Esto te permite medir el rendimiento de tus campañas publicitarias y entender el comportamiento de tus compradores.
-
-<Card title="¿Para qué sirve?" icon="info">
-  Al configurar Google Analytics o Meta Pixel en tu productora, se aplican automáticamente a **todos los eventos** de esa productora.
-</Card>
+Los datos los ves en tus propias cuentas de Meta y de Google Analytics, no en qrTicket.
 
 <Note>
-  Solo quien tiene permiso para **editar la productora** (Administrador, Sub-administrador o un rol personalizado con ese permiso) ve y configura esta sección. Ambas herramientas son **tuyas**: los datos los ves en tus propias cuentas de Meta Events Manager y Google Analytics, no dentro de qrTicket.
+  Necesitás permiso para **editar la productora** (Administrador, Sub-administrador o un rol con ese permiso). Mirá [Roles y permisos](/organizations/roles).
 </Note>
 
-## Google Analytics
+**Dónde está:** Dashboard → Tu productora → **"Analytics y Pixel"**.
 
-Rastrea visitas, conversiones y comportamiento de usuarios en las páginas de tus eventos.
-
-<Steps>
-  <Step title="Obtener tu ID de Google Analytics">
-    En tu cuenta de [Google Analytics](https://analytics.google.com), copiá tu ID de medición. Tiene el formato `G-XXXXXXXXXX`.
-  </Step>
-  <Step title="Configurar en qrTicket">
-    Dashboard → Tu productora → **"Analytics y Pixel"** → Pegá tu ID en el campo **"Google Analytics ID"**
-  </Step>
-  <Step title="Guardar">
-    Hacé clic en **"Guardar"** y listo. Las visitas a tus eventos empezarán a aparecer en tu panel de Google Analytics.
-  </Step>
-</Steps>
+<Frame>
+  <img src="/images/capturas/analytics-pixel.png" alt="Pantalla Analytics y Pixel con los campos Google Analytics ID y Meta Pixel, y la tarjeta API de Conversiones" />
+</Frame>
 
 ## Meta Pixel
 
-Rastrea visitas y conversiones desde Facebook e Instagram para optimizar tus campañas publicitarias.
-
 <Steps>
-  <Step title="Obtener tu Meta Pixel">
-    En tu [Meta Business Suite](https://business.facebook.com), copiá el código completo de tu Meta Pixel o solo el ID de 15 dígitos.
+  <Step title="Copiá tu Pixel">
+    Está en el [Administrador de eventos](https://business.facebook.com/events_manager) de Meta. Sirve el código completo o solo el ID (un número de unas 15 cifras).
   </Step>
-  <Step title="Configurar en qrTicket">
-    Dashboard → Tu productora → **"Analytics y Pixel"** → Pegá el código completo o el ID en el campo **"Meta Pixel"**
+  <Step title="Pegalo en «Meta Pixel»">
+    Si pegás el código completo, sacamos el ID solos. Tocá **"Guardar"**.
   </Step>
-  <Step title="Guardar">
-    Si pegás el código completo (que incluye `fbq('init', '...')`), qrTicket extrae automáticamente el ID.
+  <Step title="Sumá la API de Conversiones">
+    Es opcional, pero sin ella Meta se pierde algunas ventas. Está [acá abajo](#api-de-conversiones-de-meta).
   </Step>
 </Steps>
 
-<Note>
-  Ambos campos son opcionales. Podés configurar uno, ambos o ninguno.
-</Note>
+## Google Analytics
 
-## Qué medís automáticamente
-
-Una vez configurados, qrTicket dispara el **embudo de compra completo** hacia tu propio Pixel y tu propia cuenta de Google Analytics, en las páginas públicas de tus eventos. No tenés que configurar nada más:
-
-| Evento de Meta | En Google Analytics | Cuándo se envía | Qué datos lleva |
-| --- | --- | --- | --- |
-| `PageView` | `page_view` | En cada página de tu productora y de tus eventos (incluidas la compra y la confirmación) | — |
-| `ViewContent` | `view_item` | Cuando alguien abre la página de tu evento | El evento, el precio más bajo a la venta y la moneda |
-| `AddToCart` | — | Cada vez que suma una entrada o un combo | Ese producto, su precio y la moneda |
-| `InitiateCheckout` | `begin_checkout` | Cuando toca «Continuar» y pasa al checkout | El total del carrito, los productos y la cantidad de entradas |
-| `Purchase` | `purchase` | Cuando la compra está **pagada** y el comprador llega a la confirmación | El monto pagado, la moneda, los productos con precio y cantidad, y un identificador único de la compra |
-
-<Note>
-  `Purchase` se envía **solo cuando la compra está pagada**: un pago en efectivo que todavía está pendiente no cuenta como venta. Se informa una sola vez por compra, con el email, el teléfono y el nombre de quien compró como **Advanced Matching** (el SDK del Pixel los envía **hasheados**, cifrados de forma irreversible), para que Meta reconozca mejor a tus compradores.
-</Note>
-
-<Tip>
-  Tener el embudo completo te permite **optimizar tus campañas de Facebook, Instagram y Google**: medís conversiones reales, armás audiencias de quienes compran y calculás el retorno de tu inversión publicitaria.
-</Tip>
-
-<Note>
-  El Pixel y la GA de tu productora son **independientes** de los de qrTicket: los eventos de tus entradas van **solo a tus cuentas**, y tu pixel no recibe ningún evento de qrTicket. Si tu comprador usa un bloqueador de anuncios, el Pixel puede no cargar: para eso está la API de Conversiones.
-</Note>
+En [Google Analytics](https://analytics.google.com), copiá tu ID de medición (tiene la forma `G-XXXXXXXXXX`). Pegalo en **"Google Analytics ID"** y tocá **"Guardar"**.
 
 ## API de Conversiones de Meta
 
-El Pixel funciona en el navegador del comprador. Si cierra la app de Mercado Pago antes de volver a la confirmación, bloquea el Pixel o paga más tarde (en efectivo, o con una transferencia que aprobás después), esa venta no le llega a Meta desde el navegador.
+El Pixel funciona en el navegador de quien compra. Si esa persona no vuelve a la confirmación después de pagar, bloquea el Pixel o su transferencia se aprueba más tarde, Meta no se entera de la venta.
 
-Con la **API de Conversiones**, cada venta pagada también le llega a tu pixel **desde nuestro servidor**, con el mismo identificador que la del navegador, así Meta la cuenta **una sola vez**. Mejora la cantidad de compras que Meta atribuye a tus anuncios y su optimización.
+Con la **API de Conversiones**, cada venta también le llega a Meta **desde nuestro servidor**. No se cuenta dos veces: las dos llevan el mismo identificador.
 
 <Steps>
-  <Step title="Cargá tu Meta Pixel">
-    Primero tenés que tener tu Meta Pixel guardado en **"Analytics y Pixel"** (ver arriba).
+  <Step title="Guardá primero tu Meta Pixel">
+    Sin el Pixel cargado, la tarjeta no te deja conectar.
   </Step>
   <Step title="Generá el token en Meta">
-    En el [Administrador de eventos](https://business.facebook.com/events_manager) elegí tu pixel → **Configuración** → **API de Conversiones** → **Generar token de acceso**, y copialo.
+    En el [Administrador de eventos](https://business.facebook.com/events_manager), elegí tu pixel → **Configuración** → **Generar token de acceso**, y copialo.
   </Step>
   <Step title="Conectalo en qrTicket">
-    Dashboard → Tu productora → **"Analytics y Pixel"** → tarjeta **"API de Conversiones"** → pegá el token y tocá **"Conectar"**. Verificamos con Meta que el token tenga acceso a tu pixel antes de guardarlo.
+    En la tarjeta **"API de Conversiones"**, pegalo en **"Token de acceso"** y tocá **"Conectar"**. Antes de guardarlo comprobamos que funcione con tu pixel.
   </Step>
 </Steps>
 
-La tarjeta te muestra el estado: **Conectada** y la fecha de la última venta enviada, o **Con error** y lo que respondió Meta (por ejemplo, si el token venció o lo revocaste). En ese caso generá uno nuevo y tocá **"Cambiar token"**.
+La tarjeta dice **"Conectada"** y cuándo se envió la última venta. Si dice **"Con error"**, muestra lo que respondió Meta: generá un token nuevo y tocá **"Cambiar token"**.
 
 <Note>
-  El token queda guardado en nuestro servidor y **no se vuelve a mostrar**. Se usa solo para enviar las ventas de tus entradas a tu pixel. Si cambiás el Meta Pixel de tu productora, la conexión se borra y tenés que conectar el token del pixel nuevo. Las entradas que emite tu equipo a mano no se envían: no son ventas que traiga un anuncio.
+  El token no se vuelve a mostrar. Si cambiás el Meta Pixel, la conexión se borra: conectá el token del pixel nuevo.
 </Note>
+
+## Qué se mide
+
+No tenés que configurar nada más. En las páginas de tu productora y de tus eventos se envía:
+
+| Qué hizo la persona | En Meta | En Google Analytics |
+| --- | --- | --- |
+| Entró a una página | `PageView` | `page_view` |
+| Abrió tu evento | `ViewContent` | `view_item` |
+| Sumó una entrada, un adicional o un combo | `AddToCart` | — |
+| Pasó a completar sus datos | `InitiateCheckout` | `begin_checkout` |
+| Compró (con el pago confirmado) | `Purchase` | `purchase` |
+
+La compra lleva el monto, la moneda y los productos. A Meta también le llegan el email, el teléfono y el nombre de quien compró, **cifrados**, para que pueda relacionar la venta con tu anuncio.
+
+Un pago que todavía está pendiente no cuenta como venta. Las entradas que emite tu equipo a mano tampoco se envían.
 
 ## Preguntas frecuentes
 
 <AccordionGroup>
-  <Accordion title="¿Se aplica a todos mis eventos?">
-    Sí, la configuración es a nivel productora. Todos los eventos de esa productora tendrán el tracking configurado en sus páginas públicas.
+  <Accordion title="¿Puedo usar un pixel distinto en cada evento?">
+    No, es uno por productora. Si necesitás separarlos, creá otra productora.
   </Accordion>
-  <Accordion title="¿Puedo tener diferentes pixels por evento?">
-    No, la configuración es por productora. Si necesitás tracking diferente, podés crear productoras separadas.
+  <Accordion title="Los números de Meta no coinciden con mis ventas">
+    Es normal que haya diferencias: Meta solo cuenta las ventas que puede relacionar con tus anuncios. Para achicarla, conectá la [API de Conversiones](#api-de-conversiones-de-meta). Las ventas reales son las de [Estadísticas](/events/stats).
   </Accordion>
-  <Accordion title="¿Se cuentan dos veces las ventas si uso Pixel y API de Conversiones?">
-    No. Las dos envían la compra con el mismo identificador y Meta la deduplica.
+  <Accordion title="¿Mi pixel recibe datos de qrTicket o de otras productoras?">
+    No. Recibe solo lo que pasa en tus páginas.
   </Accordion>
-  <Accordion title="¿Afecta la velocidad de carga de mis eventos?">
-    El impacto es mínimo. Los scripts de Google Analytics y Meta Pixel se cargan de forma asíncrona.
+  <Accordion title="¿Hace más lentas mis páginas?">
+    El impacto es mínimo: se cargan sin frenar el resto de la página.
   </Accordion>
 </AccordionGroup>
 
 ---
 
-¿Necesitás ayuda configurando tus herramientas de análisis? Contactanos por [WhatsApp](https://wa.me/5491173649182)
+¿Necesitás ayuda? Contactanos por [WhatsApp](https://wa.me/5491173649182).

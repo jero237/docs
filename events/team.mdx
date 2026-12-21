@@ -4,17 +4,15 @@ description: "Gestioná los miembros del equipo asignados a tu evento"
 icon: "users"
 ---
 
-# Equipo del evento
-
-Cada evento tiene su propia sección de equipo donde podés ver a los miembros de la productora que participan y hacer seguimiento de sus ventas.
-
-<Card title="Equipo de productora vs. equipo de evento" icon="info">
-  Los miembros del equipo del evento provienen del equipo de la productora. Para agregar nuevos miembros, primero invitalos desde la [gestión de equipo de la productora](/organizations/team).
-</Card>
+Acá ves cuánto vendió cada persona en este evento y le ponés límites a tus vendedores. Las personas son las del equipo de tu productora: para sumar a alguien, invitalo desde la [gestión del equipo](/organizations/team).
 
 ## Acceder
 
 Dashboard → Tu evento → sección **Puerta y equipo** → **"Equipo"**
+
+<Frame>
+  <img src="/images/capturas/team-tabla.png" alt="Equipo del Evento: tabla con el nombre, el rol y lo vendido por cada miembro, y el menú de acciones abierto en un vendedor" />
+</Frame>
 
 ## Información del equipo
 
@@ -22,24 +20,41 @@ La tabla muestra para cada miembro:
 
 - **Nombre** del colaborador. Si su acceso está restringido a otros eventos, aparece la etiqueta **"Sin acceso al evento"**; si ya no es parte de la productora, **"Ex-miembro"**.
 - **Rol** asignado (Administrador, Vendedor, Escaner, etc.)
-- **Vendidos**: cantidad de entradas vendidas por ese miembro en este evento
+- **Vendidos**: cuántos productos y combos vendió en este evento, entre lo que emitió a mano y lo que entró por su link. Los combos vendidos en otro evento que incluyen una entrada para este aparecen como **"combos de otra fecha"**. Tocá la columna para ordenar y ver quién vendió más.
+
+La fila **"Sin vendedor asociado"** junta las ventas que no entraron por el link de nadie.
 
 ### Acciones disponibles
 
-- **Buscar:** Filtrá por nombre del miembro
-- **Exportar:** Descargá la lista del equipo
-- **Menú de cada miembro:** **"Ver Detalles"** (su ficha de ventas), **"Configurar límites"**, **"Actualizar Rol"**, **"Copiar link referido"** y **"Compartir link referido"**
-- **Selección múltiple:** al tildar varios miembros aparece una barra con **"Configurar límites"** y **"Eliminar"**
+En el menú de cada miembro (los tres puntos):
+
+- **"Ver Detalles"**: su ficha, con lo que vendió de cada producto y la recaudación.
+- **"Configurar límites"**: cuánto puede emitir. Aparece solo en los miembros con venta limitada.
+- **"Actualizar Rol"**: cambia su rol **en toda la productora**, no solo en este evento.
+- **"Copiar link referido"** y **"Compartir link referido"**: su [link personal](/events/referral#tu-link-personal), para mandárselo.
+- **"Eliminar"**: lo saca **de la productora entera**, no solo de este evento.
+
+Arriba de la tabla podés buscar por nombre y **exportar** la lista. Si tildás varios miembros, les configurás los límites (o los eliminás) a todos juntos.
+
+<Note>
+  ¿Querés que alguien vea solo algunos eventos? No lo elimines: [restringí su acceso](/organizations/team#gestionar-colaboradores-existentes) desde el equipo de la productora.
+</Note>
 
 ## Límites de venta
 
-Con **"Configurar límites"** definís cuántas entradas puede emitir cada vendedor por producto. Los productos aparecen agrupados en Entradas, Adicionales y Combos:
+Con **"Configurar límites"** definís cuánto puede emitir cada vendedor. Los productos aparecen agrupados en Entradas, Adicionales y Combos:
+
+<Frame>
+  <img src="/images/capturas/team-limites.png" alt="Ventana «Configurar límites» con un campo por producto y los botones Bloquear todo y Todo sin límite" style={{ maxWidth: "360px" }} />
+</Frame>
 
 - **Vacío:** sin límite.
 - **0:** bloqueado (no puede emitir ese producto).
 - **Un número:** el máximo que puede emitir.
 
-También tenés atajos **"Bloquear todo"** y **"Todo sin límite"**. El límite de un combo es independiente del límite de sus productos.
+**"Bloquear todo"** y **"Todo sin límite"** cambian todos los campos juntos. Al terminar, tocá **"Guardar cambios"**. El límite de un combo es independiente del de sus productos.
+
+Lo que el vendedor vende online con su link también suma a su límite: si ya lo alcanzó, no puede emitir más de ese producto.
 
 <Note>
   Los límites solo aplican a miembros con venta limitada, como el rol **Vendedor**.
@@ -47,9 +62,7 @@ También tenés atajos **"Bloquear todo"** y **"Todo sin límite"**. El límite 
 
 ## Invitar nuevos miembros
 
-Para agregar miembros al equipo, hacé clic en **"Invitar"**. Esto te redirige a la página de invitación de la productora.
-
-El rol que asignás define qué puede hacer cada persona. Por ejemplo, el rol **Escaner** solo permite validar entradas en la puerta. Si necesitás permisos a medida, podés crear roles personalizados desde la productora.
+Tocá **"Invitar"**: te lleva a la invitación de la productora, donde elegís el rol. Por ejemplo, el rol **Escaner** solo valida entradas en la puerta, y **Vendedor (solo link)** vende con su link pero no emite entradas a mano.
 
 <CardGroup cols={2}>
   <Card title="Gestión de equipo de la productora" icon="users" href="/organizations/team">

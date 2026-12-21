@@ -1,97 +1,85 @@
 ---
 title: "Bienvenido a qrTicket"
-description: "qrTicket es la plataforma más sencilla y económica para gestionar el acceso a tus eventos usando entradas digitales con códigos QR."
+description: "Empezá por acá: qué es qrTicket, cómo armar tu primer evento y dónde encontrar cada cosa de la guía"
 icon: "hand-wave"
 ---
 
-# ¿Qué es qrTicket?
+Con qrTicket creás tu evento, vendés entradas con QR y las validás en la puerta desde el celular. Tu público paga el precio que vos ponés, **sin cargo de servicio**, y la plata de cada venta va directo a tu cuenta.
 
-qrTicket es una herramienta tecnológica que te permite:
-
-- **Crear entradas digitales** con códigos QR únicos para tus eventos
-- **Vender entradas online** a través de MercadoPago, Stripe, Recurrente, dLocal, transferencia bancaria o WhatsApp
-- **Pre-vender adicionales** (estacionamiento, merchandising, guardarropa) que tus clientes canjean con QR
-- **Vender en la barra** desde cualquier celular: efectivo, posnet y MercadoPago, y pedidos desde el celular sin fila
-- **Controlar el acceso** escaneando códigos QR en tu evento
-- **Gestionar tu equipo** de trabajo y vendedores
-- **Obtener estadísticas** detalladas de tus ventas
-
-Todo esto **sin cargo de servicio**.
-
-## ¿Para quién es qrTicket?
-
-Perfecto para organizadores que manejan:
-
-- Fiestas y eventos sociales
-- Conferencias y charlas
-- Conciertos y espectáculos
-- Eventos deportivos
-- Cualquier actividad que requiera control de acceso
-
-## Conceptos básicos que necesitás conocer
+## ¿Qué querés hacer?
 
 <CardGroup cols={2}>
-  <Card title="Productora" icon="building">
-    Una "carpeta" que agrupa tus eventos. Cada productora tiene su propio equipo, créditos y configuración.
+  <Card title="Armar mi primer evento" icon="calendar-plus" href="/create-event">
+    Datos, entradas, cobro y publicación, en 4 pasos
   </Card>
-  <Card title="Créditos" icon="coins">
-    La moneda interna de qrTicket. **1 crédito = 1 entrada QR**. Los cargás antes, o los pagás del cobro de cada venta sin cargar nada.
+  <Card title="Cobrar las entradas" icon="credit-card" href="/events/sales">
+    MercadoPago, Stripe, transferencia, WhatsApp y más
   </Card>
-  <Card title="Evento" icon="calendar">
-    Cada actividad que organizás. Puede tener múltiples tipos de entradas y diferentes precios.
+  <Card title="Emitir entradas a mano" icon="ticket" href="/events/create-tickets">
+    Para invitados, cortesías y ventas en mano
   </Card>
-  <Card title="Escáner" icon="qrcode">
-    La herramienta para validar entradas en el día del evento, disponible en la web o como link compartible.
+  <Card title="Preparar la puerta" icon="qrcode" href="/events/scanner">
+    Escaneá con el celular, sin instalar nada
+  </Card>
+  <Card title="Vender en la barra" icon="martini-glass-citrus" href="/events/barra">
+    En el mostrador y con pedidos desde el celular
+  </Card>
+  <Card title="Sumar a mi equipo" icon="users" href="/organizations/team">
+    Vendedores, RRPP y gente de puerta, cada uno con su rol
+  </Card>
+  <Card title="Ver cómo vengo" icon="chart-line" href="/organizations/stats">
+    Ventas, ingresos y asistencia de todos tus eventos
+  </Card>
+  <Card title="Pedirle ayuda a Tiki" icon="robot" href="/assistant">
+    El asistente que responde y hace cambios dentro del panel
   </Card>
 </CardGroup>
 
-## ¿Cómo funciona?
+<Note>
+  ¿Compraste una entrada y la estás buscando? Andá a [Mis tickets](/buyers/my-tickets).
+</Note>
 
-El proceso es simple:
+## Si recién empezás
 
-1. **Registrarte** en qrTicket, con Google o con tu email
-2. **Crear una productora** para organizar tus eventos (arranca con **30 créditos de regalo**)
-3. **Crear tu evento** en 4 pasos: evento, entradas, cobro y publicación
-4. **Vender entradas** con el link de tu evento, cobrando con los medios de cobro que elijas
-5. **Comprar más créditos** cuando los necesites, o pagarlos cuando vendés
-6. **Validar el acceso** el día del evento con el escáner
+<Steps>
+  <Step title="Creá tu cuenta">
+    [Registrate](/signup) gratis, con Google o con tu email.
+  </Step>
+  <Step title="Creá tu productora">
+    Es la "carpeta" de tus eventos. [Arranca con 30 créditos de regalo](/create-organization): tus primeras 30 entradas no te cuestan nada.
+  </Step>
+  <Step title="Creá tu evento">
+    El [asistente](/create-event) te lleva paso a paso. Al terminar ya tenés un link para vender.
+  </Step>
+  <Step title="Compartí el link y vendé">
+    Con al menos un [medio de cobro](/events/sales) activo, tu público compra desde el celular y recibe su QR.
+  </Step>
+  <Step title="Escaneá en la puerta">
+    Abrís el [escáner](/events/scanner) o le mandás el link a tu equipo de puerta.
+  </Step>
+</Steps>
 
-## Ventajas de usar qrTicket
+## Cuatro palabras que vas a ver siempre
 
-<AccordionGroup>
-  <Accordion title="Sin cargo de servicio">
-    A diferencia de otras plataformas, no cobramos un porcentaje por cada entrada vendida. Solo pagás un crédito fijo por entrada: cargado antes o descontado del cobro de cada venta.
-  </Accordion>
-  <Accordion title="Venta simplificada">
-    Tu evento tiene su propia página web donde los compradores pueden adquirir entradas en solo 3 clics.
-  </Accordion>
-  <Accordion title="Múltiples formas de cobro">
-    Integrá MercadoPago para cobros automáticos, usá Stripe para cobros con tarjeta internacional si tu productora está fuera de Argentina, conectá Recurrente si tu productora es de Guatemala, El Salvador u Honduras, sumá dLocal para cobrar con tarjeta y transferencias locales en buena parte de Latinoamérica, habilitá transferencia bancaria para cobros directos a tu cuenta, o usá WhatsApp para coordinar ventas de forma personalizada.
-  </Accordion>
-  <Accordion title="Control total">
-    Gestioná tu equipo, configurá permisos, exportá listas de invitados y obtené estadísticas detalladas.
-  </Accordion>
-  <Accordion title="Escáner profesional">
-    Validá entradas desde cualquier dispositivo con cámara, sin necesidad de apps adicionales.
-  </Accordion>
-</AccordionGroup>
+| Palabra | Qué es |
+| --- | --- |
+| [Productora](/organizations/index) | La "carpeta" que agrupa tus eventos, con su equipo, sus créditos y sus cuentas de cobro |
+| [Evento](/events/index) | Cada fecha que organizás, con sus entradas, precios y página de venta |
+| [Crédito](/credits/what-are-credits) | Lo que cobra qrTicket: **1 crédito por entrada emitida**, un valor fijo, nunca un porcentaje |
+| [Escáner](/events/scanner) | La cámara que valida las entradas en la puerta, con tu cuenta o con un link |
 
-## Próximos pasos
+## Dónde está cada cosa
 
-Ahora que conocés qrTicket, es hora de comenzar:
+Cuando entrás a tu productora, **"Mi productora"** muestra tus próximos eventos y el menú con todo lo demás. Si entrás a un evento, el menú pasa a ser el de ese evento.
 
-<CardGroup cols={2}>
-  <Card title="Registrarte" icon="user-plus" href="/signup">
-    Creá tu cuenta gratis en qrTicket
-  </Card>
-  <Card title="Crear productora" icon="building" href="/create-organization">
-    Configurá tu primera productora
-  </Card>
-  <Card title="Crear evento" icon="calendar-plus" href="/create-event">
-    Armá tu primer evento en 4 pasos
-  </Card>
-</CardGroup>
+<Frame>
+  <img src="/images/capturas/welcome-mi-productora.png" alt="Página Mi productora con el menú lateral, los créditos disponibles y los próximos eventos" />
+</Frame>
+
+<Tip>
+  Dentro del panel, en el menú de tu cuenta (abajo a la izquierda), tenés **"Guía de uso"**, **"Novedades"** y **"Soporte"**. En [Novedades](https://qrticket.app/novedades) está todo lo que vamos sumando.
+</Tip>
 
 ---
 
-¿Tenés alguna duda? Podés contactarnos por [WhatsApp](https://wa.me/5491173649182) o seguir nuestra guía paso a paso.
+¿No encontrás lo que buscás? Escribinos por [WhatsApp](https://wa.me/5491173649182).

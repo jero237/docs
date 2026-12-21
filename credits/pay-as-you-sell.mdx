@@ -4,9 +4,7 @@ description: "Las dos formas de pagar los créditos de un evento: cargarlos ante
 icon: "hand-holding-dollar"
 ---
 
-# Cargá y ahorrá o pagá cuando vendés
-
-Cada entrada que emitís usa **1 crédito**: un valor fijo, nunca un porcentaje del precio. En cada evento elegís cómo pagarlo:
+Cada entrada que emitís usa [1 crédito](/credits/what-are-credits): un valor fijo, nunca un porcentaje. En cada evento elegís cómo pagarlo:
 
 <CardGroup cols={2}>
   <Card title="Cargá y ahorrá" icon="piggy-bank">
@@ -21,10 +19,10 @@ El comprador paga lo mismo en los dos casos: el crédito siempre lo pagás vos, 
 
 ## Cómo funciona «Pagá cuando vendés»
 
-Cuando alguien compra una entrada con un medio que lo permite, del cobro sale el valor del crédito de esa entrada y **el resto llega a tu cuenta**, igual que siempre. No hace falta tener créditos cargados: el evento sigue vendiendo con esos medios aunque tu saldo esté en 0.
+Cuando alguien compra con MercadoPago (Argentina) o con tarjeta por Stripe, del cobro sale el valor del crédito de cada entrada y **el resto llega a tu cuenta**, igual que siempre. El evento sigue vendiendo con esos medios aunque tu saldo esté en 0.
 
 <Info>
-  **El crédito no es la comisión del medio de pago.** MercadoPago y Stripe cobran su comisión como siempre, y es de ellos: qrTicket no la cobra ni la toca. El crédito es el costo fijo de qrTicket por entrada, el mismo de siempre; con «Pagá cuando vendés» solo cambia de dónde sale: del cobro, en vez de tu saldo.
+  **El crédito no es la comisión del medio de pago.** MercadoPago y Stripe cobran la suya aparte, como siempre, y es de ellos. El crédito es el costo fijo de qrTicket: acá solo cambia de dónde sale.
 </Info>
 
 | La venta se cobra con… | ¿De dónde sale el crédito? |
@@ -33,7 +31,7 @@ Cuando alguien compra una entrada con un medio que lo permite, del cobro sale el
 | **Stripe** (todos los países menos Brasil) | Del cobro de la venta |
 | Transferencia automática, dLocal, Recurrente | De tus créditos cargados |
 | Transferencia bancaria, WhatsApp | De tus créditos cargados |
-| Entradas gratis y las que emitís a mano | De tus créditos cargados |
+| Entradas gratis y las que emitís o importás a mano | De tus créditos cargados |
 
 <Note>
   Los medios que no permiten descontar el crédito del cobro siguen usando tus créditos cargados. Si en un evento «Pagá cuando vendés» no te quedan créditos, esos medios dejan de ofrecerse y el evento sigue vendiendo solo con MercadoPago o Stripe.
@@ -41,11 +39,10 @@ Cuando alguien compra una entrada con un medio que lo permite, del cobro sale el
 
 ### Cuánto cuesta
 
-Cada entrada vale lo mismo que en el **Pack 100**: el precio por crédito del pack más chico de tu moneda. Cargando créditos antes pagás menos por entrada (hasta el precio del **Pack 2000**), así que si ya sabés cuántas vas a vender, te conviene cargar.
+Cada entrada vale lo mismo que en el **pack de 100**, el más chico. Cargando antes pagás menos: si ya sabés cuántas vas a vender, te conviene cargar. Los dos precios los ves en **Créditos**, debajo de tu saldo, y al elegir la opción en Cobros.
 
 - Con [marca blanca](/organizations/white-label), cada entrada usa **2 créditos**, igual que con créditos cargados.
 - Los [pedidos de la Barra desde el celular](/events/barra-pedidos) pagados con MercadoPago también pagan su crédito del cobro: **1 por pedido**, traiga los tragos que traiga.
-- Si el precio de una compra es tan bajo que el crédito se llevaría casi todo el cobro, esa compra usa tus créditos cargados.
 
 ### Devoluciones
 
@@ -60,7 +57,11 @@ Se elige adentro de **MercadoPago** (en Argentina) y de **Stripe**, que son los 
     En el paso **"Cobro"** del asistente, o después en **"Cobros"** del evento, tocá la tarjeta y activá **"Vender con…"**.
   </Step>
   <Step title="Elegí en «Créditos de qrTicket»">
-    Debajo de **"¿Quién paga la comisión?"**: **Con tus créditos** (viene marcado) o **Del cobro de cada venta**. Es la misma opción en los dos paneles, se guarda al instante y vale para las compras nuevas.
+    Debajo de la **Comisión**, en **"Créditos de qrTicket"**: **Con tus créditos** (viene marcado) o **Del cobro de cada venta**. Es la misma opción en los dos paneles y vale para las compras nuevas de todo el evento.
+
+    <Frame>
+      <img src="/images/capturas/pay-as-you-sell-opcion.png" alt="Panel de MercadoPago con la opción Créditos de qrTicket: Con tus créditos o Del cobro de cada venta" />
+    </Frame>
   </Step>
 </Steps>
 
@@ -81,8 +82,8 @@ Se elige adentro de **MercadoPago** (en Argentina) y de **Stripe**, que son los 
   <Accordion title="¿Puedo cambiar de opción con el evento a la venta?">
     Sí, desde **Cobros**. Cada compra queda con la opción que estaba elegida cuando se hizo.
   </Accordion>
-  <Accordion title="¿Mi público paga algo extra?">
-    No. El crédito sale de lo que cobrás vos; el comprador paga el precio que pusiste (más la comisión del medio de pago, solo si elegiste que la pague él).
+  <Accordion title="Elegí esta opción y MercadoPago igual usa mis créditos cargados">
+    Pasa si conectaste MercadoPago pegando un token a mano. Volvé a conectarlo con el botón de qrTicket, en [MercadoPago](/organizations/mercadopago). También pasa en compras de precio muy bajo, donde el crédito se llevaría casi todo el cobro.
   </Accordion>
   <Accordion title="Tengo MercadoPago fuera de Argentina, ¿puedo pagar cuando vendo?">
     Por ahora no con MercadoPago: fuera de Argentina, «Pagá cuando vendés» funciona con **Stripe**.
@@ -102,4 +103,4 @@ Se elige adentro de **MercadoPago** (en Argentina) y de **Stripe**, que son los 
 
 ---
 
-¿Dudas? Contactanos por [WhatsApp](https://wa.me/5491173649182)
+¿Dudas? Escribinos por [WhatsApp](https://wa.me/5491173649182).

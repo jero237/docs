@@ -4,81 +4,98 @@ description: "Armá tu evento en 4 pasos: evento, entradas, cobro y publicación
 icon: "calendar-plus"
 ---
 
-# Crear tu primer evento
+El asistente tiene 4 pasos: **Evento**, **Entradas**, **Cobro** y **Publicar**. Casi todo se puede cambiar después; lo único fijo es el **precio** de cada entrada (para cambiarlo, creás otra).
 
-El asistente para crear eventos tiene 4 pasos: **Evento**, **Entradas**, **Cobro** y **Publicar**. Si acabás de crear tu primera productora, se abre solo; si no, desde tu productora tocá **"Nuevo evento"** (o **"Crear mi primer evento"** si todavía no tenés ninguno).
-
-<Frame>
-  <img src="/images/wizard-paso-evento.png" alt="Primer paso del asistente para crear un evento, con nombre, fecha, horarios, flyer y ubicación" style={{ maxWidth: "360px" }} />
-</Frame>
+Si acabás de crear tu primera productora, el asistente se abre solo. Si no, desde tu productora tocá **"Crear mi primer evento"** o, si ya tenés otros, **"Nuevo evento"**.
 
 <Steps>
   <Step title="Evento">
-    - **Nombre del evento:** ej: "Fiesta de Fin de Año".
-    - **Fecha:** el día del evento. Si dura más de un día, marcá **"Dura varios días"** y elegí la **fecha de finalización**.
-    - **Empieza / Termina** (opcionales): la hora de inicio y de fin. Si la hora de fin es anterior a la de inicio (ej: de 23:00 a 06:00), entendemos que termina al día siguiente. En los eventos de varios días no hay horarios: los de cada día van en la descripción.
-    - **Imagen del evento:** subí el flyer en JPG, PNG o WebP, formato **3:4 vertical**.
+    - **Nombre del evento** y **Fecha**.
+    - **Empieza / Termina** (opcionales). Si termina a las 06:00 del día siguiente, poné 06:00 y listo.
+    - **Imagen del evento:** tu flyer, idealmente vertical (3:4). Podés subir una foto del celular; si es una captura de pantalla, te ofrecemos recortar las franjas.
     - **Ubicación:** buscá la dirección o escribí el texto que quieras.
-    - **Descripción** (opcional): line-up, horarios, dress code, edad mínima…
-    - **Más opciones** (opcional): Instagram y sitio web del evento (podés usar los de tu productora) y la **galería del evento**, con hasta 12 imágenes y/o videos.
+    - **Descripción** (opcional): line-up, dress code, edad mínima.
+
+    <Frame>
+      <img src="/images/capturas/create-event-paso-evento.png" alt="Primer paso del asistente con el nombre, la fecha, los horarios y el flyer del evento" style={{ maxWidth: "360px" }} />
+    </Frame>
+
+    <Accordion title="Eventos de varios días, Instagram, web y galería">
+      - Si dura más de un día, marcá **"Dura varios días"** y elegí la **fecha de finalización**. En ese caso no se cargan horarios: los de cada día van en la descripción.
+      - En **"Más opciones"** sumás el Instagram y el sitio web del evento (podés usar los de tu productora) y una galería de hasta 12 imágenes o videos.
+    </Accordion>
   </Step>
   <Step title="Entradas">
-    Lo que vas a vender, en tres partes: **Entradas**, **Adicionales** y **Combos**. El botón **"Siguiente"** te lleva por las tres antes de pasar al próximo paso.
+    Cargá al menos un tipo de entrada: tocá una sugerencia (como **General** o **VIP**) o agregá una personalizada. Poné el **precio**, o marcala como gratis, y el **stock** si tenés un cupo.
 
-    - **Entradas:** tocá una sugerencia (General, VIP, Preventa, Primera Tanda) o agregá una personalizada.
-    - **Adicionales:** lo que se compra con la entrada y se canjea en el evento con el QR (ej: Estacionamiento, Remera, Guardarropa, Traslado).
-    - **Combos:** packs a precio especial (ej: "Entrada + adicional" o "2x1 entradas"). Necesitás al menos una entrada o un adicional para armarlos.
+    El botón de abajo te lleva por las tres partes de este paso:
+
+    - **Entradas:** lo que da acceso al evento.
+    - **Adicionales** (opcional): lo que se compra con la entrada y se canjea con su QR, como estacionamiento o una remera.
+    - **Combos** (opcional): varias cosas juntas a un precio especial, como un 2x1.
+
+    <Frame>
+      <img src="/images/capturas/create-event-paso-entradas.png" alt="Paso Entradas del asistente, con las pestañas Entradas, Adicionales y Combos y la entrada General cargada con su precio y stock" />
+    </Frame>
 
     <Note>
-      Los tragos no van acá: cuando el evento esté creado, los cargás en la [Barra](/events/barra), que cobra en el mostrador y desde el celular.
+      ¿Vendés tragos? En los países donde está la [Barra](/events/barra) se cargan ahí, cuando el evento ya está creado.
     </Note>
 
-    Por cada producto cargás **nombre**, **precio** (o marcalo como gratis) y **stock** (opcional). En **"Más opciones"** están el estado, el límite por compra y la descripción. Si ya tenés productos en tu catálogo, usá **"Importar del catálogo"**.
+    <Accordion title="Límite por compra, estado y catálogo">
+      - En **"Más opciones"** de cada producto están el **estado**, el **límite por compra** y la descripción. Si no cargás un límite, cada compra lleva hasta 10 (4 si es gratis).
+      - Una entrada gratis y visible la puede reclamar cualquiera que tenga el link del evento. Si es para invitados, dejala oculta: te lo ofrecemos debajo del precio.
+      - Si ya tenés productos en tu [catálogo](/organizations/catalogue), traelos con **"Importar del catálogo"**.
 
-    Más detalle en [Productos](/events/products).
+      Todo lo demás está en [Productos](/events/products).
+    </Accordion>
   </Step>
   <Step title="Cobro">
-    Elegí uno o más medios de cobro. Tocá cada tarjeta para configurarlo y activalo con el interruptor **"Vender con…"**. Los medios que ves dependen del país de tu productora:
+    Elegí uno o más medios de cobro. Tocá la tarjeta, activá **"Vender con…"** y completá lo que pida. Ves solo los que funcionan en el país de tu productora.
 
-    - **MercadoPago:** tarjeta, débito y dinero en cuenta. Cobro automático.
-    - **Recurrente:** para productoras de Guatemala, El Salvador y Honduras. Cobro automático.
-    - **dLocal:** tarjeta, débito y transferencias locales en Argentina, Brasil, Chile, Colombia, Ecuador, Guatemala, México, Perú y Uruguay. Cobro automático.
-    - **Stripe:** tarjetas de todo el mundo. Cobro automático.
-    - **Transferencia bancaria:** el comprador sube el comprobante y vos lo aprobás (semiautomático, sin comisión).
-    - **WhatsApp:** tus RRPP coordinan el pago por chat (manual, sin comisión).
+    | Medio | Cómo se confirma |
+    | --- | --- |
+    | MercadoPago, Stripe, Recurrente, dLocal | Solo, al aprobarse el pago |
+    | Transferencia automática (Argentina) | Sola, al acreditarse la plata |
+    | Transferencia bancaria | Suben el comprobante y vos aprobás |
+    | WhatsApp | Tus RRPP coordinan el pago por chat |
 
-    En Argentina también puede aparecer **Transferencia automática**: la transferencia se aprueba sola, sin comprobantes.
+    <Frame>
+      <img src="/images/capturas/create-event-paso-cobro.png" alt="Una tarjeta por cada medio de cobro disponible, con su comisión y si está activo" />
+    </Frame>
 
-    En los medios con comisión elegís **"¿Quién paga la comisión?"**: **El comprador** o **Vos**. En MercadoPago (Argentina) y Stripe también elegís **"Créditos de qrTicket"**: **Con tus créditos** (lo de siempre, viene marcado) o **Del cobro de cada venta**, sin cargar nada. Mirá [Cargá y ahorrá o pagá cuando vendés](/credits/pay-as-you-sell). Si MercadoPago, Stripe, Recurrente o dLocal piden conectar una cuenta, el mismo panel te muestra cómo hacerlo.
+    En los medios con comisión elegís si la paga el comprador o vos. En MercadoPago (Argentina) y Stripe, además, elegís si los créditos salen de tu saldo o [del cobro de cada venta](/credits/pay-as-you-sell).
 
     <Tip>
-      Si vendés solo con RRPP, no hace falta activar ningún medio de cobro: cada RRPP coordina el pago y emite las entradas desde **"Emitir entradas"**.
+      Si vendés solo con RRPP, podés seguir sin activar ninguno: cada RRPP cobra por su lado y [emite las entradas a mano](/events/create-tickets).
     </Tip>
-
-    Podés cambiar todo esto después desde [Cobros](/events/sales), en el menú del evento.
   </Step>
   <Step title="Publicar">
-    - **Publicar en qrTicket:** tu evento sale gratis en la cartelera de qrTicket y puede ir a la historia de Instagram de qrTicket. Lo revisamos antes de publicarlo y te avisamos por mail. Para publicarlo necesitás **un medio de cobro** y **el flyer**; si falta algo, el asistente te muestra qué y te lleva al paso correspondiente.
-    - **Permitir transferir entradas:** quien compra puede pasarle su entrada a otra persona (viene activado).
+    - **Publicar en qrTicket:** tu evento sale gratis en la cartelera. Necesita el flyer y un medio de cobro; si te falta algo, tocalo y volvés a ese paso.
+    - **Permitir transferir entradas:** quien compra puede pasarle su entrada a otra persona. Viene activado.
 
-    Tocá **"Crear evento"**. Si no lo publicaste, te preguntamos **"¿Crear sin publicar?"**: el evento se vende igual con su link, y lo podés publicar después.
-
-    <Tip>
-      Si tu flyer lleva el [logo de qrTicket](https://qrticket.app/marca), tu evento puede salir en Destacados.
-    </Tip>
+    Tocá **"Crear evento"**. Sin publicar también se vende, con el link del evento, y lo podés publicar más adelante.
   </Step>
 </Steps>
 
-## Después de crear
+## Qué pasa después
 
-Llegás a la página de tu evento. Arriba vas a ver una tarjeta con lo que le falta para vender (por ejemplo **"Elegí cómo cobrar"**, **"Subí el flyer"** o **"Publicalo en qrTicket"**). Cuando está todo, dice **"Ya podés vender"**: compartí el link y listo.
+Llegás a la página de tu evento. Si ya tiene un medio de cobro, ya podés vender: compartí el link. Si no, te muestra el paso que falta, **"Elegí cómo cobrar"**.
+
+Si elegiste publicarlo, una revisión automática lo mira al instante. Si está todo bien, sale en la cartelera en el momento; si algo no cierra, lo revisa nuestro equipo. Te avisamos por mail cuando se publica. Mientras tanto, el link funciona igual.
+
+<Tip>
+  Si tu flyer lleva el [logo de qrTicket](https://qrticket.app/marca), tu evento puede salir en Destacados.
+</Tip>
+
+## Próximos pasos
 
 <CardGroup cols={2}>
-  <Card title="Productos" icon="box" href="/events/products">
-    Entradas, adicionales y combos
+  <Card title="Cobros" icon="credit-card" href="/events/sales">
+    Conectar cuentas y ajustar cada medio de cobro
   </Card>
-  <Card title="Cobros" icon="cart-shopping" href="/events/sales">
-    MercadoPago, Stripe, transferencia y WhatsApp
+  <Card title="Editar evento" icon="pen-to-square" href="/events/settings">
+    Términos, datos que pedís al comprador y publicación
   </Card>
   <Card title="Escáner" icon="qrcode" href="/events/scanner">
     Prepará la puerta para el día del evento
@@ -86,19 +103,7 @@ Llegás a la página de tu evento. Arriba vas a ver una tarjeta con lo que le fa
   <Card title="Barra" icon="martini-glass-citrus" href="/events/barra">
     Vendé tragos en el mostrador y desde el celular
   </Card>
-  <Card title="Equipo" icon="users" href="/organizations/team">
-    Sumá colaboradores con sus roles
-  </Card>
 </CardGroup>
-
-## Ejemplo práctico
-
-**Evento:** "Fiesta de Cumpleaños"
-
-1. **Evento:** nombre, fecha, empieza 21:00 y ubicación.
-2. **Entradas:** General (\$5000) y un adicional "Estacionamiento" (\$2000).
-3. **Cobro:** WhatsApp activado para coordinar los pagos.
-4. **Publicar:** sin publicar (se comparte solo con el link) y transferencia de entradas activada.
 
 ---
 

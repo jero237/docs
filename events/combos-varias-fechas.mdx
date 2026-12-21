@@ -4,8 +4,6 @@ description: "Vendé dos o más fechas juntas, como Navidad + Año Nuevo, en una
 icon: "calendar-plus"
 ---
 
-# Combos de varias fechas
-
 Un combo puede incluir entradas de **otro evento de tu productora**. Así vendés, por ejemplo, **Navidad + Año Nuevo** en una sola compra: tu cliente paga una vez y recibe **una entrada por fecha**, cada una con el flyer de su evento y su propio QR.
 
 <Card title="Cada fecha, como una venta más" icon="ticket">
@@ -15,10 +13,8 @@ Un combo puede incluir entradas de **otro evento de tu productora**. Así vendé
 ## Prerrequisitos
 
 - Los dos eventos creados en la misma productora, con sus tipos de entrada (ver [Productos del evento](/events/products)).
-- Permiso para crear productos en los dos eventos.
+- Un rol que pueda crear productos y acceso a los dos eventos.
 - La otra fecha todavía no pasó.
-
----
 
 ## Crear el combo
 
@@ -37,6 +33,10 @@ Un combo puede incluir entradas de **otro evento de tu productora**. Así vendé
   </Step>
 </Steps>
 
+<Frame>
+  <img src="/images/capturas/combos-varias-fechas-crear.png" alt="Sección Sumar de otra fecha de un combo, con la entrada de Noche Retro elegida y cómo se reparte en las estadísticas" />
+</Frame>
+
 <Tip>
   Si no querés que la entrada de la otra fecha se venda suelta, creala en ese evento como **Oculta**: igual se puede sumar al combo.
 </Tip>
@@ -44,8 +44,6 @@ Un combo puede incluir entradas de **otro evento de tu productora**. Así vendé
 <Warning>
   Una vez creado, el combo no cambia de productos ni de precio (como todos los combos). Para cambiarlos, creá otro.
 </Warning>
-
----
 
 ## Qué recibe tu cliente
 
@@ -58,37 +56,33 @@ Un combo puede incluir entradas de **otro evento de tu productora**. Así vendé
   Cuando la otra fecha termina, el combo deja de venderse solo: desaparece de la página de compra y de Emitir entradas.
 </Note>
 
----
-
 ## Venta por tiempo limitado
 
 Para que la promo apure a tus clientes, en **Programar venta** elegí **Termina → En una fecha**. Durante la última semana, la página de compra muestra una cuenta regresiva en el combo («Termina en 2 d 05:12:40»). Mirá [Tandas y ventana de venta](/events/tandas).
 
----
-
 ## Emitir el combo a mano
 
-Tu equipo de ventas lo emite desde **Emitir entradas** del evento donde se vende, como cualquier combo. Al terminar ve **un link por fecha** para compartir, y el mail sale con las dos entradas, una en cada mensaje. Las ventas quedan a nombre de quien las emitió en las dos fechas.
-
----
+Tu equipo de ventas lo emite desde **Emitir entradas** del evento donde se vende, como cualquier combo. Al terminar ve **un link por fecha** para compartir, y si carga el email de la persona, le llega un mail por fecha. Las ventas quedan a nombre de quien las emitió en las dos fechas.
 
 ## Qué ves en la otra fecha
 
-En **Productos** de la otra fecha (por ejemplo, Navidad), la pestaña **Combos** muestra **Combos de otras fechas**: cuántos se vendieron y cuántas entradas de esa fecha siguen vigentes. En **Tipos de Entrada** una línea suma esas entradas, que la tabla no cuenta como venta directa. Sirve para calcular cuánta gente va a venir a cada noche.
+En **Productos** de la otra fecha (por ejemplo, Navidad), la pestaña **Combos** muestra **Combos de otras fechas**: cuántos se vendieron, cuántas entradas de esa fecha siguen vigentes y cuánta plata dejaron en este evento. En **Tipos de Entrada** una línea suma esas entradas, que la tabla no cuenta como venta directa. Sirve para calcular cuánta gente va a venir a cada noche.
 
 En los invitados de la otra fecha, cada persona del combo aparece con su entrada. Su monto dice **«Parte del combo»** y el detalle lleva a la compra original.
-
----
 
 ## Cómo se reparte la plata en las estadísticas
 
 El cliente paga un solo precio, y cada fecha muestra **su parte** en sus estadísticas, según los precios de los productos que incluye el combo.
 
-Por ejemplo: General Año Nuevo a $20.000 y General Navidad a $10.000, en un combo de $24.000. Año Nuevo suma $16.000 y Navidad $8.000. Si todos los productos son sin precio, todo queda en el evento donde se vende.
+Por ejemplo: General Año Nuevo a $20.000 y General Navidad a $10.000, en un combo de $24.000. Año Nuevo suma $16.000 y Navidad $8.000. Si todos los productos son gratis, todo queda en el evento donde se vende.
 
-La compra completa (y el comprobante del pago) está en el evento donde se vendió el combo. En la otra fecha, la compra dice «Parte de un combo pagado en…».
+Por eso los números de un evento no siempre dan "vendidos × precio". Cada pantalla te lo aclara:
 
----
+- **Ingresos**, en [Estadísticas](/events/stats): cuenta la parte de **este** evento y dice cuánto viene de un combo vendido en la otra fecha, o cuánto se cuenta allá.
+- **Recaudación por cuenta:** cuenta todo lo que se **cobró** acá, porque la plata entra completa en la cuenta del evento que vendió el combo.
+- **Productos → Combos:** muestra la parte de este evento y, debajo, la que quedó en el otro.
+
+La compra completa y su comprobante están en el evento donde se vendió el combo. En la otra fecha, la compra dice «Parte de un combo pagado en…».
 
 ## Cupo, créditos, reembolsos
 
@@ -97,7 +91,7 @@ La compra completa (y el comprobante del pago) está en el evento donde se vendi
     No. Como cualquier combo, tiene **su propio stock** (el campo Stock del combo). El cupo total de Navidad es el de sus entradas más el de los combos que la incluyen.
   </Accordion>
   <Accordion title="¿Cuántos créditos usa?">
-    Uno por entrada, como siempre: un combo de dos fechas usa **2 créditos**.
+    Uno por entrada, como siempre: un combo de dos fechas usa **2 créditos** (4 con [marca blanca](/organizations/white-label)).
   </Accordion>
   <Accordion title="¿Cómo se reembolsa?">
     Desde la compra en el evento donde se vendió el combo. El reembolso **anula las dos fechas**. La entrada de la otra fecha no se reembolsa por separado, porque el pago es uno solo.
@@ -120,6 +114,10 @@ La compra completa (y el comprobante del pago) está en el evento donde se vendi
     No. Una entrada que se vende solo a una lista se compra en su propio evento.
   </Accordion>
   <Accordion title="¿Las preguntas para el comprador de la otra fecha se hacen en la compra?">
-    No: en la compra se piden las de este evento. Si la otra fecha necesita datos propios, configuralos para que se completen al abrir la entrada (ver [Configuración del evento](/events/settings)).
+    No: en la compra se piden las de este evento. Si la otra fecha necesita datos propios, configuralos para que se completen al abrir la entrada (ver [Campos personalizados](/events/settings#campos-personalizados)).
   </Accordion>
 </AccordionGroup>
+
+---
+
+¿Dudas con tus combos? Contactanos por [WhatsApp](https://wa.me/5491173649182)

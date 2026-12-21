@@ -1,123 +1,123 @@
 ---
 title: "Emitir entradas"
-description: "Cómo emitir entradas manualmente para tu evento: invitados, ventas en mano o una lista importada"
+description: "Cómo emitir entradas a mano para tu evento: invitados, ventas en mano o una lista importada"
 icon: "ticket"
 ---
 
-# Emitir entradas
+Desde acá les generás entradas a personas puntuales: invitados, prensa, ventas en efectivo o por WhatsApp. Los tipos de entrada (General, VIP…) se crean en [Productos](/events/products).
 
-Desde **Emitir entradas** les generás entradas a personas puntuales: invitados, cortesías o ventas en mano. Los tipos de entrada (General, VIP…) se crean en [Productos](/events/products); acá elegís cuál darle a cada persona. El asistente te guía en cuatro pasos: **Producto → Invitados → Revisar → Listo**.
+Entrá desde **Dashboard → Tu evento → sección Ventas → "Emitir entradas"**. Hay dos formas:
 
-Cada entrada que generás consume **1 crédito** del balance de tu productora.
+| Pestaña | Cuándo usarla |
+| --- | --- |
+| **Manual** | Pocas personas, o solo tenés los nombres. |
+| **Importar lista** | Tenés una planilla con emails y querés mandarle a cada uno su entrada. |
 
 <Card title="1 crédito = 1 entrada" icon="coins">
-  No importa el tipo de entrada ni su precio: cada entrada generada consume 1 crédito.
+  Cada entrada que emitís usa 1 crédito cargado, también las gratis. Con [marca blanca](/organizations/white-label) usa 2.
 </Card>
 
-## ¿Cuándo emitir entradas manualmente?
+## Emitir a mano
+
+<Steps>
+  <Step title="Producto">
+    Tocá qué querés emitir: una entrada, un adicional o un combo. Si tenés un [cupón](/events/coupons), cargalo en **"Cupón de descuento (opcional)"**.
+  </Step>
+  <Step title="Invitados">
+    Escribí un nombre y presioná **Enter**, o copiá una lista y tocá **"Pegar lista"**. Con **+** le das varias entradas a la misma persona. Para mezclar tipos (Juan con VIP, María con General), tocá **"Otro tipo"**.
+
+    <Frame>
+      <img src="/images/capturas/create-tickets-invitados.png" alt="Paso Invitados de Emitir entradas con tres personas cargadas en General y las opciones Otro tipo y Pegar lista" />
+    </Frame>
+  </Step>
+  <Step title="Revisar">
+    Controlá los nombres y completá los datos que pida tu evento, como email o DNI. El botón te dice cuántas vas a emitir, por ejemplo **"Emitir 3 entradas"**.
+  </Step>
+  <Step title="Listo">
+    Compartí las entradas con **"Compartir enlace"** o **"Copiar enlace"**. Si cargaste emails, ya les llegaron.
+  </Step>
+</Steps>
+
+<Note>
+  **Aviso de repetidos:** si alguien con ese nombre y apellido ya está en el evento, aparece un aviso como *"Ya lo cargaste vos"* o *"Ya compró online"*. No te frena: puede ser otra persona con el mismo nombre.
+</Note>
+
+### Que cada invitado la reciba por email
+
+Si cargás el email de una persona, le llega su entrada sola al emitirla. Cada email recibe **solo sus entradas**, no las del resto.
+
+Para que el formulario te pida el email, activalo una vez en **Editar evento → Datos del comprador → "Carga manual"** ([cómo se hace](/events/settings#carga-manual)). Ahí también podés pedir DNI y teléfono.
+
+Al terminar ves a quién se le mandó. Si algún email falló, aparece cuál: pasale el enlace. Un email mal escrito, como `gmail.con`, se avisa antes de emitir.
+
+<Warning>
+  El enlace del final abre **todas** las entradas de esa emisión. Para mandarle a cada uno la suya, cargá los emails o compartila desde [Compras y transferencias](/events/guests#acciones-sobre-un-invitado).
+</Warning>
+
+## Importar una lista
+
+<Steps>
+  <Step title="Entrada">
+    Elegí qué tipo de entrada va a recibir toda la lista.
+  </Step>
+  <Step title="Lista">
+    En **"Subir archivo"** cargá un Excel o CSV, o usá **"Pegar lista"** para copiarla de Google Sheets. Solo el **email** es obligatorio. También se leen nombre, cantidad, teléfono y DNI. Si alguna columna quedó mal, corregila en **"Columnas"**.
+  </Step>
+  <Step title="Revisar">
+    Ves cada fila antes de crear nada. Los emails mal escritos se corrigen ahí mismo con un toque.
+
+    <Frame>
+      <img src="/images/capturas/create-tickets-importar.png" alt="Paso Lista de Importar lista, con Subir archivo, Pegar lista y Descargar plantilla" />
+    </Frame>
+  </Step>
+  <Step title="Crear y enviar">
+    Tocá **"Crear … entradas y enviar"**. No cierres la ventana hasta que termine. Si algún mail falla, usá **"Reintentar fallidas"**.
+  </Step>
+</Steps>
 
 <AccordionGroup>
-  <Accordion title="Ventas por WhatsApp">
-    Cuando un comprador te contacta por WhatsApp y coordinás el pago de forma directa, creás la entrada manualmente.
+  <Accordion title="¿Cuántas personas puedo importar?">
+    Hasta **2.000 filas** por lista y hasta **50 entradas** por fila. Si tenés más, dividila en partes.
   </Accordion>
-  <Accordion title="Cortesías e invitaciones">
-    Para invitados especiales, prensa o cortesías que no pasan por el proceso de compra online.
+  <Accordion title="Quiero darle dos entradas a la misma persona">
+    Poné **2** en la columna **Cantidad**. Le llega un solo mail con sus dos QR.
   </Accordion>
-  <Accordion title="Ventas en efectivo">
-    Si vendés entradas en persona y cobrás en efectivo, las generás desde acá.
+  <Accordion title="¿Y si subo la misma lista dos veces?">
+    Quienes ya tienen esa entrada quedan afuera, para no duplicarlas. Si querés darles otra, activá **"Crearles otra igual"**.
+  </Accordion>
+  <Accordion title="¿Puedo invitar a los del evento anterior?">
+    Sí. Descargá el **Reporte general** de ese evento, en [Compras y transferencias](/events/guests#exportar-la-lista), y subilo tal cual. Los reembolsados y las transferencias sin aprobar quedan afuera solos.
+  </Accordion>
+  <Accordion title="No tengo planilla">
+    Tocá **"Descargar plantilla"** y completala.
   </Accordion>
 </AccordionGroup>
 
-## Cómo emitir entradas
+## Preguntas frecuentes
 
-Entrá desde **Dashboard → Tu evento → sección Ventas → "Emitir entradas"**. Vas a ver dos pestañas:
-
-<CardGroup cols={2}>
-  <Card title="Manual" icon="user-plus">
-    Cargás los invitados a mano, uno por uno o pegando una lista de nombres.
-  </Card>
-  <Card title="Importar lista" icon="file-arrow-up">
-    Subís un Excel o CSV con nombres y emails: se crea una entrada para cada uno y se le envía la invitación por email.
-  </Card>
-</CardGroup>
-
-## Manual
-
-La pestaña **"Manual"** es un asistente que te guía en cuatro pasos.
-
-<Steps>
-  <Step title="Producto — Elegí qué crear">
-    El primer paso te muestra **"Elegí qué crear — Seleccioná un tipo de entrada o combo"**. Vas a ver tus **Entradas**, **Adicionales** y **Combos** con su precio (por ejemplo, *General $1.000*). Tocá el que quieras generar: es el tipo con el que arrancan los nombres que cargues.
-
-    Si todavía no tenés el tipo que necesitás, usá **"Crear nuevo tipo"** para crearlo en el momento. Arriba también podés aplicar un **"Cupón de descuento (opcional)"**.
-  </Step>
-  <Step title="Invitados — Sumá invitados">
-    El segundo paso es **"Sumá invitados — Agregá los nombres de tus invitados"**. Tenés dos formas de cargarlos:
-
-    - **Uno por uno:** escribí el nombre en **"Nombre del invitado"** y presioná **Enter** (o tocá el botón **+**). Cada nombre se suma como un ítem a la lista.
-    - **Pegar lista:** usá **"Pegar lista"** para pegar de una vez una lista de nombres desde el portapapeles.
-
-    **Distintos tipos en la misma emisión:** arriba de la lista ves los tipos de esta tanda como chips. Con **"+ Otro tipo"** sumás otro (por ejemplo, Juan con VIP y María y Pedro con General) y los próximos nombres van a ese tipo. Cuando la lista mezcla tipos, cada invitado muestra el suyo y podés cambiarlo tocándolo. Todo sale en un solo link.
-
-    <Tip>
-      Si todavía no agregaste a nadie, vas a ver el mensaje: *"Aún no agregaste invitados. Escribí un nombre y presioná Enter, o pegá una lista de nombres desde el portapapeles."*
-    </Tip>
-  </Step>
-  <Step title="Revisar">
-    Antes de confirmar, revisás lo que vas a generar: los tipos elegidos y la lista de invitados cargados. Es el momento de corregir cualquier nombre antes de gastar créditos.
-  </Step>
-  <Step title="Listo">
-    Confirmás con **"Emitir entradas"** y se generan. En la pantalla de confirmación podés copiar el link de las entradas o enviarlas por email (**"Enviar por email"**).
-  </Step>
-</Steps>
-
-<Note>
-  Recordá que cada entrada generada descuenta **1 crédito**. Si vas a cargar muchos invitados de una vez, revisá que tu productora tenga créditos suficientes.
-</Note>
-
-## Las entradas quedan a tu nombre
-
-Las entradas que generás manualmente quedan registradas **a tu nombre como vendedor**. Así podés llevar el registro de quién cargó cada entrada dentro de tu equipo.
-
-## Importar lista (Excel o CSV)
-
-La pestaña **"Importar lista"** sirve para cargar muchos invitados de una, con su email, y que cada uno reciba su invitación automáticamente.
-
-> Subí un Excel o CSV con los nombres y emails. Crearemos una entrada gratis para cada uno y les enviaremos su invitación por email.
-
-<Steps>
-  <Step title="Elegir el tipo de entrada">
-    Seleccioná el **tipo de entrada** que se va a generar para cada invitado de la lista. Si solo tenés un tipo activo, se elige solo. Si no tenés ninguno, vas a ver *"No hay entradas activas en este evento. Creá una entrada primero."*
-  </Step>
-  <Step title="Subir el archivo">
-    Arrastrá o hacé clic para subir tu archivo. Se aceptan **Excel (.xlsx, .xls) o CSV** con columnas de **nombre** y **email**. qrTicket detecta automáticamente los encabezados más comunes (Nombre, Email, Correo, etc.).
-  </Step>
-  <Step title="Revisar el resumen">
-    Después de leer el archivo vas a ver cuántos invitados encontró, cuántos emails válidos y cuántas filas quedan afuera por no tener un email válido. Abajo aparece cuántos créditos vas a usar y cuántos te quedan.
-  </Step>
-  <Step title="Importar y enviar">
-    Tocá **"Importar y enviar invitaciones"**. Se crean las entradas y se envían las invitaciones por email. No cierres ni recargues la ventana hasta que termine.
-  </Step>
-</Steps>
-
-Al terminar (**"¡Invitaciones enviadas!"**) vas a ver el resumen: **Entradas creadas**, **Invitaciones enviadas (emails)**, las que **Fallaron** (con la opción **"Reintentar fallidas"**) y las **Filas ignoradas (email inválido)**.
-
-<Note>
-  Cada entrada importada consume **1 crédito**. Las filas sin un email válido se saltean. Si el mismo email aparece repetido, cada fila igual genera su propia entrada y consume su crédito, pero comparten **un solo ticket (QR)** y reciben **una sola invitación** por email.
-</Note>
-
-<Tip>
-  ¿Solo querés cargar nombres sin enviar emails? Usá la pestaña **"Manual"** con **"Pegar lista"**: agrega los nombres de una, pero no pide emails ni envía invitaciones.
-</Tip>
+<AccordionGroup>
+  <Accordion title="¿A nombre de quién quedan?">
+    Al tuyo, como vendedor. Así sabés quién emitió cada una. Las ves en [Mis ventas](/events/mis-ventas) y en el [Equipo del evento](/events/team).
+  </Accordion>
+  <Accordion title="¿Cuentan en los ingresos?">
+    Sí, con el precio del producto, como una venta en mano. Para una cortesía usá un tipo de entrada gratis y así no suma plata que no cobraste.
+  </Accordion>
+  <Accordion title="No veo un tipo de entrada">
+    Los **Inactivos** no aparecen, y los **Agotados** no se pueden emitir. Los **Exclusivos** solo los ven administradores y sub-administradores.
+  </Accordion>
+  <Accordion title="Emití una cortesía y no quiero que la revendan">
+    Activá **"Mostrar el QR 24 h antes"** en ese [tipo de entrada](/events/products#transferencia-y-qr).
+  </Accordion>
+</AccordionGroup>
 
 ## Próximos pasos
 
 <CardGroup cols={2}>
-  <Card title="Ver lista de invitados" icon="users" href="/events/guests">
-    Gestioná todas las entradas creadas desde la lista de invitados y transferencias.
+  <Card title="Compras y transferencias" icon="users" href="/events/guests">
+    Buscá, corregí o reenviá las entradas que emitiste.
   </Card>
   <Card title="Imprimir entradas" icon="print" href="/events/print-tickets">
-    Generá un PDF imprimible con los códigos QR para entregar las entradas en papel.
+    Un PDF con los QR para entregarlas en papel.
   </Card>
 </CardGroup>
 

@@ -4,9 +4,7 @@ description: "Programá cuándo empieza y termina la venta de cada entrada, adic
 icon: "layer-group"
 ---
 
-# Tandas y ventana de venta
-
-Cada tipo de entrada, adicional o combo puede tener una **ventana de venta**: desde cuándo se vende y hasta cuándo. Con eso armás **tandas** — "Preventa hasta el 30/9 o hasta agotar 100, después Tanda 2" — sin tener que estar pendiente de cambiar estados a mano.
+Cada tipo de entrada, adicional o combo puede tener una **ventana de venta**: desde cuándo se vende y hasta cuándo. Con eso armás **tandas** que se abren solas, por ejemplo "Preventa hasta el 30/9 o hasta agotar 100, y después Tanda 2".
 
 <Card title="Se abre y se cierra sola" icon="wand-magic-sparkles">
   qrTicket resuelve la ventana en el momento: cuando llega la fecha o se agota la tanda anterior, la siguiente empieza a venderse al instante. No hay nada que activar.
@@ -15,19 +13,21 @@ Cada tipo de entrada, adicional o combo puede tener una **ventana de venta**: de
 ## Prerrequisitos
 
 - Un evento con al menos un tipo de entrada (ver [Productos del evento](/events/products)).
-- Permiso para crear o editar productos en la productora.
-
----
+- Un rol que pueda crear o editar productos.
 
 ## Programar la venta de un producto
 
-Al crear o editar una entrada, un adicional o un combo, activá **Programar venta** al final del formulario. Aparecen tres decisiones:
+Al crear o editar una entrada, un adicional o un combo, activá **Programar venta** en el formulario. Aparecen tres decisiones:
+
+<Frame>
+  <img src="/images/capturas/tandas-programar-venta.png" alt="Programar venta activado: empieza después de la entrada General y termina con el evento" />
+</Frame>
 
 <AccordionGroup>
   <Accordion title="Empieza">
     - **Ahora:** se vende desde que el producto está Activo (es el comportamiento de siempre).
     - **En una fecha:** elegís día y hora. Hasta ese momento el producto se ve en la página de compra como **Próximamente**, con su precio, pero no se puede agregar al carrito.
-    - **Después de otra:** elegís otro tipo de entrada del mismo evento. Este empieza a venderse cuando aquel **termina**: se agota (llegó a su límite), pasó su fecha de fin, o lo pusiste en Inactivo. En un combo la opción se llama **Después de otro** y elegís otro combo: un combo se encadena con combos, no con entradas sueltas.
+    - **Después de otra:** elegís otro tipo de entrada del mismo evento. Este empieza a venderse cuando aquel **termina**: se agota (llegó a su stock), pasó su fecha de fin, o lo pusiste en Inactivo. En un combo la opción se llama **Después de otro** y elegís otro combo: un combo se encadena con combos, no con entradas sueltas.
   </Accordion>
   <Accordion title="Termina">
     - **Con el evento:** se vende hasta que el evento termina.
@@ -49,18 +49,16 @@ Debajo de las opciones, una línea te resume lo que estás configurando, por eje
   Las horas se toman en tu zona horaria (la del navegador donde configurás el evento). El comprador las ve en la suya.
 </Tip>
 
----
-
 ## Encadenar tandas
 
 La forma más rápida de armar una cadena es desde la lista de productos:
 
 <Steps>
   <Step title="Configurá la primera tanda">
-    Creá "Tanda 1" con un **Límite** (por ejemplo 100), una fecha de fin, o las dos cosas. Lo que ocurra primero la cierra.
+    Creá "Tanda 1" con un **Stock** (por ejemplo 100), una fecha de fin, o las dos cosas. Lo que ocurra primero la cierra.
   </Step>
   <Step title="Crear siguiente tanda">
-    En la lista de productos, abrí el menú **⋯** de Tanda 1 y elegí **Crear siguiente tanda**. El formulario ya viene con **Empieza → Después de otra → Tanda 1** y el nombre sugerido ("Tanda 2").
+    En **Productos**, abrí el menú **⋯** de Tanda 1 y elegí **Crear siguiente tanda**. El formulario ya viene con **Empieza → Después de otra → Tanda 1** y el nombre sugerido ("Tanda 2").
 
     En un combo, la siguiente tanda además viene con la misma descripción y los mismos productos incluidos: solo le ponés el precio nuevo.
   </Step>
@@ -70,10 +68,8 @@ La forma más rápida de armar una cadena es desde la lista de productos:
 </Steps>
 
 <Note>
-  El selector de **Después de otra** te muestra cómo termina cada producto ("hasta agotar 100", "hasta 30 sep 23:59" o "sin fecha ni límite"). Si la tanda anterior no tiene ni fecha ni límite, la siguiente solo se abre cuando la pongas en **Agotado** o **Inactivo** a mano.
+  El selector de **Después de otra** te muestra cómo termina cada producto ("hasta agotar 100", "hasta 30 sep 23:59" o "sin fecha ni límite"). Si la tanda anterior no tiene ni fecha ni stock, la siguiente solo se abre cuando la pongas en **Agotado** o **Inactivo** a mano.
 </Note>
-
----
 
 ## Qué ve el comprador
 
@@ -84,13 +80,15 @@ La forma más rápida de armar una cadena es desde la lista de productos:
 | La tanda cerró como **Agotada** | Aparece tachada con la etiqueta **Agotadas** |
 | La tanda cerró como **Oculta** | No aparece |
 
+<Frame>
+  <img src="/images/capturas/tandas-compra.png" alt="Página de compra en el celular con Anticipada 2 a la venta y General como Próximamente, disponible cuando se agote Anticipada 2" style={{ maxWidth: "360px" }} />
+</Frame>
+
 El precio **"desde $X"** de la página del evento cuenta solo lo que se puede comprar en ese momento.
 
-<Warning>
-  Un comprador que dejó la página abierta desde antes del cambio puede intentar comprar una tanda que ya cerró. qrTicket lo rechaza en el momento del pago con el mensaje *"La venta de «Tanda 1» terminó. Actualizá la página para ver qué queda disponible."* y lo devuelve a la lista.
-</Warning>
-
----
+<Note>
+  Si alguien dejó la página abierta e intenta comprar una tanda que ya cerró, la compra no avanza y le avisa que esa venta terminó.
+</Note>
 
 ## En la lista de productos
 
@@ -103,19 +101,17 @@ Debajo del estado de cada producto vas a ver un indicador con su ventana:
 
 El **Estado** sigue siendo el que vos elegiste (normalmente **Activo**); la ventana lo complementa, no lo reemplaza. Si querés reabrir una tanda cerrada, editala y cambiale la fecha de fin.
 
----
-
 ## Preguntas frecuentes
 
 <AccordionGroup>
   <Accordion title="¿Tengo que estar pendiente para activar la siguiente tanda?">
     No. El cambio es automático y exacto: en cuanto se vende la última entrada de Tanda 1 (o llega su fecha de fin), Tanda 2 pasa a estar disponible.
   </Accordion>
-  <Accordion title="¿Puedo combinar límite y fecha en la misma tanda?">
-    Sí. Ponele un **Límite** y una fecha de **Termina**. Lo que ocurra primero cierra la tanda y abre la siguiente.
+  <Accordion title="¿Puedo combinar stock y fecha en la misma tanda?">
+    Sí. Ponele un **Stock** y una fecha de **Termina**. Lo que ocurra primero cierra la tanda y abre la siguiente.
   </Accordion>
   <Accordion title="¿Y si quiero que la siguiente tanda no se vea hasta que abra?">
-    Hoy la tanda que espera se muestra como **Próximamente** con su precio: es lo que empuja a comprar la tanda actual. Si necesitás que no se vea, escribinos.
+    Dejala en estado **Oculto** y pasala a **Activo** cuando quieras mostrarla. Si está Activa, se ve como **Próximamente** con su precio, que es lo que empuja a comprar la tanda actual.
   </Accordion>
   <Accordion title="¿Los combos tienen ventana de venta?">
     Sí, igual que las entradas: fecha de inicio, fecha de fin y tandas encadenadas ("Combo Tanda 2" después de "Combo Tanda 1"). Un combo solo se puede encadenar con otro combo. La ventana es del combo en sí: no depende de la ventana de las entradas que trae adentro.
@@ -124,7 +120,7 @@ El **Estado** sigue siendo el que vos elegiste (normalmente **Activo**); la vent
     No. La ventana rige la **venta pública**. Desde **Emitir entradas** tu equipo puede emitir cualquier producto, esté o no en ventana.
   </Accordion>
   <Accordion title="¿Qué pasa si duplico el evento?">
-    La copia conserva las cadenas ("Tanda 2 después de Tanda 1") y qué hace cada tanda al cerrar, pero **no** las fechas: son del calendario del evento original.
+    La copia conserva las cadenas ("Tanda 2 después de Tanda 1"), el stock y qué hace cada tanda al cerrar, pero **no** las fechas: son del calendario del evento original.
   </Accordion>
 </AccordionGroup>
 
@@ -132,7 +128,7 @@ El **Estado** sigue siendo el que vos elegiste (normalmente **Activo**); la vent
 
 <CardGroup cols={2}>
   <Card title="Productos del evento" icon="box" href="/events/products">
-    Límites, estados y todo lo demás del editor de productos
+    Stock, estados y todo lo demás del editor de productos
   </Card>
   <Card title="Estadísticas" icon="chart-line" href="/events/stats">
     Mirá cómo vendió cada tanda

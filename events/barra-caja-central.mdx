@@ -1,140 +1,94 @@
 ---
 title: "Caja central"
-description: "Para los lugares donde se paga en una caja y se retira en la barra: la caja cobra y canjea, imprime un papel, y la barra sirve lo que dice el papel y se lo queda"
+description: "Se paga en una caja y se retira en la barra: la caja imprime un papel con la contraseña de la noche, y la barra sirve lo que dice y se lo queda"
 icon: "receipt"
 ---
 
-# Caja central
+En muchas fiestas se paga en una **caja** y los tragos se retiran en la **barra**. La [Barra](/events/barra) funciona así si se lo indicás:
 
-En muchas fiestas no se cobra en la barra: se paga en una **caja** y los tragos se retiran en la **barra**. La [Barra](/events/barra) funciona así si se lo indicás: la caja cobra (o canjea lo que se compró antes) y le da al cliente un **papel**; en la barra sirven lo que dice el papel y se lo quedan. En la barra no hay que escanear nada.
-
-<Note>
-  Necesitás la barra armada y al menos dos puestos: la caja y una barra que sirva. Si todavía no la armaste, empezá por [Armar la barra](/events/barra#armar-la-barra): en el paso **Puestos**, elegí **"Se paga en una caja y se retira en la barra"**.
-</Note>
-
----
+1. La caja cobra, o canjea lo que ya se pagó desde el celular o con la entrada.
+2. Le da al cliente un **papel** con lo que hay que servir.
+3. La barra mira que el papel tenga la contraseña de la noche, sirve y **se lo queda**. No escanea nada.
 
 ## Configurarla
 
-Cada puesto es una barra o una caja:
-
-| Puesto | Qué hace |
-| --- | --- |
-| **Barra** | Cobra y sirve en el momento. Así arranca cada puesto. |
-| **Caja** | Solo cobra (y canjea): después de cada venta o canje imprime un papel que se entrega en la barra. |
+Necesitás al menos dos puestos: una caja y una barra.
 
 <Steps>
   <Step title="Sumá la caja">
-    En la Barra, **Ajustes → Puestos**, tocá **"Agregar puesto"**, elegí **"Caja"** y ponele nombre (por ejemplo, "Caja de la entrada"). A un puesto que ya existe lo cambiás con el selector **Barra** / **Caja** de su fila.
+    Si todavía no [armaste la barra](/events/barra#armar-la-barra), en el paso **Puestos** elegí **"Se paga en una caja y se retira en la barra"**.
+
+    Si ya la armaste, en **Ajustes → Puestos** tocá **"Agregar puesto"** y elegí **"Caja"**, o cambiá un puesto que ya existe con el selector de su fila.
   </Step>
-  <Step title="Conectá la impresora">
-    En la compu de la caja, conectá una impresora de tickets (80 o 58 mm). En Windows, lo mejor es la app **qrTicket Caja**: imprime sola y corta el papel. Todo el paso a paso está en [Impresora de la caja](/events/barra-impresora).
+  <Step title="Elegí dónde se abre">
+    - **En un [Point con la app de qrTicket](/events/barra-point)**: cobra e imprime el papel en el mismo equipo.
+    - **En una compu**: abrila [con su link](/events/barra-compu) y conectá una [impresora de tickets](/events/barra-impresora).
   </Step>
-  <Step title="Mandá los links y probá">
-    Cada puesto abre su pantalla con su propio link, en **En vivo → ["Para la noche"](/events/barra#para-la-noche)**: mandale a cada uno el suyo. Con **"Práctica"** (en el celular, **"Probar en práctica"** en el menú **⋯**) abrís la pantalla en modo práctica: cobrá algo de mentira y vas a ver el papel. En práctica no se imprime solo; con **"Imprimir"** sale un papel que dice **PRÁCTICA** y **NO VALE**, para probar la impresora.
+  <Step title="Imprimí la muestra y probá">
+    Desde la caja, imprimí la muestra con la [contraseña de la noche](#la-contraseña-de-la-noche) y pegala en la barra. Después hacé una venta en **modo práctica** para ver cómo es el papel: sale con **PRÁCTICA** y **NO VALE**.
   </Step>
 </Steps>
 
----
-
 ## En la caja
 
-La caja abre su turno y trabaja con la misma pantalla que una barra:
+La caja abre su turno, cobra y canjea [igual que una barra](/events/barra#atender-durante-la-noche). Después de cada venta o canje aparece el **"Papel para la barra"**, que se imprime solo:
 
-- **Cobra**: efectivo, posnet, QR y Point de Mercado Pago, y cortesías.
-- **Canjea** (arriba, **"Canjear"**, o la tecla **F2**): [pedidos desde el celular](/events/barra-pedidos), [tragos de la compra de entradas](/events/barra-pedidos#tragos-en-la-compra-de-entradas), [entradas con consumición](/events/barra-pedidos#entradas-con-consumición) y adicionales. Escaneás el QR del cliente o escribís su código.
+<Frame>
+  <img src="/images/capturas/barra-caja-central-papel.png" alt="Pantalla Papel para la barra de una caja: la contraseña de la noche en grande, el código de la venta, los tragos y los botones Imprimir y Siguiente" style={{ maxWidth: "360px" }} />
+</Frame>
 
-Después de cada venta y de cada canje aparece el **"Papel para la barra"** y se imprime solo. El papel lleva:
-
-- La **contraseña de la noche**, arriba de todo y lo más grande (ver más abajo).
-- Una **referencia**: el código del pedido del celular (por ejemplo, **A27**) o uno corto de la venta (por ejemplo, **#3F9A**).
+- La **contraseña de la noche**, en grande.
 - **Lo que hay que servir**.
-- El evento, la hora y **"Entregá este papel en la barra"**.
+- Una **referencia**: el código del pedido (por ejemplo, **A27**) o uno corto de la venta (**#3F9A**).
 
-**"Imprimir siempre en este equipo"** viene tildado: así cada papel sale solo. Si lo destildás, el papel aparece en la pantalla y lo imprimís con **"Imprimir"** cuando haga falta. **"Siguiente"** pasa al próximo cliente: si la caja entrega el trago ella misma (una lata de la heladera, por ejemplo), no hace falta papel.
+Tocá **"Siguiente"** para atender al próximo cliente. Si no querés que salga un papel en cada venta, destildá **"Imprimir siempre en este equipo"** (en el Point, **"Imprimir siempre en este Point"**).
 
-<Tip>
-  **Sin la ventana de imprimir.** Con la app [qrTicket Caja para Windows](/events/barra-impresora#app-qrticket-caja-para-windows) cada papel sale solo y cortado. En el navegador, abrí Chrome en [modo kiosco](/events/barra-impresora#sin-la-ventana-de-imprimir).
-</Tip>
-
-**Funciona sin señal.** El papel no necesita internet: sale igual, y la venta en efectivo o posnet queda guardada en el equipo y sube sola cuando vuelve la conexión.
+El papel sale aunque no haya señal. La venta en efectivo queda guardada en el equipo y sube cuando vuelve la conexión.
 
 ### Un pago, un papel
 
-Si hace falta imprimir el papel otra vez (se trabó la impresora), tocá **"Imprimir copia"**. La copia sale con **COPIA 1** (después **COPIA 2**…) en una franja negra arriba, y queda registrada en esa venta:
-
-- La pantalla avisa **"Salió 1 copia"**.
-- En **Ventas**, la venta lleva la etiqueta **"1 copia"** (o **"N copias"**).
-- En [el cierre de la noche](/events/barra#el-cierre-de-la-noche) se cuentan los **papeles de la caja impresos de nuevo**.
-
-Así un pago no se convierte en varios tragos.
-
----
+Si se trabó la impresora, tocá **"Imprimir copia"**. Sale con **COPIA 1** en una franja negra y queda registrada en la venta y en [el cierre de la noche](/events/barra-ventas#el-cierre-de-la-noche). Así un pago no se convierte en varios tragos.
 
 ## La contraseña de la noche
 
-Cualquiera podría imprimir un papel parecido en otro lado. Por eso cada papel de la caja lleva, arriba de todo y bien grande, la **contraseña de la noche**: una palabra con un número, por ejemplo **TIGRE 47**. En la barra se sirve **solo el papel que la dice**.
+Cualquiera podría imprimir un papel parecido en otro lado. Por eso cada papel lleva una palabra con un número, por ejemplo **TIGRE 47**, y la barra sirve **solo el papel que la dice**.
 
-- **Nadie la elige.** Sale al azar cuando armás la barra (o cuando agregás la primera caja), así un papel impreso en otro evento tiene otra.
-- **La barra la ve en su pantalla**, en una franja negra arriba: *"Papel de la caja: válido si dice TIGRE 47"*.
-- **Muestra para la barra.** En la pantalla de la caja, arriba, **"Muestra para la barra"** imprime un papel con la contraseña en grande para pegar en la barra. Sirve aunque la barra no use el sistema.
-- **Si se filtra, cambiala** en **Ajustes → Puestos → "Contraseña de la noche" → "Cambiar"**. La caja toma la nueva sola; imprimí la muestra nueva y avisale a la barra, porque los papeles que ya se imprimieron dicen la anterior.
-- **Los papeles de práctica no la llevan:** dicen **PRÁCTICA**.
+- **Sale al azar** al armar la barra o al sumar la primera caja, así que en cada evento es distinta.
+- **La barra la ve arriba en su pantalla**: *"Papel de la caja: válido si dice TIGRE 47"*. También está en **En vivo** y en **Ajustes**.
+- **Imprimí la muestra** para pegar en la barra. En una compu está arriba, en **"Muestra para la barra"**; en el Point, en el engranaje del puesto, **"Imprimir muestra para la barra"**.
+- **Si se filtra**, cambiala en **Ajustes → Puestos → "Cambiar"**. Imprimí la muestra nueva y avisale a la barra: los papeles que ya salieron dicen la anterior.
 
 <Tip>
-  Usá un rollo de papel térmico de color (amarillo, rosa, celeste): una fotocopia o un papel impreso en otro lado, en blanco, se nota a simple vista. Ajustes también te lo recuerda.
+  Si podés, usá un rollo térmico de color. Un papel impreso en otro lado, en blanco, se nota a simple vista.
 </Tip>
-
----
-
-## En la barra
-
-La barra sirve lo que dice el papel —si tiene la contraseña de la noche— y **se lo queda**. No escanea ni toca nada en la pantalla por esos tragos. Además sigue cobrando y canjeando como siempre, si también vende.
-
----
 
 ## Pedidos desde el celular
 
-Los [pedidos desde el celular](/events/barra-pedidos) se retiran en cualquier puesto. La página de pedidos manda a tu público a las barras; si muestra su código en una caja, la caja lo canjea y le da el papel para la barra. La caja no muestra la lista de pedidos para preparar: los canjea cuando llega el cliente.
+La página de [pedidos](/events/barra-pedidos) manda a tu público a las barras. Si alguien muestra su código en la caja, la caja lo canjea y le da el papel. Si tu evento tiene solo cajas, la página ya le dice que retire el papel ahí.
 
-Si tu evento solo tiene cajas, la página le dice **"Pagá sin hacer la fila"**: paga desde el celular, muestra su código en la caja, le dan el papel y retira el trago.
-
----
+La caja no muestra la lista de pedidos para preparar.
 
 ## La plata, el stock y los créditos
 
 | | Cómo queda |
 | --- | --- |
-| **La plata** | En el turno de la caja que cobró: suma a su efectivo esperado y a lo cobrado en [Turnos](/events/barra#turnos), como cualquier venta. |
-| **El stock** | Lo que vende o canjea la caja se descuenta en la **primera barra** de la lista. Si controlás [stock](/events/barra-stock), las botellas van en las barras, no en la caja. |
-| **Los créditos** | Lo que se cobra en la caja no usa créditos. Los tragos que se venden online (pedidos desde el celular o en la compra de entradas) usan 1 crédito cada uno, como siempre, se canjeen donde se canjeen. |
-
----
+| **La plata** | En el [turno](/events/barra-ventas#turnos) de la caja que cobró. |
+| **El stock** | Se descuenta de la **primera barra** de la lista. Si controlás [stock](/events/barra-stock), cargá las botellas en las barras, no en la caja. |
+| **Los créditos** | Lo que se cobra en la caja no usa. Un pedido desde el celular usa 1, lo retire donde lo retire. |
 
 ## Preguntas frecuentes
 
 <AccordionGroup>
   <Accordion title="¿Puedo tener más de una caja o más de una barra?">
-    Sí: agregá un puesto por cada una y marcá qué es. El papel se entrega en cualquier barra.
+    Sí. El papel se entrega en cualquier barra.
   </Accordion>
   <Accordion title="¿Qué pasa si el cliente pierde el papel?">
-    Lo que se pagó queda en **Ventas**, con el puesto y la hora. Si hace falta, imprimí otro con **"Imprimir copia"** antes de pasar al siguiente cliente: sale con COPIA y queda registrado.
+    La venta queda en **Ventas**, con el puesto y la hora. La copia se imprime desde la pantalla del papel, antes de tocar **"Siguiente"**.
   </Accordion>
-  <Accordion title="¿Por qué el papel dice COPIA?">
-    Porque es la segunda vez (o más) que se imprime el papel de ese pago. Cada copia queda registrada en la venta y en el cierre de la noche, para que un pago no se convierta en varios tragos.
+  <Accordion title="¿Qué hago si anulo una venta y el papel ya salió?">
+    Pedile el papel al cliente: ya no vale. La pantalla te lo recuerda y te dice qué referencia es.
   </Accordion>
 </AccordionGroup>
-
-## Próximos pasos
-
-<CardGroup cols={2}>
-  <Card title="Barra" icon="martini-glass-citrus" href="/events/barra">
-    Armar la barra, cobrar y cerrar el turno
-  </Card>
-  <Card title="Pedidos desde el celular" icon="mobile-screen" href="/events/barra-pedidos">
-    Pedidos sin fila, tragos con la entrada y entradas con consumición
-  </Card>
-</CardGroup>
 
 ---
 

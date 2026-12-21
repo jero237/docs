@@ -1,58 +1,32 @@
 ---
 title: "¿Qué son los eventos?"
-description: "Entendé cómo funcionan los eventos en qrTicket y cómo crearlos"
+description: "Cómo se arma un evento en qrTicket, qué hay en su panel y qué ven tus compradores"
 icon: "calendar"
 ---
 
-# ¿Qué son los eventos?
+Un **evento** es cada actividad que organizás: una fiesta, una conferencia, un recital, una carrera. Pertenece a una [productora](/organizations/index) y tiene sus propios precios, medios de cobro, invitados y estadísticas.
 
-Un **evento** es cualquier actividad que organizás: fiesta, conferencia, concierto, corporativo, etc. Cada evento pertenece a una productora y puede tener múltiples tipos de entradas y productos.
-
-<Card title="Concepto clave" icon="info">
-  **Evento = Actividad específica**
-
-  - Tiene fecha, lugar y descripción
-  - Contiene productos (entradas, adicionales, combos)
-  - Puede venderse online o manual
-  - Se valida con códigos QR únicos
-</Card>
-
-## Proceso de creación
-
-Los eventos se crean en **4 pasos simples**:
-
-<Steps>
-  <Step title="Evento">
-    Nombre, fecha y horario, ubicación, flyer, descripción y galería
-  </Step>
-  <Step title="Entradas">
-    Entradas, adicionales y combos
-  </Step>
-  <Step title="Cobro">
-    Cómo te pagan: MercadoPago, transferencia bancaria, WhatsApp y los demás medios de cobro disponibles en tu país
-  </Step>
-  <Step title="Publicar">
-    Publicarlo en qrTicket y permitir (o no) que se transfieran las entradas
-  </Step>
-</Steps>
-
-Después de crear el evento, seguís desde su panel.
+Lo creás en 4 pasos: **Evento**, **Entradas**, **Cobro** y **Publicar**. Está explicado en [Crear un evento](/create-event).
 
 ## El panel del evento
 
-Al entrar a un evento ves su nombre y fecha, un resumen de ventas y el menú, agrupado en tres secciones (las mismas en el menú lateral y en la portada del evento):
+Al entrar a un evento ves cuánto ganaste, cuántas entradas salieron y el menú, en tres secciones:
+
+<Frame>
+  <img src="/images/capturas/index-panel-evento.png" alt="Inicio de un evento con los ingresos, las entradas y el menú en tres secciones: Ventas, Puerta y equipo y Configuración" />
+</Frame>
 
 <CardGroup cols={3}>
   <Card title="Ventas" icon="chart-line">
-    - [Link del evento](/events/referral)
-    - [Compras y transferencias](/events/guests)
     - [Emitir entradas](/events/create-tickets)
+    - [Compras y transferencias](/events/guests)
+    - [Link del evento](/events/referral)
     - [Estadísticas](/events/stats)
     - [Mis ventas](/events/mis-ventas) (vendedores)
   </Card>
   <Card title="Puerta y equipo" icon="door-open">
     - [Escáner](/events/scanner)
-    - [Barra](/events/barra)
+    - [Barra](/events/barra) (en los países con MercadoPago)
     - [Equipo](/events/team)
   </Card>
   <Card title="Configuración" icon="gear">
@@ -63,214 +37,77 @@ Al entrar a un evento ves su nombre y fecha, un resumen de ventas y el menú, ag
   </Card>
 </CardGroup>
 
-- Arriba a la derecha, **"Ver página"** abre la página pública del evento. Si sos vendedor con venta limitada, ese botón dice **"Tu link"** y te lleva a tu link personal para vender.
-- Si hay transferencias bancarias esperando tu aprobación, la tarjeta **Compras y transferencias** lo avisa (por ejemplo, **"3 por aprobar"**).
-- Cada persona ve solo las secciones que su rol le permite.
+- Cada persona ve solo las secciones que su [rol](/organizations/roles) le permite.
+- **"Ver página"**, arriba a la derecha, abre la página pública. Si sos vendedor con venta limitada, dice **"Tu link"** y te lleva a tu link personal.
+- Si algo está frenando tus ventas, como quedarte sin créditos o una cuenta de cobro desconectada, un aviso arriba te lo dice y te lleva a resolverlo.
 
 ### Lo que le falta a tu evento
 
-Mientras el evento no pueda vender o no tenga flyer, la portada muestra una tarjeta con lo que falta:
+En un evento nuevo, una tarjeta te muestra qué falta:
 
 - **"Elegí cómo cobrar":** lo único imprescindible para vender. Te lleva a [Cobros](/events/sales).
-- **Para llegar a más gente (opcional):** **"Subí el flyer"** y **"Publicalo en qrTicket"**.
+- **"Subí el flyer":** opcional, pero lo necesitás para salir en la cartelera de qrTicket.
 
-Cuando ya tiene un medio de cobro, la tarjeta te dice **"Ya podés vender"** y te ofrece **"Compartir"** el link.
+Cuando ya tiene un medio de cobro, la tarjeta dice **"Ya podés vender"** y te ofrece **"Compartir"** el link.
 
-## Tipos de productos en eventos
+## Qué se vende
 
-<CardGroup cols={3}>
-  <Card title="Entradas" icon="ticket">
-    **Acceso al evento**
+| Tipo | Ejemplos |
+| --- | --- |
+| **[Entradas](/events/products)** | General, VIP, Preventa. Pagas o gratis. |
+| **[Adicionales](/events/adicionales)** | Estacionamiento, remera, guardarropa. Se canjean con su propio QR. |
+| **[Combos](/events/products#crear-un-combo)** | 2x1, entrada + estacionamiento, [dos fechas juntas](/events/combos-varias-fechas). |
+| **[Tragos](/events/barra)** | En la barra, desde el celular o junto con la entrada. |
 
-    - General, VIP, Preventa
-    - Con o sin precio
-    - Diferentes estados
-  </Card>
-  <Card title="Adicionales" icon="bag-shopping" href="/events/adicionales">
-    **Todo lo que se suma a la entrada**
+Cada entrada o adicional que se emite usa **1 crédito** (ver [¿Qué son los créditos?](/credits/what-are-credits)).
 
-    - Estacionamiento, merchandising, guardarropa, traslados
-    - Se compran online, se canjean con QR
-    - Cada uno con su propio QR
-  </Card>
-  <Card title="Combos" icon="box">
-    **Paquetes combinados**
+## Lo que ve tu público
 
-    - Entrada \+ adicional
-    - Descuentos por comprar junto
-    - Simplifica la compra
-  </Card>
-</CardGroup>
+Cada evento tiene su **página pública**, con el flyer, la fecha, el lugar con mapa, la descripción, la galería y el botón **Comprar entradas**. No hace falta crear una cuenta para comprar: la entrada llega por mail con su QR.
 
-<Tip>
-  **¿Tragos?** Se venden desde la [Barra](/events/barra): en el mostrador, desde el celular o [en la compra de entradas](/events/barra-pedidos#tragos-en-la-compra-de-entradas). Y si querés una entrada con consumiciones incluidas, configurala en [Entradas con consumición](/events/barra-pedidos#entradas-con-consumición).
-</Tip>
+<Frame>
+  <img src="/images/capturas/index-pagina-publica.png" alt="Página pública de un evento en el celular, con el flyer, el nombre, la fecha, el lugar y el botón Comprar entradas con el precio" style={{ maxWidth: "360px" }} />
+</Frame>
 
-## Estados de productos
+### ¿Publicarlo o dejarlo privado?
 
-Cada producto puede tener diferentes estados:
-
-<AccordionGroup>
-  <Accordion title="🟢 Activo - Visible para todos">
-    El producto aparece en la página pública y cualquiera puede comprarlo.
-  </Accordion>
-  <Accordion title="🔴 Agotado - Sin disponibilidad">
-    Se muestra en la página pero no se puede comprar (límite alcanzado).
-  </Accordion>
-  <Accordion title="👁️ Oculto - Equipo de la productora y link directo">
-    No aparece en la página pública, pero el equipo de la productora puede verlo y también es accesible por link directo. Útil para preparar lanzamientos o vender a un grupo puntual.
-  </Accordion>
-  <Accordion title="⭐ Exclusivo - Solo administradores">
-    Solo administradores pueden crear entradas de este tipo.
-  </Accordion>
-  <Accordion title="⏸️ Inactivo - Desactivado">
-    No aparece en ningún lado, pero no se elimina del sistema.
-  </Accordion>
-</AccordionGroup>
-
-## Medios de cobro
-
-Cómo te pagan los compradores se elige en **[Cobros](/events/sales)**. Según tu país, vas a ver opciones como:
-
-<CardGroup cols={2}>
-  <Card title="MercadoPago" icon="credit-card">
-    - Pago online automático
-    - Entradas se envían por email
-    - Requiere MercadoPago conectado
-  </Card>
-  <Card title="Stripe" icon="credit-card">
-    - Tarjeta de crédito/débito internacional
-    - Requiere Stripe conectado
-  </Card>
-  <Card title="Transferencia bancaria" icon="building-columns">
-    - Comprador transfiere y sube comprobante
-    - Vos aprobás o rechazás
-    - Cobro directo a tu cuenta
-  </Card>
-  <Card title="WhatsApp" icon="message-dots">
-    - Compradores contactan por WhatsApp
-    - Coordinás el pago manualmente
-  </Card>
-</CardGroup>
-
-Podés activar **cualquier combinación** de medios de cobro al mismo tiempo. Todos los detalles en [Cobros](/events/sales).
-
-## Página pública del evento
-
-Cada evento tiene su **página pública** donde los compradores pueden:
-
-- Ver detalles del evento (fecha, lugar, descripción)
-- Recorrer la **galería** del evento (fotos y videos del lugar, line-up o ediciones anteriores)
-- Ver la **ubicación** con un minimapa
-- Elegir productos y cantidades
-- Pagar con los medios de cobro que activaste o contactarte por WhatsApp
-- Recibir entradas con códigos QR únicos
-
-El botón principal es **Comprar entradas**, que muestra el precio más bajo disponible ("Desde $X"). Si tu productora está verificada, tu nombre aparece con un badge **Verificado** que les da más confianza a los compradores.
-
-### Publicación del evento
-
-<AccordionGroup>
-  <Accordion title="Publicado en qrTicket">
-    Aparece en la cartelera de qrTicket y puede ir a la historia de Instagram de qrTicket. Es gratis. Antes de salir lo revisamos y te avisamos por mail.
-
-    **Requisito:** tener un medio de cobro activo y el flyer cargado.
-  </Accordion>
-  <Accordion title="Sin publicar (privado)">
-    No aparece en la cartelera, pero **se vende igual** con el link del evento.
-
-    **Ideal para:** eventos corporativos, privados o que vendés solo por tu cuenta.
-  </Accordion>
-</AccordionGroup>
+- **Publicado en qrTicket:** además sale en la cartelera, donde lo encuentra gente que no te conoce. Es gratis.
+- **Sin publicar:** no aparece en la cartelera, pero **se vende igual** con el link. Ideal para eventos corporativos o privados.
 
 Lo cambiás cuando quieras desde [Editar evento](/events/settings#publicar-en-qrticket).
 
-## Gestión de asistentes
+## El día del evento
 
-### Compras y transferencias
+Tu equipo escanea los QR con el celular, con su cuenta o con un link que les pasás. No hay que instalar nada. Mirá [Escáner y validación](/events/scanner).
 
-Todos los que tienen entradas aparecen en **[Compras y transferencias](/events/guests)**:
+## Preguntas frecuentes
 
-- **Ventas online y manuales** en una sola tabla, con el medio de cada venta
-- **Vista por invitado o por compra**
-- **Filtros:** por medio, tipo de entrada, vendedor, escaneados y más
-- **Acciones:** ver detalles, editar, reimprimir, reembolsar
-
-### Validación con QR
-
-<Steps>
-  <Step title="En la entrada del evento">
-    Tu equipo usa el [escáner](/events/scanner) de qrTicket en el celular, con su cuenta o con el link de puerta
-  </Step>
-  <Step title="Escanear código QR">
-    Cada entrada tiene un código QR único e irrepetible
-  </Step>
-  <Step title="Resultado instantáneo">
-    ✅ Verde: entrada válida (se marca como escaneada)\
-    ⚠️ Amarillo: es otro producto, no el que valida ese puesto\
-    ❌ Rojo: ya utilizada, no reconocida, reembolsada, transferida o dada de baja
-  </Step>
-</Steps>
-
-## Estadísticas del evento
-
-Cada evento tiene su sección de [Estadísticas](/events/stats):
-
-<CardGroup cols={2}>
-  <Card title="Ventas" icon="chart-line">
-    - Entradas vendidas, divididas por género
-    - Progreso de ventas en el tiempo
-    - Recaudación por cuenta de cobro
-  </Card>
-  <Card title="Asistencia" icon="users">
-    - Porcentaje de entradas escaneadas
-    - Progreso de escaneos por día
-  </Card>
-  <Card title="Difusión" icon="megaphone">
-    - Vistas de la página del evento
-    - Embudo de la visita a la entrada emitida
-  </Card>
-  <Card title="Equipo" icon="people-group">
-    - Vendidos por cada miembro, en [Equipo](/events/team)
-    - Cada vendedor ve lo suyo en [Mis ventas](/events/mis-ventas)
-  </Card>
-</CardGroup>
-
-## Funciones avanzadas
-
-### Eventos de múltiples días
-
-Para festivales o conferencias, tildá **"Dura varios días"** y elegí la fecha de inicio y de finalización. Los eventos de varios días no llevan horario: los horarios de cada día van en la descripción.
-
-### Transferencia de entradas
-
-Si lo permitís, los compradores pueden pasarle su entrada a otra persona: quien la recibe obtiene una entrada QR nueva y la original queda anulada. Ver [Compartir y transferir entradas](/buyers/share-transfer).
-
-### Enlaces de referidos
-
-Cada miembro del equipo tiene su link personal: las ventas que entran por ese link quedan a su nombre. Ver [Link del evento](/events/referral).
-
-## Límites y consideraciones
-
-- **Sin límite** de productos por evento
-- **Sin límite** de entradas vendidas
-- **1 crédito por entrada/adicional** generado (en la [Barra](/events/barra#créditos), lo que se cobra en el mostrador no usa créditos y cada pedido online usa 1, traiga los tragos que traiga)
-- **Requiere balance suficiente** para ventas automáticas
+<AccordionGroup>
+  <Accordion title="Mi evento dura varios días">
+    Tildá **"Dura varios días"** al cargar la fecha y elegí cuándo termina. Los horarios de cada día van en la descripción.
+  </Accordion>
+  <Accordion title="Hago el mismo evento todos los meses">
+    [Duplicalo](/events/settings#duplicar-el-evento): copia los productos y la configuración, y solo cambiás el nombre y la fecha.
+  </Accordion>
+  <Accordion title="¿Se puede pasar una entrada a otra persona?">
+    Sí, si lo permitís. Quien la recibe obtiene un QR nuevo y el original queda anulado. Mirá [Compartir y transferir entradas](/buyers/share-transfer).
+  </Accordion>
+</AccordionGroup>
 
 ## Próximos pasos
 
 <CardGroup cols={3}>
-  <Card title="Crear productos" icon="box" href="/events/products">
+  <Card title="Productos" icon="box" href="/events/products">
     Definí entradas, adicionales y combos
   </Card>
-  <Card title="Cobros" icon="gear" href="/events/sales">
+  <Card title="Cobros" icon="credit-card" href="/events/sales">
     Elegí cómo te pagan los compradores
   </Card>
-  <Card title="Preparar el escáner" icon="qrcode" href="/events/scanner">
+  <Card title="Escáner" icon="qrcode" href="/events/scanner">
     Pasale el link a tu equipo de puerta
   </Card>
 </CardGroup>
 
 ---
 
-¿Necesitás ayuda creando tu evento? Contactanos por [WhatsApp](https://wa.me/5491173649182)
+¿Necesitás ayuda con tu evento? Contactanos por [WhatsApp](https://wa.me/5491173649182)

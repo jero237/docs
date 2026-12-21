@@ -1,143 +1,135 @@
 ---
 title: "Compras y transferencias"
-description: "Gestioná todas las compras de tu evento: invitados, medios de pago y aprobación de transferencias bancarias"
+description: "Buscá, corregí y reenviá entradas, aprobá transferencias bancarias, reembolsá compras y exportá la lista de tu evento"
 icon: "users"
 ---
 
-# Compras y transferencias
+Acá están todas las entradas de tu evento, vendidas o emitidas a mano. Desde esta pantalla aprobás transferencias bancarias, buscás a una persona, le corregís los datos o le reenviás su entrada.
 
-La sección **"Compras y transferencias"** es el centro de control de todas las entradas vendidas o creadas para tu evento. Desde acá ves, buscás, filtrás y gestionás a todos tus asistentes, y aprobás las compras por transferencia bancaria.
-
-## Acceder
-
-Dashboard → Tu evento → sección **Ventas** → **"Compras y transferencias"**
-
-Si hay transferencias bancarias esperando tu aprobación, la tarjeta de la portada del evento lo avisa con una etiqueta (por ejemplo, **"3 por aprobar"**).
-
-Con el botón **"Emitir entradas"** (arriba a la derecha) generás entradas manualmente. Ver [Emitir entradas](/events/create-tickets).
-
-## Resumen
-
-Arriba de la página hay un resumen con barras de progreso:
-
-- **Entradas vendidas:** total de entradas y porcentaje de escaneadas (`{x}% escaneadas`).
-- **Ventas de adicionales:** total de adicionales y porcentaje canjeados (`{x}% de adicionales canjeados`).
-
-Desplegando **"Detalles"** ves el desglose por **Hombres** y **Mujeres**, y el detalle **"Por Producto"**.
+Entrá desde **Dashboard → Tu evento → sección Ventas → "Compras y transferencias"**. Si hay transferencias esperando, la tarjeta del inicio lo avisa (**"3 por aprobar"**).
 
 <Note>
-  Las entradas reembolsadas o transferidas no se cuentan en estas métricas.
+  Quien solo puede ver sus propios invitados, como el rol **Vendedor**, ve acá únicamente los suyos.
 </Note>
 
 ## Transferencias por aprobar
 
-Si tenés ventas por transferencia bancaria, aparece una tarjeta **"Transferencias por aprobar"** con el número de solicitudes. Solo se muestra cuando hay solicitudes pendientes o rechazadas.
+Aparece solo si vendés por [transferencia bancaria](/events/sales#transferencia-bancaria) y hay solicitudes. Mientras esperan, esas entradas **ya descuentan del stock**; si rechazás una, vuelven a estar a la venta.
 
-> Revisá el comprobante de cada transferencia y aprobá o rechazá la compra. Al aprobarla se generan las entradas y se envían al comprador.
+Una revisión automática mira cada comprobante y las ordena en **Sin alertas**, **Con alertas** y **Rechazadas**. Las más viejas van primero.
+
+<Frame>
+  <img src="/images/capturas/guests-transferencia.png" alt="Revisión de una transferencia en el celular, con el comprobante, el monto y los botones Rechazar y Aprobar y seguir" style={{ maxWidth: "360px" }} />
+</Frame>
 
 <Steps>
-  <Step title="Verificar la solicitud">
-    Tocá **"Verificar"** en una solicitud pendiente. Se abre la ventana **"Transferencia de {nombre}"** con el comprobante que subió el comprador y sus datos (email, DNI, teléfono).
+  <Step title="Abrí la solicitud">
+    Ves el comprobante, el monto y qué compró. Tocá la imagen para agrandarla.
   </Step>
-  <Step title="Aprobar o rechazar">
-    - **Aprobar:** se generan las entradas, se envían al comprador por email y se descuentan créditos.
-    - **Rechazar:** podés cargar un **"Motivo del rechazo (opcional)"** (ej: *"El comprobante no coincide con el monto de la compra"*) y el comprador recibe la notificación.
+  <Step title="Confirmá que la plata llegó">
+    Miralo en tu cuenta bancaria. Un comprobante se puede falsificar, aunque figure sin alertas.
+  </Step>
+  <Step title="Aprobá o rechazá">
+    - **"Aprobar"** emite las entradas, las manda por mail y descuenta los créditos. **"Aprobar y seguir"** además abre la siguiente.
+    - **"Rechazar"** te pide un motivo, que es lo que esa persona lee en el mail. Puede mandar otro comprobante sobre el mismo pedido.
   </Step>
 </Steps>
 
-<Warning>
-  Revisá que el monto del comprobante coincida con el total de la compra antes de aprobar. Al aprobar, las entradas se generan y los créditos se descuentan.
-</Warning>
+<AccordionGroup>
+  <Accordion title="¿Qué significa «Sin stock»?">
+    Esa persona transfirió cuando ya no quedaban entradas. Si la aprobás, vendés de más. Si no tenés lugar, rechazala y devolvele la plata.
+  </Accordion>
+  <Accordion title="Rechacé una por error">
+    Abrila desde **Rechazadas** y tocá **"Aprobar igual"**.
+  </Accordion>
+  <Accordion title="¿Qué alertas hay?">
+    **Comprobante repetido**, **Monto distinto**, **No es un comprobante** y **Figura pendiente**. Con **"Usar como motivo"** la mandás como explicación del rechazo.
+  </Accordion>
+</AccordionGroup>
 
-Las solicitudes rechazadas quedan visibles pero atenuadas, con la etiqueta **"Rechazado"**.
+## Encontrar a una persona o una compra
 
-## Dos vistas: por invitado y por compra
+<Frame>
+  <img src="/images/capturas/guests-tabla.png" alt="Tabla de invitados con el nombre, el medio, el tipo de entrada, el vendedor y lo escaneado" />
+</Frame>
 
-Sobre la tabla hay dos pestañas:
+- **"Por invitado":** una fila por persona. Muestra el medio de venta, el tipo de entrada, el vendedor y cuántos QR ya se escanearon.
+- **"Por compra":** una fila por orden. Muestra quién pagó, el estado, el cupón, lo cobrado y a qué cuenta entró. Usala cuando alguien te dice "compré 4 entradas". Desplegá la fila para ver a sus personas.
 
-- **Por invitado** *(default)*: una fila por persona que entra por la puerta — la vista de siempre.
-- **Por compra**: una fila por orden — quién pagó, por qué medio, cuántas personas y el total. Es la vista natural cuando alguien te escribe *"compré 4 entradas"*. Cada compra se **expande** para ver a sus personas con la misma tabla y las mismas acciones de siempre, y el número de **Orden** abre la [página de detalle de la compra](#detalle-de-una-compra).
+Buscá por nombre y usá los filtros para achicar la lista: medio, tipo, vendedor, escaneados o reembolsados. En la vista por compra, también por cupón y por cuenta.
 
-<Note>
-  Si tu evento pide [datos por entrada](/events/settings#datos-del-comprador), una compra de 4 corredores son 4 invitados y **un** pago — la vista por compra es donde eso se ve junto.
-</Note>
+<Tip>
+  Si pedís [datos por entrada](/events/settings#datos-de-los-asistentes), una compra de 4 corredores son 4 invitados y **un** solo pago.
+</Tip>
 
-## Tabla de invitados
+Las entradas reembolsadas o ya escaneadas quedan al final de la lista, en gris.
 
-En la pestaña **"Por invitado"** vas a ver **una sola tabla** con todas las entradas (ya no hay pestañas separadas por canal). El medio de la venta se muestra en la columna **"Medio"**, que también podés filtrar.
+## Acciones sobre un invitado
 
-| Columna | Qué muestra |
+En el menú **⋯** de cada fila, o tocando el nombre para abrir su ficha:
+
+| Acción | Qué hace |
 | --- | --- |
-| **Nombre** | Nombre del asistente (con link al detalle) |
-| **Medio** | Medio de la venta: MercadoPago, Stripe, Recurrente, dLocal, Transferencia automática, Transferencia, Gratis, WhatsApp, Manual o Desconocido |
-| **Tipo** | Producto y cantidad (ej: *2x VIP*) |
-| **Cantidad** | Cantidad de entradas |
-| **Género** | Masculino / Femenino |
-| **Vendedor** | Quién cargó o gestionó la venta |
-| **Escaneados** | Cuántos QR ya se validaron (sobre el total) |
-| **Monto** | Total de la compra |
-| **Cuenta** | Cuenta del comprador |
-| **Reembolsado** | Sí / No |
+| **Reenviar por email** | Le manda la entrada otra vez, al mismo email o a otro. Está en la ficha. |
+| **Compartir** | Un link con sus QR, para mandarle por chat. |
+| **Exportar en PDF** | Para [imprimir la entrada](/events/print-tickets). Está en la ficha. |
+| **Editar** | Corrige nombre, email, teléfono, DNI, género y los campos personalizados. |
+| **Marcar como escaneado** | Le da ingreso a mano, sin escanear el QR. |
+| **Reembolsar** | Devuelve la plata. Ver abajo. |
+| **Eliminar** | Anula la entrada sin devolver la plata. |
+
+<Frame>
+  <img src="/images/capturas/guests-ficha.png" alt="Ficha de un invitado con las acciones Reenviar por email, Compartir entrada, Exportar en PDF y Marcar como escaneado, y sus datos" />
+</Frame>
+
+Cada uno ve las acciones que su rol le permite. Editar, reembolsar y eliminar las tienen Administrador, Sub-administrador y Manager.
 
 <Note>
-  Las entradas reembolsadas, eliminadas o ya escaneadas quedan visibles pero atenuadas y ordenadas al final. Las entradas que llegaron por transferencia de otro asistente aparecen como **"Recibido de otro invitado"**.
+  **Si cambiás el email**, elegís si la entrada pasa a la cuenta del nuevo: deja de verse en "Mis Tickets" del anterior. Desmarcá la casilla si solo estás corrigiendo el dato. El QR es el mismo, así que quien ya lo tenía lo sigue teniendo.
 </Note>
 
-### Buscar y filtrar
+### Reembolsar una compra
 
-- **Buscar:** por nombre del asistente.
-- **Filtros:** por **Medio**, **Tipo**, **Cantidad**, **Género**, **Vendedor**, **Escaneados**, **Cuenta** y **Reembolsado**.
-
-### Acciones por fila
-
-En el menú **"Acciones"** (⋮) de cada fila:
-
-- **Ver detalles** — abre la ficha del asistente. Desde ahí también podés [imprimir sus entradas](/events/print-tickets) con **"Exportar PDF"**.
-- **Compartir QR** — comparte el QR de esa entrada.
-- **Editar** — corregí el nombre, el email, el teléfono, el DNI, el género y la información adicional del asistente. Sirve, por ejemplo, cuando alguien le pasa su lugar a otra persona. Lo mismo desde el botón **"Editar"** de su ficha (necesitás el permiso **Editar invitados**, que tienen Administrador, Sub-administrador y Manager).
-- **Marcar como escaneado** — valida la entrada a mano (necesitás permiso de escaneo).
-- **Reembolsar** — solo para ventas por MercadoPago o Stripe que todavía no se reembolsaron (necesitás permiso para eliminar invitados).
-- **Eliminar (sin reembolso)** / **Borrar** — saca la entrada de la lista.
-
-### Acciones en lote
-
-Al seleccionar varias filas aparece una barra flotante con **"Compartir QRs"**, **"Reembolsar"** (si alguna fila seleccionada es un pago online) y **"Eliminar"**. Cada acción pide confirmación.
+**"Reembolsar"** aparece en las ventas cobradas online: MercadoPago, Stripe, Recurrente, dLocal y Transferencia automática.
 
 <Warning>
-  **Eliminar** quita las entradas de la lista **sin** emitir un reembolso al comprador. Esta acción no se puede deshacer.
+  Se devuelve el **pago completo**: si la compra tenía 4 entradas, se anulan las 4. No se puede deshacer.
 </Warning>
+
+- **Transferencia bancaria, WhatsApp y ventas en mano:** devolvé la plata por tu lado y después eliminá al invitado.
+- **Entradas transferidas a otra persona:** esa compra no se puede reembolsar ni eliminar desde el panel.
+- **Combos de varias fechas:** se reembolsan desde el evento donde se vendieron, y se anulan todas las fechas.
+
+El crédito usado no se devuelve.
+
+### Varios invitados a la vez
+
+Tildá las filas y usá la barra que aparece abajo: **"Compartir QRs"**, **"Reembolsar"** o **"Eliminar"**.
 
 ## Detalle de una compra
 
-Tocando el número de **Orden** en la vista por compra se abre la ficha de la orden: comprador, medio y estado, total cobrado (y neto de la productora cuando difiere), qué compró ítem por ítem, las **personas** de la orden (cada una con link a su propio detalle) y el comprobante si fue por transferencia. Si el evento tiene [términos y condiciones](/events/settings#términos-y-condiciones), también dice que los aceptó y te muestra cuáles. Desde la ficha de un invitado también podés saltar a su compra con **"Ver compra completa"**.
+Tocá el número de **Orden** en la vista por compra, o **"Ver compra"** en la ficha del invitado. Ahí están el comprador, el estado, lo cobrado, qué compró, las personas de la orden y el comprobante si pagó por transferencia.
 
-## Herramientas de invitados
+Si el evento tiene [términos y condiciones](/events/settings#términos-y-condiciones), también dice **"Aceptó los términos"**. Tocalo para ver cuándo y qué versión.
 
-En la tarjeta **"Herramientas de invitados"** podés exportar la lista o completar el género automáticamente.
+## Exportar la lista
 
-> Exportá la lista completa o detectá automáticamente el género de tus invitados.
+En **"Herramientas de invitados"**, al final de la página, tocá **"Reporte general"** y elegí **"Exportar como CSV/Excel"** o **"Copiar al portapapeles"**. Incluye los campos personalizados, como talle o fecha de nacimiento, cada uno en su columna.
 
-<CardGroup cols={2}>
-  <Card title="Reporte general" icon="file-arrow-down">
-    Descargá la lista completa con **"Exportar como CSV/Excel"** o usá **"Copiar al portapapeles"** para pegarla donde quieras. Las filas de una misma compra salen juntas con su columna **Orden**, y el importe va una sola vez por orden — una compra de 4 personas no cuadruplica la recaudación. Los campos personalizados (talle, fecha de nacimiento…) salen como columnas.
-  </Card>
-  <Card title="Detectar géneros con IA" icon="wand-magic-sparkles">
-    Completa automáticamente el género de tus invitados a partir de su nombre, sin cargarlo a mano.
-  </Card>
-</CardGroup>
+En una compra de varias personas, el importe va solo en la primera fila. Así la suma da bien.
 
-<Note>
-  La detección de género infiere el género a partir del primer nombre del invitado. Es una estimación automática para tener una idea del público, no un dato declarado por la persona.
-</Note>
+<Tip>
+  Con **"Detectar géneros con IA"** completás el género que falta según el nombre. Es una estimación, útil para tener una idea del público.
+</Tip>
 
 ## Próximos pasos
 
 <CardGroup cols={2}>
   <Card title="Emitir entradas" icon="ticket" href="/events/create-tickets">
-    Generá entradas manualmente o importá una lista de invitados.
+    Generá entradas a mano o importá una lista de invitados.
   </Card>
   <Card title="Estadísticas" icon="chart-line" href="/events/stats">
-    Visualizá métricas detalladas de tu evento.
+    Ventas, ingresos y asistencia de tu evento.
   </Card>
 </CardGroup>
 

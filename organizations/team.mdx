@@ -1,283 +1,99 @@
 ---
 title: "Gestión del equipo"
-description: "Cómo invitar colaboradores y gestionar roles en tu productora"
+description: "Invitá gente a tu productora, elegí qué puede hacer cada uno y limitá a qué eventos accede"
 icon: "users"
 ---
 
-# Gestión del equipo
+Sumá a tu equipo para que cada persona trabaje con **su propia cuenta**: vendedores, gente de puerta, encargados o socios. Cada una entra con un **rol**, que define qué puede ver y hacer.
 
-Agregá colaboradores a tu productora y asigná roles específicos según las responsabilidades de cada uno.
+**Dónde está:** Dashboard → Tu productora → **"Equipo"**.
 
-<Card title="¿Por qué agregar un equipo?" icon="handshake">
-  - Delegar tareas sin compartir tu cuenta principal - Controlar qué puede hacer
-    cada colaborador - Seguimiento individual de ventas y acciones - Trabajar en
-    equipo de forma organizada
-</Card>
+## Qué rol darle a cada uno
 
-## Roles del sistema
+| Rol | Para quién | Qué puede hacer |
+| --- | --- | --- |
+| **Sub-administrador** | Un socio o tu mano derecha | Todo, menos eliminar la productora |
+| **Manager** | Quien coordina los eventos | Invitados, productos, barra, estadísticas y comprar créditos. No edita el evento, sus cobros ni la productora |
+| **Vendedor** | RRPP y vendedores que cobran en mano | Emitir entradas (con el límite que le pongas), vender con su link y escanear. Ve solo lo suyo |
+| **Vendedor (solo link)** | RRPP que solo comparten su link | Vender con su link y escanear. No emite entradas a mano |
+| **Escaner** | Personal de puerta | Escanear entradas, nada más |
 
-qrTicket trae seis roles predefinidos. No se pueden editar ni eliminar. El creador de la productora siempre es **Administrador**.
+El **Administrador** es quien creó la productora: tiene acceso total, y ese rol no se le puede dar a otra persona ni quitar.
 
-<CardGroup cols={2}>
-  <Card title="👑 Administrador" icon="crown">
-    **Acceso total**
-
-    - Todas las funciones de la productora
-    - Es el único que puede eliminar la productora
-  </Card>
-  <Card title="⚙️ Sub-administrador" icon="gear">
-    **Casi todo**
-
-    - Lo mismo que el Administrador, menos eliminar la productora
-    - Pensado como mano derecha del dueño
-  </Card>
-  <Card title="📋 Manager" icon="clipboard">
-    **Gestión operativa**
-
-    - Ver, cargar, editar y eliminar invitados
-    - Gestionar productos y ver estadísticas
-    - Escanear entradas y comprar créditos
-  </Card>
-  <Card title="💰 Vendedor" icon="money-bills">
-    **Equipo de ventas**
-
-    - Ver sus propios invitados
-    - Cargar invitados (con un límite)
-    - Escanear entradas
-  </Card>
-  <Card title="🔗 Vendedor (solo link)" icon="link">
-    **Vende con su link**
-
-    - Vende solo con su link personal
-    - Ve sus propias ventas y escanea en la puerta
-  </Card>
-  <Card title="📱 Escaner" icon="qrcode">
-    **Solo validación**
-
-    - Escanear entradas en la puerta
-  </Card>
-</CardGroup>
-
-<Note>
-  Los permisos exactos de cada rol y el catálogo completo de permisos están en la página de [Roles](/organizations/roles).
-</Note>
-
-## Roles personalizados
-
-Además de los roles del sistema, podés crear **roles personalizados** con permisos a medida. Es ideal cuando ninguno de los roles predefinidos se ajusta a lo que necesitás (por ejemplo, alguien que solo cargue invitados y vea estadísticas, sin tocar productos).
-
-En la sección **"Roles"** de tu productora, tocá **"Crear rol"**, ponele un nombre y elegí los permisos que querés otorgar.
+Si ninguno te sirve, armá un [rol personalizado](/organizations/roles#roles-personalizados).
 
 <Tip>
-  Solo podés otorgar permisos que vos tenés. Mirá cómo crear y administrar roles personalizados en [Roles](/organizations/roles).
+  Dale a cada persona el rol más chico que le alcance: después lo cambiás en un toque. Y si es solo para la puerta, no hace falta sumarla al equipo: podés pasarle el [link del escáner](/events/scanner).
 </Tip>
 
 ## Invitar colaboradores
 
-### Método 1: Por email (recomendado)
+Tocá **"Invitar"**, elegí el **Rol** y, si querés, encendé **"Restringir a eventos específicos"** para que esa persona vea solo los eventos que marques. Después elegí cómo invitarla.
 
-<Steps>
-  <Step title="Ir a gestión de equipo">
-    Dashboard → Tu productora → **"Equipo"** → **"Invitar"**
-  </Step>
-  <Step title="Seleccionar rol">
-    Elegí el **Rol** del menú. Las opciones son: **Sub-administrador**, **Manager**, **Vendedor**, **Vendedor (solo link)**, **Escaner** y cualquier rol personalizado que hayas creado. (El rol Administrador no se asigna acá: lo tiene el creador de la productora.)
-  </Step>
-  <Step title="Enviar invitación">
-    Escribí el email de la persona y tocá **"Invitar por email"**. qrTicket le envía las instrucciones automáticamente.
-  </Step>
-  <Step title="El invitado acepta">
-    La persona abre el link del email, ve el rol con sus permisos y confirma con **"Aceptar invitación"**
-  </Step>
-</Steps>
+<Frame>
+  <img src="/images/capturas/team-invitar.png" alt="Pantalla Invitar al equipo con el rol, la opción Restringir a eventos específicos, el email y el enlace de invitación" />
+</Frame>
 
-<Note>
-  - Las invitaciones **vencen a las 24 horas**. Si no la aceptaron a tiempo, reenviala desde **"Invitaciones pendientes"** (abajo) — eso renueva el plazo.
-  - La invitación por email es **personal**: solo la puede aceptar la cuenta con ese email. Por eso también es seguro pasarle el link por WhatsApp si el correo no le llegó.
-  - Si volvés a invitar a un email que ya tiene una invitación pendiente, no se duplica: se **actualiza** con el rol y acceso nuevos y se reenvía.
-</Note>
+<Tabs>
+  <Tab title="Por email">
+    Es la mejor opción para **una persona**. Escribí su email y tocá **"Invitar por email"**.
 
-### Método 2: Link de invitación
+    La invitación es personal: solo la puede aceptar la cuenta con ese email. Si ya tenía una pendiente, se actualiza con el rol nuevo y se reenvía.
+  </Tab>
+  <Tab title="Con un enlace">
+    Sirve para sumar **a varios** de una, por ejemplo a tus RRPP.
 
-<Steps>
-  <Step title="Elegir capacidad">
-    En **"¿Cuántas personas pueden usar el enlace?"** elegí 1, 5, 10 o 25. Ideal para sumar un equipo de RRPPs o de puerta con un solo link.
-  </Step>
-  <Step title="Generar link">
-    Tocá **"Compartir enlace de invitación"**: se abre un diálogo con el link listo para **copiar** o compartir.
-  </Step>
-  <Step title="Compartir link">
-    Enviá el link por WhatsApp, Telegram, etc. Cada persona que lo abra ve el rol y confirma con "Aceptar invitación".
-  </Step>
-</Steps>
+    En **"¿Cuántas personas pueden usar el enlace?"** poné un número (hasta 100) y tocá **"Compartir enlace de invitación"**. Copialo o compartilo por WhatsApp. Todos los que entren con ese enlace quedan con el mismo rol.
+  </Tab>
+</Tabs>
 
-<Note>
-  **Importante:** El enlace admite **hasta la cantidad de personas que elegiste**, vence a las **24 horas**, y podés **revocarlo** en cualquier momento desde "Invitaciones pendientes" — deja de funcionar al instante para quien no lo usó (los que ya entraron siguen en el equipo).
-</Note>
+Quien recibe la invitación ve el rol y sus permisos, y confirma con **"Aceptar invitación"**. También la encuentra en [Mis invitaciones](/invitations).
+
+<Warning>
+  Las invitaciones **vencen a las 24 horas**. Un enlace lo puede usar cualquiera que lo tenga: compartilo solo con tu equipo.
+</Warning>
 
 ### Invitaciones pendientes
 
-Debajo de la tabla del equipo aparece la tarjeta **"Invitaciones pendientes"** con todo lo que todavía no se aceptó: a quién invitaste (o el enlace), el rol, **quién lo invitó**, cuándo vence y — para los enlaces — cuántos usos lleva.
+Debajo de la tabla del equipo ves las que todavía no se aceptaron, con su rol, quién invitó y cuándo vencen. En cada una podés:
 
-Por cada invitación podés:
-
-- **Copiar enlace** para reenviarlo por WhatsApp
-- **Reenviar** (solo email): manda el correo de nuevo y renueva las 24 horas — también sirve para revivir una vencida
-- **Revocar**: la invitación deja de funcionar al instante
-
-Las vencidas quedan visibles unos días, marcadas **"Vencida"**, para que puedas reenviarlas o limpiarlas.
-
-### Desde el lado del invitado
-
-La persona invitada puede ver y gestionar sus invitaciones pendientes desde la sección [Invitaciones](/invitations) en su perfil.
+- **"Copiar enlace"** para pasárselo por otro medio.
+- **"Reenviar"** (solo las de email): manda el correo de nuevo y suma otras 24 horas, incluso si ya venció.
+- **"Revocar"**: deja de funcionar al instante. Los que ya entraron siguen en el equipo.
 
 ## Gestionar colaboradores existentes
 
-### Ver equipo actual
+En el menú (⋯) de cada persona:
 
-En **"Equipo"** de la productora vas a ver la tabla **"Equipo de la productora"** con dos columnas:
+- **"Actualizar Rol"**: elegís otro rol y tocás **"Guardar cambios"**.
+- **"Restringir eventos"**: elegís a qué eventos accede. En la tabla, al lado del rol, ves a cuántos.
+- **"Eliminar"**: pierde el acceso al instante. Si había compartido enlaces de invitación, dejan de funcionar. Para sacar a varios a la vez, tildalos en la tabla.
 
-- **Nombre** de cada colaborador (con **"Invitado por"** debajo, cuando entró por invitación)
-- **Rol** asignado actualmente
+<Note>
+  Quien tiene acceso restringido a algunos eventos solo puede invitar gente a esos mismos eventos, y no puede cambiar la cuenta de MercadoPago de la productora.
+</Note>
 
-Cada fila tiene un menú (⋮) para gestionar al colaborador. Arriba tenés un buscador (**"Buscar por nombre..."**) y **filtros** para encontrar gente rápido.
+## Ver cuánto vendió cada uno
 
-<Tip>
-  En el equipo a nivel **evento** (sección "Equipo" dentro del evento) la tabla agrega la columna **"Vendidos"**, con la cantidad de entradas que vendió cada persona en ese evento.
-</Tip>
-
-### Cambiar roles
-
-En el menú del colaborador, tocá **"Actualizar Rol"**, elegí el nuevo rol y tocá **"Guardar cambios"**.
-
-### Restringir a eventos
-
-Con **"Restringir eventos"** (en el menú del colaborador) o con **"Restringir a eventos específicos"** al invitar, la persona solo puede ver y operar los eventos que elijas. Sirve, por ejemplo, para un vendedor que trabaja un solo evento.
-
-### Eliminar colaboradores
-
-Necesitás el permiso **Eliminar miembros** (lo tienen Administrador y Sub-administrador).
-
-<Steps>
-  <Step title="Seleccionar">
-    En la tabla del equipo, tildá a las personas que querés sacar.
-  </Step>
-  <Step title="Eliminar">
-    En la barra que aparece abajo, tocá **"Eliminar"** y confirmá con **"Sí, eliminar"**.
-  </Step>
-  <Step title="Resultado">
-    La persona pierde acceso inmediatamente. Si tenía invitaciones abiertas (por ejemplo un enlace multiuso que compartió), se **revocan automáticamente**.
-  </Step>
-</Steps>
-
-## Recomendaciones por rol
-
-### ¿Cuándo usar cada rol?
-
-<AccordionGroup>
-  <Accordion title="👑 Administrador - Solo para socios">
-    **Para:** Dueños, socios principales, personas de máxima confianza
-
-    **Tené cuidado:** puede eliminar toda la productora y comprar créditos
-  </Accordion>
-  <Accordion title="⚙️ Sub-administrador - Managers de confianza">
-    **Para:** Gerentes, coordinadores principales, mano derecha
-
-    **Ideal para:** Personas que necesitan gestionar todo, menos eliminar la productora
-  </Accordion>
-  <Accordion title="📋 Manager - Coordinadores de eventos">
-    **Para:** Personas que coordinan eventos
-
-    **Pueden:** Manejar invitados, emitir entradas, gestionar productos y ver estadísticas
-  </Accordion>
-  <Accordion title="💰 Vendedor - Equipo de ventas">
-    **Para:** Personal de ventas, promotores, vendedores de campo
-
-    **Pueden:** Cargar invitados (con límite) y solo ven sus propios números
-  </Accordion>
-  <Accordion title="🔗 Vendedor (solo link) - RRPP que vende online">
-    **Para:** RRPP que solo comparten su link
-
-    **Pueden:** Vender con su link personal y ver sus propias ventas. No emiten entradas a mano
-  </Accordion>
-  <Accordion title="📱 Escaner - Personal de ingreso">
-    **Para:** Personal de puerta, seguridad, recepcionistas
-
-    **Solo pueden:** Validar entradas en el evento, nada más
-  </Accordion>
-</AccordionGroup>
-
-## Mejores prácticas
-
-### Seguridad
-
-<CardGroup cols={2}>
-  <Card title="Principio de menor privilegio" icon="shield">
-    Asigná el rol mínimo necesario para cada función
-  </Card>
-  <Card title="Revisión periódica" icon="rotate">
-    Revisá el equipo cada 3-6 meses y sacá al personal inactivo
-  </Card>
-  <Card title="Cambio de roles graduales" icon="arrow-up">
-    Empezá con roles menores y ascendé según confianza
-  </Card>
-  <Card title="Backup de administradores" icon="users">
-    Tené al menos 2 administradores en productoras importantes
-  </Card>
-</CardGroup>
-
-### Organización
-
-- **Nombres claros:** Usá nombres reales, no nicknames
-- **Emails corporativos:** Preferí emails de trabajo vs. personales
-- **Documentación:** Mantené un registro de quién hace qué
-- **Comunicación:** Avisá al equipo sobre cambios importantes
-
-## Seguimiento de actividad
-
-En cada evento, la sección **[Equipo](/events/team)** muestra cuántas entradas vendió cada persona (**"Vendidos"**) y permite exportar la lista. Con **"Ver Detalles"** abrís la ficha de un miembro: total vendido, ventas manuales y online, recaudación y su avance por producto. Cada vendedor ve su propia ficha en [Mis ventas](/events/mis-ventas).
+Está en el [Equipo de cada evento](/events/team), dentro del evento: ahí ves las entradas que vendió cada persona, su detalle y sus límites de venta. Cada vendedor ve lo suyo en [Mis ventas](/events/mis-ventas).
 
 ## Problemas comunes
 
 <AccordionGroup>
   <Accordion title="La invitación por email no llega">
-    **Revisá:**
-
-    - Carpeta de spam del invitado
-    - Que el email esté bien escrito
-    - Que la persona tenga casilla activa
-
-    **Alternativa:** Usá el link de invitación por WhatsApp
+    Que revise spam, y fijate que el email esté bien escrito. Si sigue sin aparecer, en **"Invitaciones pendientes"** tocá **"Copiar enlace"** y pasáselo por WhatsApp: solo esa persona lo puede usar.
   </Accordion>
-  <Accordion title="Un colaborador no puede hacer algo que debería">
-    **Verificá:**
-
-    - Que tenga el rol correcto asignado
-    - Que esté conectado con el usuario correcto
-    - Que no esté restringido a otros eventos (**"Restringir eventos"**)
+  <Accordion title="Dice que la invitación venció">
+    Tocá **"Reenviar"** en **"Invitaciones pendientes"**. Si era un enlace para varios, generá uno nuevo.
   </Accordion>
-  <Accordion title="¿Puedo cambiar el rol del creador de la productora?">
-    No, el creador siempre es administrador y no se puede cambiar ni remover.
+  <Accordion title="Alguien no ve un evento o una sección">
+    Revisá su rol, que haya entrado con la cuenta invitada y que no tenga el acceso restringido a otros eventos (**"Restringir eventos"**).
   </Accordion>
-  <Accordion title="¿Los colaboradores pueden ver los créditos?">
-    Ven el balance de créditos quienes tienen el permiso **Comprar créditos** (Administrador, Sub-administrador y Manager). Otros roles no.
+  <Accordion title="¿Quién ve los créditos de la productora?">
+    Quienes tienen el permiso **Comprar créditos**: Administrador, Sub-administrador y Manager.
   </Accordion>
 </AccordionGroup>
 
-## Próximos pasos
-
-<CardGroup cols={3}>
-  <Card title="Crear eventos" icon="calendar" href="/events/index">
-    Empezá a crear eventos con tu equipo
-  </Card>
-  <Card title="Configurar el escáner" icon="qrcode" href="/events/scanner">
-    Preparar la validación de entradas
-  </Card>
-  <Card title="Ver estadísticas" icon="chart-line" href="/events/stats">
-    Monitorear el rendimiento del equipo
-  </Card>
-</CardGroup>
-
 ---
 
-¿Dudas sobre roles o permisos? Contactanos por [WhatsApp](https://wa.me/5491173649182)
+¿Dudas sobre tu equipo? Contactanos por [WhatsApp](https://wa.me/5491173649182).

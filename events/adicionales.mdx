@@ -4,63 +4,35 @@ description: "Vendé estacionamiento, merchandising, guardarropa o traslados jun
 icon: "bag-shopping"
 ---
 
-# Adicionales (pre-venta con QR)
-
 Los **Adicionales** son lo que vendés **además de la entrada** y no se sirve en la barra: estacionamiento, merchandising, guardarropa, traslados, kits. Tus clientes los compran online y los canjean en el evento con un QR, igual que una entrada.
 
-> Vendé los adicionales por adelantado: tus clientes los compran al sacar la entrada, los canjean con el QR y vos cobrás antes de que arranque el evento — sin cola.
-
-<CardGroup cols={3}>
-  <Card title="Menos cola" icon="users-slash">
-    Tus clientes ya pagaron: solo retiran y siguen disfrutando.
-  </Card>
-  <Card title="Más caja por persona" icon="arrow-trend-up">
-    Al comprar por adelantado, cada persona suma más al ticket promedio.
-  </Card>
-  <Card title="Cobrás antes" icon="hand-holding-dollar">
-    Asegurás la facturación antes de que arranque el evento.
-  </Card>
-</CardGroup>
+Vos cobrás antes de que arranque el evento, y tus clientes retiran sin hacer cola para pagar.
 
 <Card title="¿Tragos? Se venden desde la Barra" icon="martini-glass-citrus" href="/events/barra">
-  Los tragos tienen su propio módulo: cobro en el mostrador, pedidos desde el celular, tragos en la compra de entradas y entradas con consumición. Lo que se cobra en el mostrador no usa créditos.
+  Los tragos tienen su propio módulo, en los países con MercadoPago. En el resto, cargalos como adicionales.
 </Card>
-
-<Note>
-  Esta función se llamó "Extras" y después "Barra". Ahora es **Adicionales**, y la **Barra** es otra cosa: el punto de venta de tragos de tu evento. Si ya vendiste tragos como adicionales, siguen funcionando y se canjean en la barra.
-</Note>
 
 ## Dónde está
 
-Los Adicionales son una **pestaña dentro de "Productos"** de tu evento, no un ítem propio del menú.
+En tu evento, entrá a **"Productos"** y abrí la pestaña **"Adicionales"**.
 
-Dentro del evento, entrá a **"Productos"**. Vas a ver tres pestañas:
-
-- **"Tipos de Entrada"** — las entradas que dan acceso al evento.
-- **"Adicionales"** — todo lo que pre-vendés además de la entrada.
-- **"Combos"** — paquetes que combinan entradas y/o adicionales.
+<Frame>
+  <img src="/images/capturas/adicionales-pestana.png" alt="Pestaña Adicionales de Productos con la tarjeta para compartir el link, el botón Afiche QR y la tabla de adicionales" />
+</Frame>
 
 <Tip>
-  Cuando creás un evento desde cero, también ves las categorías **Entradas / Adicionales / Combos** en el paso **Entradas** del asistente de creación, con atajos de un toque: **Estacionamiento**, **Remera**, **Guardarropa** y **Traslado**. Los tragos no van ahí: los cargás en la [Barra](/events/barra) cuando el evento ya está creado.
+  También podés cargarlos al crear el evento, en el paso **Entradas**, con atajos como **Estacionamiento**, **Remera**, **Guardarropa** y **Traslado**.
 </Tip>
 
-Si todavía no cargaste ningún adicional, vas a ver el mensaje **"Todavía no estás vendiendo adicionales"** con el botón **"Agregar adicional"** y el texto: *"Estacionamiento, merch, guardarropa o traslados: se compran online con la entrada y se canjean en el evento con su QR."* Abajo, un recordatorio: **"¿Tragos? Se venden desde la Barra"**.
-
 <Note>
-  Si desde la Barra ofrecés [tragos en la compra de entradas](/events/barra-pedidos#tragos-en-la-compra-de-entradas), también aparecen en esta pestaña, con **"· De la Barra"**. Esos se editan desde la Carta de la Barra, no desde acá: su página de edición te lo recuerda (*"Este trago viene de la carta de la Barra: nombre, precio y foto se cambian desde Barra → Carta."*).
+  Si desde la Barra ofrecés [tragos en la compra de entradas](/events/barra-pedidos#tragos-en-la-compra-de-entradas), también aparecen en esta pestaña, con **"· De la Barra"**. Esos se editan desde la Carta de la Barra, no desde acá.
 </Note>
 
 ## Crear un adicional
 
 <Steps>
-  <Step title="Abrir la pestaña Adicionales">
-    Dentro del evento, entrá a **"Productos"** → pestaña **"Adicionales"**.
-  </Step>
   <Step title="Empezar a crear">
-    Hacé clic en **"Crear"** (o en **"Agregar adicional"** si todavía no tenés ninguno).
-  </Step>
-  <Step title="Elegir el tipo de producto">
-    En **"Seleccioná el tipo de producto"** elegí la tarjeta **"Adicionales"** (por ejemplo: Estacionamiento, Remera, Guardarropa).
+    En **"Productos"**, tocá **"Crear"** y elegí **"Adicionales"**. Si todavía no tenés ninguno, también está el botón **"Agregar adicional"** en la pestaña.
   </Step>
   <Step title="Completar los datos">
     Cargá la información del producto:
@@ -69,12 +41,12 @@ Si todavía no cargaste ningún adicional, vas a ver el mensaje **"Todavía no e
     - **Descripción** (opcional, Ej: Estacionamiento cubierto toda la noche · Remera oficial del evento)
     - **Foto** (opcional)
     - **Estado**
-    - **Precio** (con opción **"Gratis"**)
-    - **Límite por Compra** (opcional)
-    - **Límite** (opcional)
+    - **Precio** (o **"Gratis"**)
+    - **Stock** (opcional)
+    - **Límite por Compra** (opcional; vacío son 10)
   </Step>
   <Step title="Limitar la vigencia (opcional)">
-    Activá el toggle **"Limitar vigencia de uso"** para definir que el producto es **válido hasta una fecha**. Esto solo bloquea el **canje/escaneo** después de esa fecha; **no afecta la compra**.
+    Activá el toggle **"Limitar vigencia de uso"** y elegí **"Válido hasta"**. Esto solo bloquea el **canje/escaneo** después de esa fecha; **no afecta la compra**.
   </Step>
 </Steps>
 
@@ -82,15 +54,15 @@ Si todavía no cargaste ningún adicional, vas a ver el mensaje **"Todavía no e
   El **precio no se puede cambiar** después de crear el producto. Revisalo bien antes de guardar.
 </Warning>
 
+El resto de las opciones (estados, venta por fechas, link privado, lista de acceso) funciona igual que en las entradas. Mirá [Productos del evento](/events/products).
+
 ## Compartir los adicionales
 
-Cuando tenés al menos un adicional **activo**, en la pestaña **"Adicionales"** aparecen dos herramientas para difundirlos:
+Cuando tenés al menos un adicional, en la pestaña **"Adicionales"** aparecen dos herramientas para difundirlos:
 
 ### Link directo a los adicionales
 
 En la tarjeta **"Compartí el link de adicionales"** tocá **"Compartir"**: abre las opciones para compartir de tu dispositivo, para mandarlo por la app que quieras. Si tu navegador no las tiene (pasa en la mayoría de las compus), copia el link y vas a ver el aviso **"Link copiado"**. El link abre **solo los adicionales** (sin las entradas).
-
-El subtexto te lo recuerda: *"Tus clientes compran sus adicionales por adelantado y los retiran con el QR."*
 
 ### Afiche QR
 
@@ -100,21 +72,19 @@ Tocá **"Afiche QR"** para abrir el diálogo **"Afiche QR para adicionales"**. E
   <Step title="Editar el título">
     Cambiá el **"Título del afiche"** (por defecto **"Comprá tus adicionales"**, máximo 32 caracteres). Si el afiche va en el stand, algo como "Llevate la remera" funciona mejor.
   </Step>
-  <Step title="Revisar la vista previa">
-    Mirá cómo queda el afiche antes de imprimirlo.
+  <Step title="Elegir el estilo">
+    **Color**, **Noche** o **Ahorro de tinta**. La vista previa se actualiza sola.
   </Step>
   <Step title="Imprimir o descargar">
     Usá **"Imprimir"** o **"Descargar PDF"**.
   </Step>
 </Steps>
 
-El afiche incluye 3 pasos para tus clientes —*"Escaneá el QR"*, *"Elegí y pagá desde el celu"* y *"Mostrá tu QR y listo"*— y el pie *"Pagás online y en el evento solo mostrás tu QR."*
-
 ## Cómo compra tu cliente
 
 - En la **página del evento**, tu cliente ve una sección **"Adicionales"** junto a Entradas y Combos.
 - El **link** o el **afiche QR** de adicionales abren una vista que muestra **solo los adicionales**.
-- La página del ticket **no invita a comprar adicionales**: la única invitación que muestra es la de la [Barra](/events/barra-pedidos#la-invitación-en-el-ticket). Si alguien que ya tiene su entrada quiere sumar un adicional, pasale el link o el afiche de adicionales.
+- La **página de la entrada** invita a sumar adicionales a quien ya compró. Si tu evento toma [pedidos de la Barra desde el celular](/events/barra-pedidos#la-invitación-en-el-ticket), en ese lugar aparece la invitación a pedir tragos: ahí pasales vos el link o el afiche de adicionales.
 
 ## Canje en el evento (Escáner)
 
@@ -150,7 +120,7 @@ El día del evento, los adicionales se canjean con el **Escáner**, igual que la
   <Accordion title="¿Cada adicional consume un crédito?">
     Sí. Cada adicional pre-vendido es su **propio producto**, con su **propio QR**, y consume **1 crédito** igual que una entrada. No viene "metido" dentro del QR de la entrada. Repasá cómo funcionan en [¿Qué son los créditos?](/credits/what-are-credits).
 
-    Los tragos que vendés desde la Barra tienen otra regla: lo que se cobra en el mostrador no usa créditos, y cada trago vendido online usa 1, que se descuenta cuando se paga. Mirá [Créditos en la Barra](/events/barra#créditos).
+    Los tragos que vendés desde la Barra tienen otra regla: lo que se cobra en el mostrador no usa créditos, y los tragos comprados junto con la entrada usan **1 crédito entre todos**. Mirá [Créditos en la Barra](/events/barra#créditos).
   </Accordion>
   <Accordion title="¿Dónde cargo los tragos?">
     En la [Barra](/events/barra) del evento, no en Adicionales. Desde ahí se cobran en el mostrador, se piden desde el celular, se ofrecen en la compra de entradas o vienen incluidos en una entrada. Para vender un trago junto con la entrada, prendé **"En la compra de entradas"** en ese producto de la Carta: aparece acá con **"· De la Barra"** y la barra lo canjea. Mirá [Tragos en la compra de entradas](/events/barra-pedidos#tragos-en-la-compra-de-entradas).
@@ -158,14 +128,8 @@ El día del evento, los adicionales se canjean con el **Escáner**, igual que la
   <Accordion title="¿Puedo armar un combo con adicionales?">
     Sí, pero el **adicional tiene que existir primero**. Los combos viven en la pestaña **"Combos"** de Productos, no en la pestaña Adicionales.
   </Accordion>
-  <Accordion title="¿Puedo cambiar el precio después?">
-    No. El **precio queda fijo** una vez creado el producto. Revisalo antes de guardar.
-  </Accordion>
-  <Accordion title="¿Para qué sirve 'Limitar vigencia de uso'?">
-    Define una fecha **válido hasta** que solo bloquea el **canje/escaneo** posterior. **No afecta la compra**: tus clientes pueden seguir comprando.
-  </Accordion>
   <Accordion title="¿Necesito un talle, una patente u otro dato por adicional?">
-    Usá los [campos personalizados](/events/settings) con alcance por producto: un campo *Talle* que aplica a la remera se pregunta solo a quien la compra, una vez por unidad.
+    Usá los [campos personalizados](/events/settings#campos-personalizados) y elegí a qué producto aplican: un campo *Talle* que aplica a la remera se pregunta solo a quien la compra, una vez por unidad.
   </Accordion>
 </AccordionGroup>
 

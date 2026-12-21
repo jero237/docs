@@ -4,142 +4,190 @@ description: "Modificá los datos de tu evento, publicalo en qrTicket, elegí qu
 icon: "gear"
 ---
 
-# Editar evento
+Acá cambiás los datos de tu evento, lo publicás en la cartelera y elegís qué se le pide a quien compra.
 
-Desde **Editar evento** podés modificar los datos de tu evento en cualquier momento, publicarlo en qrTicket y elegir qué datos pedirle a quien compra.
+Entrá desde **Dashboard → Tu evento → sección Configuración → "Editar evento"**. Hace falta un rol que pueda editar eventos, como Administrador o Sub-administrador (ver [Roles y permisos](/organizations/roles)).
 
-## Acceder
-
-Dashboard → Tu evento → sección **Configuración** → **"Editar evento"**
+<Note>
+  Los datos del evento (nombre, fecha, flyer, ubicación, galería y opciones) se guardan con **"Guardar cambios"**. **Publicar en qrTicket**, **Categoría y etiquetas** y **Datos del comprador** se guardan solos con cada cambio.
+</Note>
 
 ## Publicar en qrTicket
 
-Arriba de todo está el switch **"Publicar en qrTicket"**. Es gratis: tu evento sale en la cartelera de qrTicket y puede ir a la historia de Instagram de qrTicket. Este switch se aplica al instante, sin tocar **"Guardar cambios"**.
+Con el switch **"Publicar en qrTicket"** tu evento sale en la cartelera y puede ir a la historia de Instagram de qrTicket. Es gratis.
 
-- Al activarlo, el evento queda **en revisión**: lo revisamos y te avisamos por mail cuando se apruebe.
-- Para publicarlo necesitás **un medio de cobro** activo (en [Cobros](/events/sales)) y **el flyer** cargado. Si falta algo, la tarjeta te dice qué (**"Para publicarlo falta:"**).
-- Si no lo publicás, el evento es **privado**: no aparece en la cartelera, pero **se vende igual** con el link del evento.
-- Si no se aprueba, vas a ver el motivo. Corregilo y volvé a publicarlo.
+<Frame>
+  <img src="/images/capturas/settings-publicar.png" alt="Tarjeta Publicar en qrTicket con el switch activado, en la parte de arriba de Editar evento" />
+</Frame>
+
+- **Qué necesitás:** un medio de cobro activo en [Cobros](/events/sales) y el flyer cargado. Si falta algo, la tarjeta lo lista en **"Para publicarlo falta:"**.
+- **La revisión:** al activarlo, una revisión automática mira el evento. Si está todo bien, se publica en el momento. Si queda alguna duda, lo revisa nuestro equipo y te avisamos por mail.
+- **Si no se aprueba:** ves el motivo en la misma tarjeta. Corregilo y volvé a publicarlo.
+- **Si no lo publicás:** el evento queda privado. No aparece en la cartelera, pero **se vende igual** con su link.
 
 <Note>
-  Si tu evento ya está publicado y guardás cambios en sus datos, **vuelve a revisión** antes de seguir en la cartelera.
+  Un evento publicado solo vuelve a revisión cuando cambiás el **nombre** o el **flyer**. Fecha, lugar, descripción, precios y todo lo demás los cambiás sin salir de la cartelera.
 </Note>
 
-## Datos editables
+Más formas de que te encuentren, en [Difusión y descubrimiento](/events/promotion).
+
+### Categoría y etiquetas
+
+qrTicket le asigna a tu evento una **categoría** y **etiquetas** para que lo encuentren en la cartelera. Si no te convencen, cambialas: quedan como **"Elegidas por vos"**. Con **"Volver a las automáticas"** las asigna qrTicket de nuevo.
+
+## Datos del evento
 
 ### Información
 
-- **Nombre del evento:** El título que ven los compradores.
-- **Link del evento:** El slug del link público es editable. Tu evento vive en `qrticket.app/e/{slug}` y podés personalizar la parte final para que sea más fácil de recordar y compartir.
-- **Fecha:** Cuándo se realiza el evento.
-- **Horario (opcional):** **Empieza** y **Termina**. Podés cargar los dos, uno solo o ninguno. Si la hora de fin es anterior a la de inicio, se entiende que termina a la madrugada siguiente (por ejemplo, de 23:00 a 06:00).
-- **Dura varios días:** Activá esta casilla si tu evento se extiende por más de un día (festivales, conferencias, etc.) y elegí la **fecha de finalización**. Los eventos de varios días no llevan horario: los horarios de cada día van en la descripción.
-- **Descripción (opcional):** Detalles adicionales sobre el evento.
+- **Nombre del evento.**
+- **Link del evento:** la parte final de `qrticket.app/e/tu-evento`. Podés usar letras, números y guiones.
+- **Fecha**, más **Empieza** y **Termina** si querés mostrar el horario. Podés cargar los dos, uno o ninguno. Si la hora de fin es anterior a la de inicio (de 23:00 a 06:00), se entiende que termina a la madrugada siguiente.
+- **Dura varios días:** para festivales o congresos. Elegís también la **Fecha de finalización**. Estos eventos no llevan horario: poné los de cada día en la descripción.
+- **Descripción (opcional):** line-up, dress code, edad mínima. Admite `**negrita**`, `*cursiva*`, listas con `-` y links escritos como `[texto](https://…)`.
+
+<Warning>
+  Si cambiás el **link del evento**, el anterior deja de funcionar. Hacelo antes de compartirlo o de imprimir afiches.
+</Warning>
 
 ### Imagen principal
 
-Subí el flyer o imagen del evento en formato **JPG, PNG o WebP** (formato recomendado: 3:4 vertical).
+Subí el flyer en **JPG, PNG, WebP o HEIC** (el formato de las fotos del iPhone). Subí el archivo original, no una captura de pantalla.
 
-<Note>
-  Si tu flyer lleva el **logo de qrTicket**, tu evento puede salir en **Destacados**. Los logos están en el link "logo de qrTicket" de la tarjeta **Publicar en qrTicket**.
-</Note>
+Debajo aparece la **Revisión del flyer**: te dice si se lee bien, si la fecha coincide con la del evento y si tiene el logo de qrTicket. Son consejos, no te frenan. Si la imagen parece una captura, le recortamos las franjas de arriba y abajo; lo deshacés con **"Usar sin recortar"**.
+
+<Tip>
+  Si tu flyer lleva el **logo de qrTicket**, puede salir en **Destacados**. Lo encontrás en el link **"logo de qrTicket"** de la tarjeta **Publicar en qrTicket**.
+</Tip>
 
 ### Ubicación
 
-Buscá un lugar en Google Maps para mostrar un minimapa en la página del evento, o escribí el texto que prefieras.
+Buscá el lugar y elegilo de la lista para mostrar un mapa en la página del evento. También podés escribir el texto que prefieras, sin mapa.
 
 ### Galería (opcional)
 
-Sumá hasta **12 archivos** entre imágenes y/o videos. Es ideal para mostrar fotos del lugar, de ediciones anteriores o un trailer corto del evento.
+Hasta **12 archivos** entre fotos y videos: el lugar, ediciones anteriores, un trailer. Cada video puede durar hasta **60 segundos** y pesar hasta **50 MB**.
 
 ### Opciones
 
-- **Instagram del evento:** Cuenta de Instagram asociada al evento. Podés usar la de la productora o cargar otra.
-- **Sitio web del evento:** Opcional.
-- **Permitir transferencia de entradas:** Quien compra puede pasarle su entrada a otra persona. Se genera una nueva entrada QR para quien la recibe y la original queda anulada.
+- **Instagram del evento** y **Sitio web del evento:** usá los de la productora o cargá otros.
+- **Permitir transferencia de entradas:** quien compra puede pasarle su entrada a otra persona. Se genera un QR nuevo y el original queda anulado. También podés bloquearlo solo para un tipo de entrada, en [Productos](/events/products#transferencia-y-qr).
+- **Pedir género siempre:** en la compra se le pregunta a cada persona. Apagado, se pregunta solo cuando no se puede deducir del nombre. Sirve para carreras o eventos con categorías.
 
-### Datos del comprador
+## Datos del comprador
 
-Configurá qué pedirle al asistente al comprar su entrada.
+Elegí qué se le pide a quien compra y qué completa tu equipo cuando emite entradas a mano.
 
-<AccordionGroup>
-  <Accordion title="Campos personalizados">
-    Configurá campos adicionales para recopilar de los compradores. Por ejemplo: talle, fecha de nacimiento, empresa, alergias alimentarias. Cada campo puede marcarse como **Requerido**.
+<Frame>
+  <img src="/images/capturas/settings-datos-comprador.png" alt="Tarjeta Datos del comprador con los datos de los asistentes, un campo personalizado Talle de remera y las opciones de carga manual" />
+</Frame>
 
-    - **Tipos de campo:** Texto, **Fecha** (ideal para fecha de nacimiento), Opción única (radio) y Múltiples opciones (checkbox).
-    - **¿A qué productos aplica?:** un desplegable con casillas, agrupado en **Entradas** y **Adicionales**. Por defecto el campo se pregunta en toda la compra; si elegís productos, se pregunta **solo cuando alguno está en el carrito, una vez por unidad** — dos remeras son dos talles, cada uno bajo su bloque "Remera · 1 de 2" — un campo *Talle* que aplica a la remera no se le pide a quien compra únicamente una botellita. Un combo que contiene el producto también lo activa.
-    - **Momento de recolección:** **Al momento de la compra**, o **Al ver el ticket** (el comprador completa los datos antes de ver sus QRs).
-  </Accordion>
-  <Accordion title="Datos de los asistentes">
-    Elegí de quién se piden los datos en cada compra:
+### Datos de los asistentes
 
-    - **Solo los del comprador** *(default)*: se piden una vez por compra. Quien compra 4 entradas figura como un solo invitado.
-    - **Uno por entrada — opcional**: el comprador puede ponerle nombre y email a cada entrada para repartirlas, o dejarlas todas a su nombre. Cada entrada con nombre figura como un invitado propio **y recibe su entrada en su propio email**.
-    - **Uno por entrada — obligatorio**: se piden el nombre y los campos de cada entrada. Recomendado cuando necesitás el dato de cada asistente (una carrera, una acreditación con DNI); agrega un paso a la compra **solo cuando hay más de una entrada** — con una sola, se usan directamente los datos del comprador. El primer bloque viene con los datos del comprador ya cargados.
+| Opción | Qué pasa en la compra |
+| --- | --- |
+| **Solo los del comprador** | Se piden una vez. Quien compra 4 entradas figura como un solo invitado. Es la opción inicial. |
+| **Uno por entrada — opcional** | El comprador puede poner nombre y email en cada entrada para repartirlas, o dejarlas todas a su nombre. |
+| **Uno por entrada — obligatorio** | Cada entrada lleva el nombre y los datos de su persona. Ideal para una carrera o una acreditación. |
 
-    La unidad es la **entrada o el combo**: un combo "entrada + remera" es una persona con sus credenciales. Los productos sueltos sin entrada quedan a nombre del comprador — si querés merchandising por persona, armalo como combo.
-  </Accordion>
-</AccordionGroup>
+Cada entrada con nombre figura como un invitado propio. Si además tiene email, esa persona recibe la suya en su casilla.
 
-### Términos y condiciones
+<Note>
+  Un combo "entrada + remera" cuenta como **una persona**. Los adicionales sueltos quedan a nombre del comprador: si querés una remera por persona, armala como combo.
+</Note>
 
-Si tu evento tiene un reglamento (una carrera, un torneo, un festival), cargalo en la tarjeta **"Términos y condiciones"**: quien compra online tiene que aceptarlo antes de pagar. Es opcional: si no cargás nada, la compra no pide nada.
+### Campos personalizados
+
+Sirven para preguntar lo que necesites: talle, fecha de nacimiento, número de socio. Tocá **"Agregar campo"** y completá:
+
+- **Tipo:** Texto, Fecha, Opción única o Múltiples opciones.
+- **A qué productos aplica:** a toda la compra o solo a algunos. Un *Talle* que aplica a la remera se le pregunta solo a quien la compra, una vez por remera.
+- **Obligatorio:** no se puede dejar en blanco.
+- **También en la carga manual:** tu equipo lo completa al emitir entradas a mano.
+
+Con al menos un campo cargado aparece **"Momento de recolección"**: **Al momento de la compra**, o **Al ver el ticket**, donde se completa antes de ver el QR.
+
+### Carga manual
+
+Elegí si tu equipo carga el **DNI**, el **teléfono** y el **email** de cada invitado al [emitir entradas](/events/create-tickets): **No se pide**, **Opcional** u **Obligatorio**.
+
+<Tip>
+  Con el **email** en Opcional u Obligatorio, cada invitado al que se lo cargues recibe su entrada por mail apenas la emitís.
+</Tip>
+
+## Términos y condiciones
+
+Si tu evento tiene un reglamento (una carrera, un torneo, un festival), cargalo en la tarjeta **"Términos y condiciones"**: quien compra online lo acepta antes de pagar. Si no cargás nada, la compra no pide nada.
+
+<Frame>
+  <img src="/images/capturas/settings-terminos.png" alt="Tarjeta Términos y condiciones con un texto cargado, el campo Link o PDF y los botones Guardar términos y Ver página" />
+</Frame>
 
 <Steps>
   <Step title="Cargá el reglamento">
-    Escribilo o pegalo en **"Texto"**, poné un **link**, o tocá **"Subir PDF"** (hasta 15 MB). Podés usar el texto y un documento a la vez. Con **"Vista previa"** ves cómo queda el texto.
+    Escribilo o pegalo en **"Texto"**, poné un link en **"Link o PDF"** o tocá **"Subir PDF"** (hasta 15 MB). Podés usar el texto y un documento a la vez. Con **"Vista previa"** ves cómo queda el texto.
   </Step>
   <Step title="Guardalo">
     Tocá **"Guardar términos"**. Con **"Ver página"** abrís la página pública de los términos, por si querés compartirla.
   </Step>
 </Steps>
 
-En el paso **Pago** de la compra aparece la casilla **"Acepto los términos y condiciones del evento"**, sin tildar. Se leen ahí mismo, y sin aceptarlos no se puede pagar ni reclamar una entrada gratis. En la transferencia bancaria se aceptan antes de ver los datos de la cuenta.
+En el paso **Pago** de la compra aparece la casilla **"Acepto los términos y condiciones del evento"**, sin tildar. Se leen ahí mismo, y sin aceptarlos no se puede pagar ni reclamar una entrada gratis.
 
-En [Compras y transferencias](/events/guests), la ficha de cada orden dice **"Aceptó los términos"**: tocá **términos** para ver cuándo y el texto o documento exacto que aceptó esa persona.
+En [Compras y transferencias](/events/guests#detalle-de-una-compra), cada compra dice **"Aceptó los términos"**: tocá **términos** para ver cuándo y el texto o documento que aceptó esa persona.
 
 <AccordionGroup>
   <Accordion title="¿Puedo cambiarlos con la venta abierta?">
-    Sí. Cada cambio queda guardado como una versión nueva: las compras anteriores conservan la que aceptaron, y las nuevas aceptan la vigente. Si alguien está comprando justo en ese momento, se le pide que los acepte de nuevo, sin perder la compra.
+    Sí. Las compras anteriores conservan la versión que aceptaron y las nuevas aceptan la vigente. Si alguien está comprando justo en ese momento, se le pide que los acepte de nuevo, sin perder la compra.
   </Accordion>
   <Accordion title="¿Conviene un link, un PDF o el texto?">
     El **texto** o el **PDF**. De un link guardamos la dirección, no el contenido: si después cambiás el documento, no queda constancia de lo que decía cuando lo aceptaron.
   </Accordion>
   <Accordion title="¿Quiénes no los aceptan?">
-    Las entradas que emitís vos: las que cargás a mano, las listas importadas, las invitaciones y las que vendés con el Point. Tampoco los demás asistentes de una compra grupal: los acepta quien compra.
+    Quienes reciben entradas que emitís vos: a mano, con una lista importada o con el Point. Tampoco los demás asistentes de una compra grupal: los acepta quien compra.
   </Accordion>
   <Accordion title="¿Cómo los saco?">
     Borrá el texto y el documento, y tocá **"Quitar términos"**. Las compras ya hechas conservan lo que aceptaron.
   </Accordion>
 </AccordionGroup>
 
-### Información para quien va
+## Información para quien va
 
-Lo que la gente necesita saber para ir: horarios, qué llevar, cómo llegar, a quién escribir. Lo cargás una vez en la tarjeta **"Información para quien va"** y sale en dos lugares:
+Horarios, qué llevar, cómo llegar, a quién escribir. Lo cargás una vez en la tarjeta **"Información para quien va"** y sale en dos lugares:
 
 - En el **mail de la entrada**, debajo del botón **"Ver mis entradas"**.
 - En la **página de la entrada**, debajo del QR.
 
-Entran hasta **2.000 caracteres**, con saltos de línea y emojis. Para darle formato:
+<Frame>
+  <img src="/images/capturas/settings-informacion.png" alt="Mail de la entrada con la información del organizador (puertas, DNI y cómo llegar) debajo del botón Ver mis entradas" />
+</Frame>
 
-- `**negrita**` y `*cursiva*`
-- Listas: empezá cada línea con `-` o con `1.`
-- Links: `[nuestro Instagram](https://instagram.com/tuevento)`
+Entran hasta **2.000 caracteres**, con el mismo formato que la descripción: negrita, cursiva, listas y links.
 
-Antes de guardar, con **"Vista previa"** ves el mail tal como llega y con **"Enviarme una prueba"** lo recibís en el email de tu cuenta. Cuando esté listo, tocá **"Guardar texto"**.
+Con **"Vista previa"** ves el mail tal como llega y con **"Enviarme una prueba"** lo recibís en el email de tu cuenta. Cuando esté listo, tocá **"Guardar texto"**.
 
 <Note>
   Si lo cambiás después, quienes ya compraron ven el texto nuevo en la página de su entrada, pero el mail no se vuelve a enviar.
 </Note>
 
-## Guardar, duplicar y eliminar
+## Duplicar el evento
 
-- **Guardar cambios:** guarda lo que editaste en el formulario, y también lo que haya quedado sin guardar en **Términos y condiciones** y en **Información para quien va**.
-- **Duplicar:** al lado de "Guardar cambios". Crea una copia del evento con su configuración (también los términos y la información para quien va), para que armes uno nuevo sin empezar de cero.
-- **Eliminar este evento:** en la **Zona de peligro**, al final de la página.
+Con **"Duplicar"**, al lado de "Guardar cambios", armás una nueva edición sin empezar de cero. Te pide el nombre y la fecha, y crea una copia **privada** con los datos del evento, los productos, los campos personalizados, los medios de cobro, los términos y la información para quien va.
+
+<Accordion title="¿Qué no se copia?">
+  - Los invitados y las ventas.
+  - Los [cupones](/events/coupons).
+  - Las fechas de venta de cada producto. El orden de las [tandas](/events/tandas) sí queda armado.
+  - La [Barra](/events/barra) y los tragos que se ofrecen con la entrada.
+  - Los [combos de varias fechas](/events/combos-varias-fechas).
+  - Qué datos pide la [carga manual](#carga-manual).
+</Accordion>
+
+## Eliminar el evento
+
+Está al final de la página, en **"Zona de peligro"**, si tu rol puede eliminar eventos.
 
 <Warning>
-  Eliminar un evento es **irreversible**. Al eliminarlo, los créditos **no usados** se transfieren a tu cuenta. Esta acción no se puede deshacer.
+  Eliminar un evento **no se puede deshacer**. Si solo querés que deje de vender, [pausá sus medios de cobro](/events/sales#pausar-un-medio-de-cobro).
 </Warning>
 
 ---

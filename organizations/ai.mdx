@@ -1,0 +1,199 @@
+---
+title: "ChatGPT, Claude y más"
+description: "Conectá tu IA a qrTicket y manejá tus eventos desde un chat: ventas, entradas, cupones y equipo"
+icon: "robot"
+---
+
+Si ya usás ChatGPT, Claude u otra IA, podés conectarla a qrTicket y pedirle lo mismo que hacés en el panel. Por ejemplo:
+
+- *"¿Cuánto vendimos del evento del sábado y cuántas entradas quedan?"*
+- *"Creá un cupón del 20% para la entrada VIP, hasta el viernes."*
+- *"Mandales una entrada de cortesía a estas cinco personas."*
+- *"Compará las ventas de mis dos productoras este mes."*
+
+La conectás **una sola vez** y trabaja en todas las productoras que administrás.
+
+## Quién puede conectarla
+
+Solo quien es **Administrador** o **Sub-administrador** de una productora. Otros roles no pueden, tampoco los personalizados.
+
+La IA trabaja **con tus permisos**: ve lo que ves vos y nada más. Si tu acceso está restringido a algunos eventos, el de ella también.
+
+## Conectar tu IA
+
+En qrTicket, andá a Dashboard → Tu productora → **"ChatGPT, Claude y más"** y copiá el link que aparece arriba. Después, seguí los pasos de tu IA.
+
+<Frame>
+  <img src="/images/capturas/ai-conectar.png" alt="Página ChatGPT, Claude y más con el link para copiar y las pestañas ChatGPT, Claude, Gemini y Otra" />
+</Frame>
+
+<Tabs>
+  <Tab title="ChatGPT">
+    Necesitás el plan **Business o superior**.
+
+    <Steps>
+      <Step title="Abrí los plugins de ChatGPT">
+        Entrá a [chatgpt.com/plugins](https://chatgpt.com/plugins), tocá **+** y después **Add custom MCP server**.
+      </Step>
+      <Step title="Pegá el link">
+        Ponele **qrTicket** de nombre y pegá el link en **Connection**.
+      </Step>
+      <Step title="Creá el plugin">
+        Aceptá el aviso y tocá **Create as a plugin**.
+      </Step>
+      <Step title="Autorizala en qrTicket">
+        Entrá a qrTicket y elegí [qué puede hacer](#elegir-qué-puede-hacer).
+      </Step>
+    </Steps>
+
+    [Ayuda de ChatGPT](https://help.openai.com/en/articles/12584461-developer-mode-and-mcp-apps-in-chatgpt)
+  </Tab>
+  <Tab title="Claude">
+    Funciona con **cualquier plan**.
+
+    <Steps>
+      <Step title="Abrí los conectores de Claude">
+        Entrá a [claude.ai/customize/connectors](https://claude.ai/customize/connectors), tocá **Add** y después **Add custom connector**.
+      </Step>
+      <Step title="Pegá el link">
+        Pegalo y tocá **Continue**. Si pregunta cómo iniciar sesión, elegí **OAuth** con **Automatic registration**.
+      </Step>
+      <Step title="Conectalo">
+        Tocá **Add** y conectalo.
+      </Step>
+      <Step title="Autorizala en qrTicket">
+        Entrá a qrTicket y elegí [qué puede hacer](#elegir-qué-puede-hacer).
+      </Step>
+    </Steps>
+
+    [Ayuda de Claude](https://support.claude.com/en/articles/11175166-custom-connectors)
+  </Tab>
+  <Tab title="Gemini">
+    Por ahora, solo en **Estados Unidos**.
+
+    <Steps>
+      <Step title="Abrí las apps conectadas de Gemini">
+        Entrá a [gemini.google.com/apps](https://gemini.google.com/apps) y buscá **Custom apps**.
+      </Step>
+      <Step title="Pegá el link">
+        Pegalo y tocá **Next**.
+      </Step>
+      <Step title="Autorizala en qrTicket">
+        Entrá a qrTicket y elegí [qué puede hacer](#elegir-qué-puede-hacer).
+      </Step>
+      <Step title="Usala en el chat">
+        Escribí **@** y elegí **qrTicket**.
+      </Step>
+    </Steps>
+
+    [Ayuda de Gemini](https://support.google.com/gemini/answer/17209137?hl=en)
+  </Tab>
+  <Tab title="Otra">
+    Sirve cualquier IA que acepte conexiones externas, como **Cursor** o **Claude Code**.
+
+    <Steps>
+      <Step title="Buscá dónde se agregan conexiones">
+        En sus ajustes suele llamarse **Conectores**, **Integraciones** o **MCP**.
+      </Step>
+      <Step title="Pegá el link">
+        Agregá una conexión nueva y pegá el link que copiaste de qrTicket.
+      </Step>
+      <Step title="Autorizala en qrTicket">
+        Entrá a qrTicket y elegí [qué puede hacer](#elegir-qué-puede-hacer).
+      </Step>
+    </Steps>
+  </Tab>
+</Tabs>
+
+<Info>
+  Los planes y los nombres de los botones los define cada empresa y cambian seguido. Si algo no coincide, mirá la ayuda de tu IA.
+</Info>
+
+### Elegir qué puede hacer
+
+Antes de conectar, qrTicket te pregunta **"¿Conectar … con qrTicket?"** y te muestra a qué sitio va el acceso y a qué productoras llega.
+
+- Con **"Puede hacer cambios"** encendido, además de consultar puede preparar cambios para que los confirmes.
+- Si lo apagás, **solo lee**: no cambia nada y tampoco recibe los links de las entradas ni el del escáner.
+
+Tocá **"Conectar"** para terminar.
+
+<Warning>
+  Conectá solo si **vos** empezaste la conexión y el sitio que aparece es el de tu IA. Si te llegó un link para conectar algo que no pediste, cancelá.
+</Warning>
+
+## Qué puede hacer
+
+| Tema | Ejemplos |
+| --- | --- |
+| **Ventas** | Ver cuánto vendió cada evento, por día, por medio de cobro o por vendedor, y comparar eventos o productoras |
+| **Eventos** | Crear, duplicar, editar, publicar o eliminar un evento |
+| **Entradas** | Crear tipos de entrada, combos, cupones y links privados, y manejar listas de acceso |
+| **Invitados** | Buscar, emitir entradas, reenviarlas, corregir datos, registrar un ingreso, reembolsar |
+| **Pedidos** | Ver, aprobar o rechazar transferencias bancarias y pedidos por WhatsApp |
+| **Equipo** | Invitar, cambiar roles, elegir a qué eventos accede cada uno, fijar límites |
+| **Cobros** | Encender o apagar un medio que ya tenga su cuenta conectada, y elegir quién paga la comisión |
+| **Barra** | Ver ventas y stock, y editar la carta |
+
+También lee esta guía, así que podés preguntarle cómo se hace algo.
+
+## Qué no puede hacer
+
+Esto se hace solo en el panel:
+
+- **Tocar las cuentas donde cobrás**: conectar o cambiar MercadoPago, Stripe y las demás, el CBU de las transferencias o los números de WhatsApp.
+- **Pagar por vos**: si le pedís comprar créditos, te pasa el link y pagás vos.
+- **Eliminar la productora** ni crear claves de la API.
+- Subir el flyer o la galería, importar invitados desde una planilla, armar la barra o configurar la marca blanca.
+
+## Cómo se confirma un cambio
+
+Ningún cambio se hace de una. Primero la IA lo **prepara** y te muestra un resumen: en qué productora, qué va a pasar y a quién afecta. Se hace recién cuando lo confirmás.
+
+- La confirmación vale **15 minutos**. Si se pasa, pedíselo de nuevo.
+- Los cambios que **borran, devuelven plata o rechazan algo** se confirman por separado. Aunque le permitas a tu IA confirmar sola los cambios comunes, puede seguir preguntándote por esos.
+- Si la conexión se corta en el medio, no se hace dos veces: no emite entradas repetidas.
+
+<Tip>
+  Leé el resumen antes de aprobar, sobre todo si la IA emite entradas (usan créditos) o hace un reembolso.
+</Tip>
+
+## Desconectarla
+
+<Steps>
+  <Step title="Buscá «IA conectadas»">
+    Está en la misma página **"ChatGPT, Claude y más"** y en tus [Ajustes](/account-settings). Por cada IA ves si **"Lee y cambia"** o **"Solo lee"**, y cuándo se usó por última vez.
+  </Step>
+  <Step title="Tocá el tacho">
+    Confirmá con **"Desconectar"**. Pierde el acceso al instante. Lo que ya hizo queda como está.
+  </Step>
+</Steps>
+
+Cerrar sesión en qrTicket **no** desconecta tus IA. Si dejás de ser administrador o sub-administrador de una productora, tu IA pierde el acceso a esa productora.
+
+## Preguntas frecuentes
+
+<AccordionGroup>
+  <Accordion title="No veo «ChatGPT, Claude y más» en mi productora">
+    Aparece solo si sos Administrador o Sub-administrador. Revisá tu rol con quien administra la productora.
+  </Accordion>
+  <Accordion title="¿Tengo que conectarla en cada productora?">
+    No. Con una conexión llega a todas las que administrás. Si tenés varias, decile en cuál trabajar.
+  </Accordion>
+  <Accordion title="La conecté para leer y ahora quiero que haga cambios">
+    Desconectala y volvé a conectarla con **"Puede hacer cambios"** encendido.
+  </Accordion>
+  <Accordion title="¿Tiene costo?">
+    qrTicket no cobra por conectarla. Las entradas que emitas desde ahí usan créditos, como siempre. El plan de tu IA lo cobra cada empresa.
+  </Accordion>
+  <Accordion title="¿Qué diferencia hay con Tiki?">
+    [Tiki](/assistant) es el asistente que ya viene dentro del panel, sin conectar nada, y respeta el rol de cada persona del equipo. Esto es para usar qrTicket desde la IA que ya tenés, con una sola conexión para todas tus productoras.
+  </Accordion>
+  <Accordion title="¿Y si quiero conectar mi propio sistema?">
+    Para eso está la [API](/api/introduction).
+  </Accordion>
+</AccordionGroup>
+
+---
+
+¿Necesitás ayuda? Contactanos por [WhatsApp](https://wa.me/5491173649182).

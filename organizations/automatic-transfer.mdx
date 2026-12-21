@@ -1,0 +1,101 @@
+---
+title: "Transferencia automática"
+description: "Cobrá por transferencia en Argentina sin revisar comprobantes: la entrada sale sola cuando se acredita la plata"
+icon: "building-columns"
+---
+
+Con la transferencia automática cada compra recibe **su propio alias**. Quien compra transfiere desde su banco o billetera y, cuando la plata se acredita, la entrada le llega sola. No hay comprobantes para revisar ni compras para aprobar.
+
+Está disponible para productoras de **Argentina**. La comisión es de **0,7% + IVA por venta**.
+
+| | Transferencia automática | [Transferencia bancaria](/events/sales#transferencia-bancaria) |
+| --- | --- | --- |
+| Quién confirma el pago | Se confirma solo | Vos, mirando el comprobante |
+| A dónde va la plata | A tu cuenta de cobro, y de ahí a tu banco | Directo al CBU o alias que cargues |
+| Comisión | 0,7% + IVA | Sin comisión |
+| Antes de vender | Verificás tu identidad | Cargás los datos de tu cuenta |
+
+<Note>
+  Necesitás permiso para **editar la productora** (Administrador, Sub-administrador o un rol con ese permiso). Mirá [Roles y permisos](/organizations/roles).
+</Note>
+
+## Crear tu cuenta de cobro
+
+Es la cuenta, a tu nombre, donde entra la plata de estas ventas. La creás una vez y sirve para todos los eventos de la productora.
+
+<Steps>
+  <Step title="Creá la cuenta">
+    Dashboard → Tu productora → **"Cuentas de cobro"** → **"Transferencia automática"** → **"Crear cuenta de cobro"**. Completá tus datos: lleva unos minutos.
+  </Step>
+  <Step title="Verificá tu identidad">
+    Al volver a qrTicket, la cuenta dice **"Falta verificar"**. Tocá **"Completar verificación"** y terminá ese paso: la verificación **no empieza sola**.
+  </Step>
+  <Step title="Esperá la aprobación">
+    Tarda **hasta 36 horas** desde que la enviás. Cuando se aprueba te avisamos por email y el estado pasa a **"Activa"**. Con **"Revisar estado"** lo consultás en el momento.
+  </Step>
+</Steps>
+
+<Frame>
+  <img src="/images/capturas/automatic-transfer-crear.png" alt="Tarjeta Cobrá por transferencia, sin comprobantes, con los tres pasos y el botón Crear cuenta de cobro" />
+</Frame>
+
+## Activarla en tus eventos
+
+Dashboard → Tu evento → **"Cobros"** → **Transferencia automática** → encendé **"Vender con transferencia automática"**.
+
+Podés dejarla encendida mientras verifican tu cuenta: empieza a cobrar sola cuando esté lista.
+
+La comisión sale de lo que cobrás. Si preferís que la pague quien compra, abrí **"Más opciones"** y tildá **"Cobrársela al comprador"**: se suma **0,847%** al precio (0,7% + IVA).
+
+<Note>
+  Cada entrada vendida así usa 1 crédito de tu saldo, aunque el evento esté en [«Pagá cuando vendés»](/credits/pay-as-you-sell).
+</Note>
+
+## Cómo paga tu público
+
+<Steps>
+  <Step title="Elige «Transferencia»">
+    Es una de las opciones al pagar.
+  </Step>
+  <Step title="Transfiere el monto exacto">
+    Ve el alias, el CVU y el total, con botones para copiarlos. El alias es solo para esa compra y vence en **60 minutos**.
+  </Step>
+  <Step title="Recibe la entrada">
+    La página se actualiza sola cuando se acredita la plata, y la entrada le llega por email.
+  </Step>
+</Steps>
+
+Si transfiere de menos, la misma página le dice cuánto falta. Si se le vence el alias, no tiene que transferir ahí: vuelve a comprar y recibe uno nuevo.
+
+## Tu plata
+
+Queda disponible **al instante** en tu cuenta de cobro, y la pasás a tu banco cuando quieras. qrTicket no la retiene ni la maneja.
+
+## Reembolsos
+
+Se hacen desde [Compras y transferencias](/events/guests), con **"Reembolsar"**. Se devuelve **la compra completa** y se anulan todas sus entradas. Los créditos no se recuperan.
+
+<Warning>
+  La devolución sale del saldo de tu cuenta de cobro. Si ya pasaste esa plata a tu banco, el reembolso falla: dejá saldo hasta que pase el evento.
+</Warning>
+
+## Problemas comunes
+
+<AccordionGroup>
+  <Accordion title="Pasaron más de 36 horas y sigue en «Falta verificar»">
+    Casi siempre es que la verificación quedó sin terminar. Tocá **"Completar verificación"** y fijate si falta algún paso. Si ya la enviaste, tocá **"Revisar estado"**.
+  </Accordion>
+  <Accordion title="Dice «Sin verificar» o «Suspendida»">
+    No pudieron verificar tu cuenta. Tocá **"Escribinos"** y lo resolvemos con vos.
+  </Accordion>
+  <Accordion title="El comprador transfirió y no le llegó la entrada">
+    Pedile que abra la página del pago: ahí dice si falta plata o si el alias venció. Si transfirió el total dentro del plazo y no se confirma, escribinos con el link del evento y el email del comprador.
+  </Accordion>
+  <Accordion title="¿Qué pasa si desconecto la cuenta?">
+    La transferencia automática se apaga en todos tus eventos. Tu cuenta de cobro y su plata no se tocan.
+  </Accordion>
+</AccordionGroup>
+
+---
+
+¿Necesitás ayuda? Contactanos por [WhatsApp](https://wa.me/5491173649182).

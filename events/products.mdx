@@ -1,192 +1,199 @@
 ---
 title: "Productos del evento"
-description: "Cómo crear y gestionar entradas, adicionales y combos"
+description: "Cómo crear y gestionar entradas, adicionales y combos: precio, stock, entradas gratis, links privados y listas de acceso"
 icon: "box"
 ---
 
-# Productos del evento
+Los **productos** son lo que se compra en la página de tu evento. Hay tres tipos:
 
-Los **productos** son lo que se compra en la página de tu evento: entradas de acceso, **adicionales** (estacionamiento, merchandising, guardarropa… que se canjean con QR) y combos que combinan varios elementos.
+| Tipo | Qué es | Ejemplos |
+| --- | --- | --- |
+| **Entrada** | Da acceso al evento | General, VIP, Preventa |
+| **[Adicional](/events/adicionales)** | Se suma a la entrada y se canjea con su propio QR | Estacionamiento, remera, guardarropa |
+| **Combo** | Varios productos juntos, a un solo precio | 2x1, entrada + estacionamiento, [dos fechas juntas](/events/combos-varias-fechas) |
 
-<Note>
-  Los **tragos** no se cargan acá: se venden desde la [Barra](/events/barra) del evento, en el mostrador, desde el celular o en la compra de entradas. Los que ofrecés en la compra de entradas aparecen en **Adicionales** con **"· De la Barra"**, y se editan desde la Carta de la Barra. Mirá [Tragos en la compra de entradas](/events/barra-pedidos#tragos-en-la-compra-de-entradas).
-</Note>
-
-<Card title="1 crédito = 1 producto" icon="coins">
-  Cada vez que se genera o vende cualquier producto (entrada o adicional), se descuenta 1 crédito.
-</Card>
-
-## Tipos de productos
-
-<CardGroup cols={3}>
-  <Card title="Entradas" icon="ticket">
-    **Acceso al evento**
-
-    Dan derecho de ingreso. Ejemplos:
-
-    - General, VIP, Preventa
-    - Estudiantes, Jubilados
-    - Anticipada, En puerta
-  </Card>
-  <Card title="Adicionales" icon="bag-shopping" href="/events/adicionales">
-    **Lo que se suma a la entrada**
-
-    Tus clientes los compran online y los canjean en el evento con su QR:
-
-    - Estacionamiento, traslados
-    - Remeras, gorras, merchandising
-    - Guardarropa
-  </Card>
-  <Card title="Combos" icon="box">
-    **Paquetes combinados**
-
-    Combinan entradas \+ adicionales:
-
-    - Entrada \+ estacionamiento
-    - 2x1 entrada General
-    - Entrada VIP \+ remera
-    - Dos fechas juntas, como Navidad \+ Año Nuevo ([combos de varias fechas](/events/combos-varias-fechas))
-  </Card>
-</CardGroup>
-
----
-
-## Crear productos
-
-### Paso 1: Acceder a productos
-
-<Steps>
-  <Step title="Desde tu evento">
-    Dashboard → Tu evento → sección **Configuración** → **"Productos"** → **"Crear"**
-  </Step>
-  <Step title="Elegir tipo">
-    Seleccioná: **Entrada**, **Adicionales** o **Combo**
-  </Step>
-</Steps>
-
-### Paso 2: Configurar el producto
-
-Tomando una **Entrada** como ejemplo, estos son los campos del editor:
-
-<AccordionGroup>
-  <Accordion title="Información básica">
-    **Requerido:**
-
-    - **Nombre:** Ej: "General", "Estacionamiento", "VIP \+ Cena"
-    - **Estado:** Activo, Oculto, Exclusivo, Agotado o Inactivo (ver más abajo)
-
-    **Opcional:**
-
-    - **Descripción:** Detalles adicionales para compradores
-  </Accordion>
-  <Accordion title="Precio">
-    - **Con precio:** Se cobra en las ventas por MercadoPago, Stripe o transferencia bancaria.
-    - **Sin precio (vacío):** El producto es gratuito. Cualquier persona con el link del evento podrá reclamarlo.
-
-    <Tip>
-      Si dejás el precio vacío, el editor te avisa: "Este producto es gratuito y está activo. Cualquier persona con el link del evento podrá reclamarlo."
-    </Tip>
-  </Accordion>
-  <Accordion title="Límites y vigencia (opcionales)">
-    - **Límite por Compra:** Máximo de unidades que alguien puede llevar en una misma compra. Si lo dejás vacío, son 10 (4 si es gratis). Para ventas grandes, cargá un número más alto.
-    - **Límite:** Total disponible del producto (ej: 200 entradas VIP). Cuando se alcanza, el producto pasa a "Agotado".
-    - **Programar venta:** Desde cuándo y hasta cuándo se vende, o que empiece cuando termine otra entrada (en un combo, otro combo). Es la base de las **tandas** — mirá [Tandas y ventana de venta](/events/tandas).
-    - **Limitar vigencia de uso:** Hora a partir de la cual el QR ya no se puede escanear en la puerta.
-  </Accordion>
-  <Accordion title="Consumiciones incluidas (opcional, solo entradas)">
-    Cuántos tragos trae la entrada (por ejemplo, una VIP con 2). Se canjean en la [Barra](/events/barra) del evento: en la barra escanean la entrada y eligen el trago. No usan créditos, y en la entrada de tu cliente aparece cuántas incluye. Es el mismo número que ves en la Barra, arriba de la **Carta**, en **"¿Alguna entrada incluye tragos?"**, donde también elegís qué tragos valen.
-
-    Mirá [Entradas con consumición](/events/barra-pedidos#entradas-con-consumición).
-  </Accordion>
-  <Accordion title="Estados del producto">
-    - **Activo:** Visible para todos.
-    - **Oculto:** Equipo de la productora y link directo.
-    - **Exclusivo:** Solo administradores.
-    - **Agotado:** Sin disponibilidad.
-    - **Inactivo:** Desactivado.
-  </Accordion>
-</AccordionGroup>
-
----
-
-## La lista de productos
-
-En **Productos** vas a ver tus productos organizados en pestañas: **Tipos de Entrada**, **Adicionales** y **Combos**.
+Cada entrada o adicional que se emite usa **1 crédito**, también dentro de un combo: entrada + remera usa 2. Con [marca blanca](/organizations/white-label), cada entrada usa 2.
 
 <Note>
-  La pestaña **Adicionales** tiene su propia guía, con atajos, link directo y afiche QR. Mirá [Adicionales (pre-venta con QR)](/events/adicionales).
+  Los **tragos** no se cargan acá: se venden desde la [Barra](/events/barra). Los que ofrecés en la compra de entradas aparecen en **Adicionales** con **"· De la Barra"** y se editan desde su Carta.
 </Note>
 
-La tabla muestra estas columnas:
-
-| Columna | Qué muestra |
-| --- | --- |
-| **Nombre** | El nombre del producto |
-| **Estado** | Activo, Oculto, Exclusivo, Agotado o Inactivo (lo cambiás desde acá). Si el producto tiene ventana de venta, debajo aparece cuándo abre o cierra ("Desde…", "Hasta…", "Tras «Tanda 1»") |
-| **Precio** | El precio configurado (o gratuito si está vacío) |
-| **Límite** | Total disponible del producto |
-| **Vendidas** | Cuántas unidades se vendieron |
-| **Recaudado** | El total recaudado por ese producto |
-
-<Tip>
-  Con el botón **Exportar** descargás la lista de productos para revisarla por fuera de la plataforma.
-</Tip>
-
-Desde el menú **⋯** de cada fila también podés **Crear siguiente tanda**: abre el alta de un producto nuevo que empieza a venderse cuando este termine. En un combo, el nuevo ya trae los mismos productos incluidos. Ver [Tandas y ventana de venta](/events/tandas).
-
----
-
-## Gestión de productos existentes
-
-### Editar productos
+## Crear un producto
 
 <Steps>
-  <Step title="Seleccionar producto">
-    Hacé clic en el nombre del producto que querés editar
+  <Step title="Tocá «Crear»">
+    Entrá a **Dashboard → Tu evento → sección Configuración → "Productos"** y tocá **"Crear"**.
   </Step>
-  <Step title="Modificar configuración">
-    Podés cambiar: nombre, descripción, estado, límites, la ventana de venta y la vigencia de uso
+  <Step title="Elegí el tipo">
+    **Entrada**, **Adicionales** o **Combo**.
   </Step>
-  <Step title="Guardar cambios">
-    Los cambios son inmediatos y afectan las ventas futuras
+  <Step title="Poné nombre y precio">
+    Es lo único obligatorio en un producto pago. Si no se cobra, tildá **"Entrada gratis"** (o **"Gratis"**).
+  </Step>
+  <Step title="Completá lo que necesites y guardá">
+    Stock, límite por compra y el resto de las opciones están explicadas abajo.
   </Step>
 </Steps>
 
 <Warning>
-  El **precio no se puede modificar** después de crear el producto: *"El precio no se puede modificar después de crear el producto. Creá uno nuevo para cambiarlo."* Los productos ya vendidos no se ven afectados por los demás cambios.
+  El **precio no se puede cambiar** después de crear el producto. Para cambiarlo, creá uno nuevo y pasá el anterior a **Inactivo**.
 </Warning>
 
----
+<Tip>
+  ¿Vendés siempre lo mismo? Guardalo en el [catálogo de la productora](/organizations/catalogue) y sumalo a cada evento con **"Importar del catálogo"**.
+</Tip>
+
+### Opciones del producto
+
+| Opción | Para qué sirve |
+| --- | --- |
+| **Descripción** y **Foto** | Lo que ve el comprador debajo del nombre. |
+| **Estado** | Quién lo ve y quién lo compra. Ver [Estados](#estados). |
+| **Stock** | Cuántos hay en total. Al llegar a ese número pasa a **Agotado**. |
+| **Límite por Compra** | Cuántos puede llevar alguien en una misma compra. Si lo dejás vacío, son **10**. Para grupos grandes, cargá un número más alto. |
+| **Consumiciones incluidas** | Cuántos tragos trae la entrada, de 0 a 10. Se canjean en la [Barra](/events/barra-pedidos#entradas-con-consumición). |
+| **Programar venta** | Desde cuándo y hasta cuándo se vende. Ver [Tandas y ventana de venta](/events/tandas). |
+| **Limitar vigencia de uso** | Fecha y hora a partir de la cual el QR ya no se puede escanear. No frena la venta. |
+
+### Crear un combo
+
+En **"Productos incluidos"** elegís qué trae y cuántos de cada uno, así que esos productos tienen que existir antes. El formulario te muestra el precio normal de todo junto para que lo compares con el del combo.
+
+El combo tiene **su propio stock**: vender uno no descuenta del stock de las entradas que incluye. Los productos incluidos no se pueden cambiar después de crearlo.
+
+## Entradas gratis
+
+Un producto gratis necesita **stock** y **límite por compra**, y cada email puede reclamarlo una sola vez. Debajo del precio ves quién puede reclamarlo:
+
+- **"Gratis y pública":** cualquiera con el link del evento.
+- **"Gratis y oculta":** solo quien reciba tu [link privado](#vender-con-un-link-privado). La dejás así con el botón **"Dejarla oculta"**.
+
+<Frame>
+  <img src="/images/capturas/products-gratis.png" alt="Formulario de una entrada con Entrada gratis tildado y el aviso Gratis y pública con el botón Dejarla oculta" />
+</Frame>
+
+En la lista de productos, lo que cualquiera puede reclamar lleva la etiqueta **"Gratis · pública"**.
+
+<Tip>
+  Para cortesías con nombre y apellido no hace falta que nadie reclame nada: [emitilas vos](/events/create-tickets).
+</Tip>
+
+## Estados
+
+| Estado | Qué pasa |
+| --- | --- |
+| **Activo** | Se ve en la página y cualquiera lo compra. |
+| **Oculto** | No se ve en la página. Lo emite tu equipo o se compra con un link privado. |
+| **Exclusivo** | No se vende online. Solo lo emiten administradores y sub-administradores. |
+| **Agotado** | Se ve en la página, pero no se puede comprar. |
+| **Inactivo** | No se ve ni se puede emitir. |
+
+<Note>
+  Si le subís el stock a un producto **Agotado**, pasalo también a **Activo** para que vuelva a venderse.
+</Note>
+
+## Vender con un link privado
+
+Sirve para vender o regalar algo a un grupo puntual sin que lo vea el resto.
+
+<Steps>
+  <Step title="Poné el producto en Oculto">
+    Cambiá el estado desde la lista de productos.
+  </Step>
+  <Step title="Tocá «Link privado»">
+    Está arriba de la lista. Elegí uno o varios productos ocultos y copiá el link. Para uno solo también está **⋯ → "Copiar link privado"**.
+  </Step>
+</Steps>
+
+Quien abre ese link ve solo los productos que elegiste. Si alguien lo reenvía, también funciona: si necesitás controlar **quién** compra, usá una lista.
+
+## Vender solo a una lista
+
+Para una preventa de socios, jugadores o empleados: compran únicamente las personas que cargues, aunque el link circule.
+
+<Steps>
+  <Step title="Activá «Vender solo a una lista»">
+    Está en el formulario de la entrada o del adicional.
+  </Step>
+  <Step title="Elegí con qué se valida">
+    En **"Se valida con"**: **DNI** (en Argentina), **Email** o la respuesta a un [campo personalizado](/events/settings#campos-personalizados) de texto y obligatorio, como el número de socio. Definí también cuántas entradas puede sacar cada uno y guardá.
+  </Step>
+  <Step title="Cargá la lista">
+    Tocá el nombre del producto. En **"Lista de habilitados"**, usá **"Cargar lista"** para subir un Excel o CSV (o pegar los datos) y **"Agregar"** para sumar a una persona.
+  </Step>
+</Steps>
+
+<Frame>
+  <img src="/images/capturas/products-lista-acceso.png" alt="Tarjeta Lista de habilitados con cinco DNI cargados, todavía disponibles" />
+</Frame>
+
+El comprador completa la compra como siempre: si el dato que pone no está en la lista, o ya se usó, no puede seguir. En la tarjeta ves quién compró y quién sigue **Disponible**.
+
+<AccordionGroup>
+  <Accordion title="¿Conviene validar con DNI o con email?">
+    Con **DNI**, si podés. Es el mismo que aparece en la entrada y en el escáner, así que en la puerta lo comparan con el documento.
+  </Accordion>
+  <Accordion title="Alguien necesita comprar de nuevo">
+    En la fila de esa persona, abrí el menú y tocá **"Habilitar de nuevo"**.
+  </Accordion>
+  <Accordion title="¿Qué pasa si cambio la lista?">
+    Podés sumar, quitar o reemplazarla entera. Nadie pierde una entrada ya comprada.
+  </Accordion>
+  <Accordion title="¿La lista también vale para mi equipo?">
+    No. Desde [Emitir entradas](/events/create-tickets) pueden emitirle esa entrada a cualquiera.
+  </Accordion>
+</AccordionGroup>
+
+## Transferencia y QR
+
+Dos opciones del formulario para que la entrada quede en las manos correctas:
+
+- **"Se puede transferir":** apagalo y ese tipo de entrada no cambia de titular, aunque el evento lo permita. Se apaga solo cuando activás una lista.
+- **"Mostrar el QR 24 h antes":** quien tiene la entrada la ve con su nombre, pero el QR aparece recién 24 horas antes de que empiece el evento. Hasta entonces tampoco se puede transferir ni sumar a Apple Wallet. Es ideal para frenar la reventa de cortesías.
+
+Si prendés "Mostrar el QR 24 h antes" con entradas ya emitidas, también vale para esas. Vos y tu equipo siguen viendo los QR en el panel.
+
+## La lista de productos
+
+<Frame>
+  <img src="/images/capturas/products-lista.png" alt="Página Productos con las pestañas Tipos de Entrada, Adicionales y Combos, y la tabla con estado, precio, stock, vendidas, neto y cobrado" />
+</Frame>
+
+| Columna | Qué muestra |
+| --- | --- |
+| **Estado** | Lo cambiás desde acá. Si tiene [ventana de venta](/events/tandas), debajo dice cuándo abre o cierra. |
+| **Precio** | El precio, **Gratis** o la etiqueta **"Gratis · pública"**. |
+| **Stock** | El total disponible. |
+| **Vendidas** | Las emitidas. Debajo, las transferencias **"por aprobar"**, que también descuentan del stock. |
+| **Neto** | Lo que ganás vos. |
+| **Cobrado** | Lo que pagó el comprador, incluido el cargo del medio de pago si se lo trasladás. |
+
+Desde el menú **⋯** de cada fila podés ver el detalle, copiar el link de compra, editar, **"Crear siguiente tanda"** o eliminar. Con el botón de exportar descargás la tabla en CSV/Excel.
+
+Con **"Orden en la compra"** elegís en qué orden aparecen las secciones y los productos para el comprador.
 
 ## Problemas comunes
 
 <AccordionGroup>
-  <Accordion title="'No tengo suficientes créditos para generar entradas'">
-    **Causa:** Balance de créditos insuficiente para la demanda
-
-    **Solución:** Comprar más créditos antes de que se agoten las ventas
+  <Accordion title="Los compradores no ven un producto">
+    Revisá que esté **Activo** y que su [ventana de venta](/events/tandas) no haya terminado. Un producto que todavía no abrió se ve como **Próximamente**.
   </Accordion>
-  <Accordion title="'Los compradores no ven un producto'">
-    **Verificá:**
-
-    - Que el estado sea **Activo** (Oculto solo es visible para el equipo y por link directo; Exclusivo solo para administradores)
-    - Que no esté **Agotado** (se alcanzó el límite)
-    - Que no esté **Inactivo**
-    - Que su **ventana de venta** esté abierta: si todavía no llegó la fecha de inicio o espera a que termine otra tanda, se ve como **Próximamente**; si ya cerró como **Oculta**, no se ve. Lo ves en la lista de productos, debajo del estado.
+  <Accordion title="Está Activo y no se vende">
+    Fijate si tiene activada **"Vender solo a una lista"** sin nadie cargado, y que el evento tenga un [medio de cobro](/events/sales).
   </Accordion>
-  <Accordion title="'Quiero cambiar el precio de un producto'">
-    El precio **no se puede editar** una vez creado el producto. Creá un **producto nuevo** con el precio actualizado y, si querés, pasá el viejo a estado **Inactivo** u **Oculto**.
+  <Accordion title="No tengo suficientes créditos">
+    [Comprá créditos](/credits/credits-purchase) o vendé con [«Pagá cuando vendés»](/credits/pay-as-you-sell).
   </Accordion>
 </AccordionGroup>
 
 ## Próximos pasos
 
 <CardGroup cols={2}>
-  <Card title="Cobros" icon="credit-card" href="/events/sales">
-    Habilitá MercadoPago, transferencia y WhatsApp
+  <Card title="Tandas" icon="layer-group" href="/events/tandas">
+    Programá la venta y encadená tandas que se abren solas
   </Card>
-  <Card title="Preparar validación" icon="qrcode" href="/events/scanner">
-    Prepará el escáner para el día del evento
+  <Card title="Cobros" icon="credit-card" href="/events/sales">
+    Elegí cómo te pagan los compradores
   </Card>
 </CardGroup>
 
